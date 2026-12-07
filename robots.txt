@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jhazmuhamad-art.github.io/sitemap.xml
