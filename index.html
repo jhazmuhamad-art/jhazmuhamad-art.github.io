@@ -371,7 +371,7 @@ a{color:inherit}
 .txt .btn{margin-top:var(--s2)}
 </style>
 
-<nav class="sr" aria-label="All projects as separate pages"><ul><li><a href="/work/jouz-studio/">Jouz Studio: My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.</a></li><li><a href="/work/the-archivist/">The Archivist: A new website, identity and customer journey for an archive-services bureau in Rotterdam.</a></li><li><a href="/work/motion/">Motion work: Explainers, UI animation and hand-drawn type, mostly made in After Effects.</a></li><li><a href="/work/nour/">Nour: A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.</a></li><li><a href="/work/huh/">huh.: An After Effects panel for glitch transitions and text animation presets, made for my own motion work.</a></li><li><a href="/work/automatte/">AutoMatte: Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.</a></li><li><a href="/work/blender/">3D in Blender: Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.</a></li><li><a href="/work/om-de-beurt/">Om de Beurt: A four-colour card game that gets young and old people talking. Tested at a day centre for older adults.</a></li></ul></nav>
+<nav class="sr" aria-label="All projects as separate pages"><ul><li><a href="/work/jouz-studio/">Jouz Studio: My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.</a></li><li><a href="/work/the-archivist/">The Archivist: A new website, identity and customer journey for an archive-services bureau in Rotterdam.</a></li><li><a href="/work/motion/">Motion work: Explainers, UI animation and hand-drawn type, mostly made in After Effects.</a></li><li><a href="/work/nour/">Nour: A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.</a></li><li><a href="/work/huh/">huh.: An After Effects panel for glitch transitions and text animation presets, made for my own motion work.</a></li><li><a href="/work/automatte/">AutoMatte: Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.</a></li><li><a href="/work/blender/">3D in Blender: Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.</a></li><li><a href="/work/doekoe/">Doekoe: An app where young people find small paid jobs in their own neighbourhood and save part of what they earn.</a></li></ul></nav>
 <div class="crt" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="glass" aria-hidden="true"></div>
@@ -624,14 +624,27 @@ const P=[
   pl:[['Lunchbreak: a wall of retro TVs, built in Blender','3D','k','4/3','0','media/blender-tvwall.webp','media/blender-tvwall.mp4'],
       ['Bare Cosmetics, shampoo and conditioner','BARE','l','933/1200','2','media/blender-bare.webp'],
       ['Bare Cosmetics, studio version','B','g','710/1000','1','media/blender-bare-duo.webp']]},
- {s:'om-de-beurt',f:'om_de_beurt.prj',t:'Om de Beurt',k:'CMD group project',y:'2026',c:['Graphic Design','UI/UX'],
-  short:'A four-colour card game that gets young and old people talking. Tested at a day centre for older adults.',
-  role:'Member of a CMD project group, made for VONC.',
-  lede:'A conversation game with four colours and simple rules, designed so that two generations take turns, listen and ask.',
-  sec:[['Testing','We tested the prototype at a day centre and changed the cards based on what we saw at the table.'],
-       ['Now','A prototype video is in production.']],
-  pl:[['Cards on the table','BEURT','g','16/9','0'],['Card set, flat lay','OM','l','4/5','2'],['Test session','DE','k','3/4','1']],
-  todo:'Missing: my own contribution within the group, card photos, video stills.'}
+ {s:'doekoe',f:'doekoe.fig',t:'Doekoe',k:'CMD group project',y:'2026',c:['UI/UX','Motion Design'],
+  short:'An app where young people find small paid jobs in their own neighbourhood and save part of what they earn.',
+  role:'Researcher, prototyper and motion designer in team #HEX, with Aya Achehboune, Tarun Yelagandula and Valeria Cantsheva. Client: Avres, with the municipalities of Gorinchem, Molenlanden and Vijfheerenlanden.',
+  lede:'Doekoe came out of the GeldLab during Money Week: earn something on the side without a fixed job, and save while you do it. Our team tested whether the idea really works for young people and for the people who hire them.',
+  sec:[['My research','I took the money side: what stops young people from starting to earn or save? I compared GoHenry with Fiverr, worked through a gamification framework, read the literature and ran two focus groups that I transcribed word for word. Fieldwork in Gorinchem I did together with Tarun.'],
+       ['Three insights','A reward only lowers the threshold when it follows the first, simple step. Young people are often already motivated to save; what is missing is trust and knowledge. A concrete savings goal is what makes the difference. I also designed the research poster for the team.'],
+       ['Prototype','I was the team’s prototyper, mid-fi and hi-fi in Figma. Every feature traces back to the research: part of each payout goes to the savings goal automatically, a check when you withdraw against your goal, approval from a parent or guardian for minors, and an independent help line.'],
+       ['Prototype video','Storyboarded first, then animated in After Effects with the real hi-fi screens. UI motion with match cuts instead of a lot of text, so the client sees in seconds what the app does: from choosing a savings goal to the first job, the payout and a badge.']],
+  pl:[['Prototype video, animated in After Effects','DOEKOE','k','16/9','0','media/doekoe-video.webp','media/doekoe-video.mp4'],
+      ['Welcome: look at jobs first, make an account later','DK','l','1170/2532','2','media/doekoe-welkom.webp'],
+      ['Jobs nearby, with the savings goal on top','€','g','1170/2532','1','media/doekoe-klussen.webp'],
+      ['A job: what it pays and what others say','','','1170/2532','','media/doekoe-klus.webp'],
+      ['Choose what you save for, and how much per job','','','1170/2532','','media/doekoe-doel.webp'],
+      ['Savings pots','','','1170/2532','','media/doekoe-spaarpot.webp'],
+      ['First job done: the badge comes right away','','','1170/2532','','media/doekoe-klaar.webp'],
+      ['Under 16? A parent or guardian approves','','','1170/2532','','media/doekoe-ouder.webp'],
+      ['Help line, without pressure from the employer','','','1170/2532','','media/doekoe-hulp.webp'],
+      ['A check before withdrawing against your goal','','','1170/2532','','media/doekoe-check.webp'],
+      ['Insight 1: reward the first step','','','1000/627','','media/doekoe-inzicht-1.webp'],
+      ['Insight 2: trust and knowledge, not motivation','','','1000/439','','media/doekoe-inzicht-2.webp'],
+      ['Insight 3: a concrete goal','','','1000/627','','media/doekoe-inzicht-3.webp']]}
 ];
 const CATS=['All','Branding','Graphic Design','UI/UX','Motion Design','3D','Art Direction'];
 const LAB=[
@@ -834,7 +847,7 @@ ${nextBlock()}<nav class="cnav" aria-label="More files"><button type="button" da
 }
 
 /* ================= ABOUT.EXE ================= */
-function aboutBody(){const mods=[['Graphic Design','Garment graphics, campaign posts, a card game.',['jouz-studio','om-de-beurt']],['Branding & Art Direction','A label’s identity and its campaigns, an identity for a pitch.',['jouz-studio','the-archivist']],['UI/UX Design','Websites, an app and tool interfaces, from research to screens.',['the-archivist','nour','huh','automatte']],['Motion Design','Campaign film, and tools that speed up my own motion work.',['jouz-studio','huh','automatte']],['Digital Experiences','Things people use: a language app, a site built around a quiz.',['nour','the-archivist']]];
+function aboutBody(){const mods=[['Graphic Design','Garment graphics, campaign posts, a research poster.',['jouz-studio','doekoe']],['Branding & Art Direction','A label’s identity and its campaigns, an identity for a pitch, 3D product renders.',['jouz-studio','the-archivist','blender']],['UI/UX Design','Websites, apps and tool interfaces, from research to screens.',['the-archivist','nour','doekoe','huh','automatte']],['Motion Design','Campaign films, explainers, UI animation, and tools that speed up my own motion work.',['motion','jouz-studio','doekoe','huh','automatte']],['Digital Experiences','Things people use: a language app, a site built around a quiz.',['nour','the-archivist']]];
  return `<div class="ab"><div>${plate(['portrait, black and white','JH','g','3/4','2'])}
 <dl class="spec"><dt>User</dt><dd>Jhaz</dd><dt>Base</dt><dd>Rotterdam, NL</dd><dt>Study</dt><dd>Communication &amp; Multimedia Design</dd><dt>Runs</dt><dd>Jouz Studio, since about 2024</dd><dt>Open to</dt><dd><b class="avail-i">Jobs, internships, freelance</b></dd></dl></div>
 <div><h2>I learned design by having to ship it.</h2>
