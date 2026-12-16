@@ -12,11 +12,11 @@
 <meta name="author" content="Jhaz Muhamad">
 <meta name="theme-color" content="#397F91">
 <meta property="og:description" content="The portfolio of Jhaz, built as a personal operating system.">
-<link rel="canonical" href="https://jhazmuhamad-art.github.io/">
-<meta property="og:url" content="https://jhazmuhamad-art.github.io/">
-<meta property="og:image" content="https://jhazmuhamad-art.github.io/og.png">
+<link rel="canonical" href="https://jhazmuhamad.com/">
+<meta property="og:url" content="https://jhazmuhamad.com/">
+<meta property="og:image" content="https://jhazmuhamad.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jhaz Muhamad", "url": "https://jhazmuhamad-art.github.io/", "jobTitle": "Graphic designer, art director and motion maker", "seeks": {"@type": "Demand", "description": "Jobs, internships and freelance projects"}, "email": "mailto:jhazmuhamad@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"}, "sameAs": ["https://www.instagram.com/jhzmhd/", "https://www.linkedin.com/in/jhaz-muhamad"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jhaz Muhamad", "url": "https://jhazmuhamad.com/", "jobTitle": "Graphic designer, art director and motion maker", "seeks": {"@type": "Demand", "description": "Jobs, internships and freelance projects"}, "email": "mailto:jhazmuhamad@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"}, "sameAs": ["https://www.instagram.com/jhzmhd/", "https://www.linkedin.com/in/jhaz-muhamad"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -628,7 +628,7 @@ const P=[
   short:'An app where young people find small paid jobs in their own neighbourhood, build work experience and save for a goal of their own.',
   role:'Team #HEX, with Aya Achehboune, Tarun Yelagandula and Valeria Cantsheva. My part: research on the money side, the prototype, the motion video and, in the hi-fi, K2: choosing a job and responding. Client: Avres, with the municipalities of Gorinchem, Molenlanden and Vijfheerenlanden.',
   lede:'Doekoe came out of the GeldLab during Money Week: earn something on the side without a fixed job, and save while you do it. Over two design challenges we went from research to a tested prototype, a hi-fi app and a case study.',
-  live:'https://doekoe-prototype.netlify.app',liveLabel:'Open the clickable prototype',
+  live:'https://doekoe.jhazmuhamad.com',liveLabel:'Read the case study',live2:'https://doekoe-prototype.netlify.app',liveLabel2:'Open the clickable prototype',
   sec:[['Research','I took the money side: what stops young people from starting to earn or save? I compared GoHenry with Fiverr, worked through a gamification framework, read the literature and ran two focus groups. What came out: motivation is often already there. Trust and knowing what to expect at the first job are the real thresholds, and a concrete savings goal helps to keep going.'],
        ['From guidelines to K2','The team set five guidelines, each with a measure: safety and support, transparency about who hires you, growth and matching, money overview and saving, inclusion and starter jobs. My part of the app, K2, is the moment it all comes together: pick a job, see what it pays and who the client is, respond, and know what happens next.'],
        ['Test and iteration','In test round 1, the tester responded on their own and understood the job info, but still had questions about payment, cancelling and safety. So the hi-fi job page now says when you get paid, what the ID check means, how to cancel and where to find help, and you can ask a question before you respond. The hi-fi itself has not been tested yet, and the case study says so.'],
@@ -904,7 +904,7 @@ function initContact(el){const n=$('#cfN',el),m=$('#cfM',el),go=$('#cfGo',el),st
 
 /* ================= live work: prototypes + live links ================= */
 const ext=(href,label,cls='')=>`<a${cls?` class="${cls}"`:''} href="${esc(href)}" target="_blank" rel="noopener">${label}<span class="sr"> (opens in a new tab)</span></a>`;
-const acts=(p,small)=>p.live?`<div class="acts">${ext(p.live,esc(p.liveLabel||'Open the live site'),'btn '+(small?'':'red'))}</div>`:'';
+const acts=(p,small)=>p.live?`<div class="acts">${ext(p.live,esc(p.liveLabel||'Open the live site'),'btn '+(small?'':'red'))}${p.live2&&!small?ext(p.live2,esc(p.liveLabel2),'btn'):''}</div>`:'';
 /* ================= nudging: the route ================= */
 const ROUTE=[['work','Work','WORK.EXE'],['case','Case','a project'],['about','About','ABOUT.EXE'],['contact','Contact','CONTACT.EXE']];
 const done=new Set((store.get('jz-route')||'').split(',').filter(Boolean));
