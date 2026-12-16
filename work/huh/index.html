@@ -40,7 +40,10 @@ dt{color:var(--g)}dd{margin:0}
 .plate[data-v="1"] b{left:auto;right:-.1em;top:-.08em;bottom:auto}.plate[data-v="2"] b{font-size:110cqw;left:-.2em;top:18%}
 .plate small{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:4px 8px;background:var(--ink);color:var(--silver);font:14px/1.1 Silkscreen,monospace}
 .plate img,.plate video{display:block;width:100%;height:100%;object-fit:cover}
-.full{margin-top:64px}.full .plate{max-height:72vh}
+.full{margin-top:64px}.full .plate{max-height:72vh;max-width:calc(72vh * (var(--r)))}
+.pair .plate{max-height:80vh;max-width:calc(80vh * (var(--r)))}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:40px 24px;margin-top:64px;align-items:start}.gal figure{margin:0}
+@media(prefers-reduced-motion:reduce){video{animation:none}}
 .blk{padding-top:64px}.blk h2{grid-column:1/4;margin:0;font-size:15px;font-weight:600}.blk p{grid-column:4/10;margin:0;max-width:62ch}
 .pair{margin-top:64px;align-items:start}.pair figure{margin:0}.pair .a{grid-column:1/6}.pair .b{grid-column:7/13;margin-top:64px}
 figcaption{margin-top:8px;font-size:13px;color:var(--g)}
@@ -66,10 +69,11 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 <dl><dt>Type</dt><dd>Tool in progress</dd><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>Concept, interface design, transition and preset design.</dd><dt>Fields</dt><dd>Motion Design, UI/UX</dd></dl>
 <p class="lede">I kept rebuilding the same glitch transitions by hand. So I started a plugin that does them, and turns text animations I like into presets.</p>
 <div class="acts"><a class="btn" href="/#p-huh">Open in JHAZ OS</a></div></header>
-<div class="full"><div class="plate" data-t="l" data-v="0" style="--r:16/9"><b aria-hidden="true" data-w="huh."></b><small>Placeholder: Panel interface</small></div></div>
+<div class="full"><div class="plate" style="--r:1000/690"><video src="/media/huh-ae.mp4" poster="/media/huh-ae.webp" muted loop playsinline autoplay preload="metadata" aria-label="The panel docked in After Effects"></video></div></div>
 <section class="blk g"><h2>Interface</h2><p>The panel looks like a piece of hardware: a small screen, keycaps and one big knob. Soft, tactile, and quick to read while you’re deep in a timeline.</p></section>
-<div class="pair g"><figure class="a"><div class="plate" data-t="k" data-v="2" style="--r:1/1"><b aria-hidden="true" data-w="GL"></b><small>Placeholder: Transition frames</small></div><figcaption>Transition frames</figcaption></figure><figure class="b"><div class="plate" data-t="g" data-v="1" style="--r:4/5"><b aria-hidden="true" data-w="HUH"></b><small>Placeholder: Knob detail</small></div><figcaption>Knob detail</figcaption></figure></div>
+<div class="pair g"><figure class="a"><div class="plate" style="--r:330/590"><video src="/media/huh-panel.mp4" poster="/media/huh-panel.webp" muted loop playsinline autoplay preload="metadata" aria-label="Panel interface: screen, keycaps, one big knob"></video></div><figcaption>Panel interface: screen, keycaps, one big knob</figcaption></figure><figure class="b"><div class="plate" style="--r:900/466"><video src="/media/huh-glitch.mp4" poster="/media/huh-glitch.webp" muted loop playsinline autoplay preload="metadata" aria-label="Glitch transition test"></video></div><figcaption>Glitch transition test</figcaption></figure></div>
 <section class="blk g"><h2>Status</h2><p>In development. More transition types beyond glitch are planned.</p></section>
+
 </article>
 </main>
 <nav class="next" aria-label="More projects"><a href="/work/nour/"><span>Previous project</span><b>Nour</b></a><a href="/work/automatte/"><span>Next project</span><b>AutoMatte</b></a></nav>

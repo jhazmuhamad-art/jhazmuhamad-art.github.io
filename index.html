@@ -514,6 +514,10 @@ a{color:inherit}
 /* 5. case imagery never outgrows the reading column on wide desks */
 .case .full .plate{max-height:72vh}
 .case .full .plate.img img{object-position:top center}
+.case .full .plate.img{max-width:calc(72vh * (var(--r)));max-height:none}
+.case .pair .plate.img{max-height:80vh;max-width:calc(80vh * (var(--r)))}
+.case .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--s5) var(--s4);margin-top:var(--s8);align-items:start}
+.case .gal figure{margin:0}
 
 /* ================= QA layer ================= */
 .avail{display:inline-flex;align-items:center;gap:var(--s2);padding:6px 10px;background:var(--ink);color:var(--silver)!important;font:var(--t-px)/1 var(--px)!important;max-width:none!important}
@@ -541,7 +545,17 @@ const P=[
   sec:[['What it is','A small label from Rotterdam with one line it keeps coming back to: “From a part, to the whole truth.” It is printed on the back of the first longsleeve.'],
        ['Drops','The batik jersey, made for Indonesian Independence Day, became the drop that defined the label. The latest capsule goes quieter: a green heavyweight hoodie with a tone-on-tone wordmark, a yellow tee with a red diamond label on the sleeve, and a canvas crossbody bag.'],
        ['How it gets made','Campaigns are mostly shot and cut by me: short cinematic pieces for TikTok, static graphic posts for Instagram. The store, the product pages and the sign-up flow are mine too.']],
-  pl:[['Campaign still, wide','JOUZ','k','16/9','0'],['Garment detail: sleeve label','JZ','g','4/5','2'],['Lookbook portrait','FROM A PART','l','3/4','1']],
+  pl:[['Campaign film, shot and cut by me','JOUZ','k','4/3','0','media/jouz-film.webp','media/jouz-film.mp4'],
+      ['Campaign edit for TikTok, styled as a game menu','JZ','g','9/16','2','media/jouz-gta.webp','media/jouz-gta.mp4'],
+      ['Lookbook, the striped longsleeve','FROM A PART','l','4/5','1','media/jouz-shoot-46.webp'],
+      ['Lookbook, tee and longsleeve','','','4/5','','media/jouz-shoot-16.webp'],
+      ['Longsleeve flat, back: “from a part”','','','4/5','','media/jouz-flat-back.webp'],
+      ['Longsleeve flat, front with pocket patch','','','4/5','','media/jouz-flat-front.webp'],
+      ['Bag with tone-on-tone wordmark','','','4/5','','media/jouz-shoot-34.webp'],
+      ['Neck label: “don’t spill”','','','4/5','','media/jouz-shoot-63.webp'],
+      ['Green heavyweight hoodie','','','4/5','','media/jouz-shoot-26.webp'],
+      ['Campaign clip, washing line','','','4/3','','media/jouz-wash.webp','media/jouz-wash.mp4'],
+      ['Lookbook, seated','','','4/5','','media/jouz-shoot-72.webp']],
   todo:'Missing: final campaign images and drop photography.'},
  {s:'the-archivist',f:'the_archivist.prj',t:'The Archivist',k:'Self-initiated concept',y:'2026',c:['UI/UX','Branding'],
   short:'A new website, identity and customer journey for an archive-services bureau in Rotterdam.',
@@ -552,7 +566,10 @@ const P=[
        ['From situation to service','“Herkent u dit?” opens with three situations people actually recognise: unlabelled boxes in a cellar, fragile photos that are requested more and more, a move where not everything needs keeping. Each one leads straight to the right service. The services themselves are grouped as advice, execution and knowledge.'],
        ['Trust before contact','Six steps from first conversation to aftercare, an Archiefscan of three questions, team profiles filed as tabs on folders, and a short FAQ about costs and confidentiality. The contact form asks what kind of archive it is, so the first reply can already be specific.'],
        ['Status','Concept preview, kept out of search engines. Some copy and photos are still placeholders. If it goes online, it becomes a proper paid project.']],
-  pl:[['Homepage of the new concept, desktop','ARCHIVE','l','16/9','0'],['Homepage, mobile','AR','g','9/16','2'],['Team profiles as folder tabs','THE','k','4/5','1']],
+  pl:[['Header and hero of the concept, from the pitch deck','ARCHIVE','l','1400/989','0','media/archivist-14.webp'],
+      ['“Herkent u dit?”: situations first, then the cases','AR','g','1400/989','2','media/archivist-15.webp'],
+      ['Archiefscan: three questions before contact','THE','k','1400/989','1','media/archivist-17.webp'],
+      ['Nine pages, one whole: the full site map','','','1400/989','','media/archivist-19.webp']],
   todo:'Missing: screenshots of the new concept and the research summary behind the design choices.'},
  {s:'nour',f:'nour.app',t:'Nour',k:'Personal project',y:'2026',c:['UI/UX'],
   short:'A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.',
@@ -569,7 +586,9 @@ const P=[
   lede:'I kept rebuilding the same glitch transitions by hand. So I started a plugin that does them, and turns text animations I like into presets.',
   sec:[['Interface','The panel looks like a piece of hardware: a small screen, keycaps and one big knob. Soft, tactile, and quick to read while you’re deep in a timeline.'],
        ['Status','In development. More transition types beyond glitch are planned.']],
-  pl:[['Panel interface','huh.','l','16/9','0'],['Transition frames','GL','k','1/1','2'],['Knob detail','HUH','g','4/5','1']],
+  pl:[['The panel docked in After Effects','huh.','l','1000/690','0','media/huh-ae.webp','media/huh-ae.mp4'],
+      ['Panel interface: screen, keycaps, one big knob','GL','k','330/590','2','media/huh-panel.webp','media/huh-panel.mp4'],
+      ['Glitch transition test','HUH','g','900/466','1','media/huh-glitch.webp','media/huh-glitch.mp4']],
   todo:'Missing: panel renders and transition clips.'},
  {s:'automatte',f:'automatte.aex',t:'AutoMatte',k:'Tool in progress',y:'2026',c:['Motion Design','UI/UX'],
   short:'Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.',
@@ -577,7 +596,7 @@ const P=[
   lede:'A matte is faster to work with than a transparent export, so the tool gives you exactly that and nothing else.',
   sec:[['Interface','Built in the same hardware family as huh.: light grey body, black screen, one big knob.'],
        ['Next','Choosing the subject or the background before the matte is made.']],
-  pl:[['Matte output, side by side','MATTE','k','16/9','0'],['Panel interface','AM','l','4/5','2'],['Hair edge, close-up','AUTO','g','3/4','1']],
+  pl:[['Matte output: black and white, ready to use as a track matte','MATTE','k','9/16','0','media/automatte-matte.webp','media/automatte-matte.mp4'],['Panel interface','AM','l','4/5','2'],['Hair edge, close-up','AUTO','g','3/4','1']],
   todo:'Missing: before/after frames and panel renders.'},
  {s:'om-de-beurt',f:'om_de_beurt.prj',t:'Om de Beurt',k:'CMD group project',y:'2026',c:['Graphic Design','UI/UX'],
   short:'A four-colour card game that gets young and old people talking. Tested at a day centre for older adults.',
@@ -606,7 +625,8 @@ const mobile=()=>matchMedia('(max-width: 900px)').matches;
 const deskSize=()=>({width:desk.clientWidth,height:desk.clientHeight});
 const zoomF=()=>{const r=desk.getBoundingClientRect().width;return r&&desk.clientWidth?r/desk.clientWidth:1};
 /* a plate is one media slot: [caption, crop word, tone, ratio, variant, image src?, video src?]. Video uses the image as poster. */
-const plate=(a)=>a[6]?`<div class="plate img" style="--r:${a[3]}"><video src="${esc(a[6])}"${a[5]?` poster="${esc(a[5])}"`:''} muted loop playsinline controls preload="none" aria-label="${esc(a[0])}"></video></div>`
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plate=(a,thumb)=>a[6]&&!thumb?`<div class="plate img" style="--r:${a[3]}"><video src="${esc(a[6])}"${a[5]?` poster="${esc(a[5])}"`:''} muted loop playsinline ${RM?'controls preload="none"':'autoplay preload="metadata"'} aria-label="${esc(a[0])}"></video></div>`
  :a[5]?`<div class="plate img" style="--r:${a[3]}"><img src="${esc(a[5])}" alt="${esc(a[0])}" loading="lazy" decoding="async"></div>`
  :`<div class="plate" data-t="${a[2]}" data-v="${a[4]}" style="--r:${a[3]}"><b aria-hidden="true" data-w="${esc(a[1])}"></b><small>Placeholder: ${esc(a[0])}</small></div>`;
 /* a broken image or video becomes a labelled slot instead of a browser error icon */
@@ -752,11 +772,11 @@ function initWork(el){let cat='All',sel=P[0].s;
   const grid=$('#grid',el),det=$('#det',el);
   const draw=()=>{const list=P.filter(p=>cat==='All'||p.c.includes(cat));
     if(!list.find(p=>p.s===sel))sel=list[0]?.s;
-    $('#path',el).textContent='C:/JHAZ/WORK/'+cat.toUpperCase().replace(/\s|\//g,'_')+'  '+list.length+' file'+(list.length===1?'':'s')+'. Images are placeholders.';
-    grid.innerHTML=list.length?list.map(p=>`<li><button type="button" class="file" data-s="${p.s}" aria-current="${p.s===sel}">${plate(Object.assign([...p.pl[0]],{3:'4/3'}))}<span class="fn">${esc(p.f)}</span><span class="ty">${esc(p.k)}, ${esc(p.y)}</span></button></li>`).join(''):`<li class="ex-path">Nothing filed here yet.</li>`;
+    $('#path',el).textContent='C:/JHAZ/WORK/'+cat.toUpperCase().replace(/\s|\//g,'_')+'  '+list.length+' file'+(list.length===1?'':'s')+'.';
+    grid.innerHTML=list.length?list.map(p=>`<li><button type="button" class="file" data-s="${p.s}" aria-current="${p.s===sel}">${plate(Object.assign([...p.pl[0]],{3:'4/3'}),1)}<span class="fn">${esc(p.f)}</span><span class="ty">${esc(p.k)}, ${esc(p.y)}</span></button></li>`).join(''):`<li class="ex-path">Nothing filed here yet.</li>`;
     drawDet()};
   const drawDet=()=>{const p=by[sel];
-    det.innerHTML=p?`${plate(p.pl[1])}<h2>${esc(p.t)}</h2><p>${esc(p.short)}</p><dl><dt>Type</dt><dd>${esc(p.k)}</dd><dt>Year</dt><dd>${esc(p.y)}</dd><dt>Filed under</dt><dd>${esc(p.c.join(', '))}</dd></dl><button type="button" class="btn red" data-case="${p.s}">Open file</button>${acts(p,1)}<span class="tip">Point at a file to preview it. Click to open.</span>`:''};
+    det.innerHTML=p?`${plate(p.pl[1],1)}<h2>${esc(p.t)}</h2><p>${esc(p.short)}</p><dl><dt>Type</dt><dd>${esc(p.k)}</dd><dt>Year</dt><dd>${esc(p.y)}</dd><dt>Filed under</dt><dd>${esc(p.c.join(', '))}</dd></dl><button type="button" class="btn red" data-case="${p.s}">Open file</button>${acts(p,1)}<span class="tip">Point at a file to preview it. Click to open.</span>`:''};
   draw();
   el.querySelector('.ex-side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$$('.ex-side button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
   grid.addEventListener('click',e=>{const b=e.target.closest('.file');if(b)goCase(b.dataset.s)});
@@ -778,6 +798,7 @@ function openCase(s){const p=by[s];if(!p)return;mark('case');
 <section class="blk cg"><h3>${esc(p.sec[0][0])}</h3><p>${esc(p.sec[0][1])}</p></section>
 <div class="pair cg"><figure class="a">${plate(b)}<figcaption>${esc(b[0])}</figcaption></figure><figure class="b">${plate(c)}<figcaption>${esc(c[0])}</figcaption></figure></div>
 ${p.sec.slice(1).map(x=>`<section class="blk cg"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></section>`).join('')}
+${p.pl.length>3?`<div class="gal">${p.pl.slice(3).map(g=>`<figure>${plate(g)}<figcaption>${esc(g[0])}</figcaption></figure>`).join('')}</div>`:''}
 </article>
 ${nextBlock()}<nav class="cnav" aria-label="More files"><button type="button" data-case="${pv.s}"><span>Previous file</span><b>${esc(pv.t)}</b></button><button type="button" data-case="${nx.s}"><span>Next file</span><b>${esc(nx.t)}</b></button></nav>`;
   el.querySelector('.wb').scrollTop=0;
@@ -866,7 +887,7 @@ $('#icons').addEventListener('focusin',e=>{const b=e.target.closest('.ic');if(b)
 const L=document.createElement('div');L.className='launcher';L.id='launch';
 L.innerHTML=`<span class="wm" aria-hidden="true">JHAZ<i style="font-style:normal;color:var(--red)">.</i></span><p>Graphic designer, art director and motion maker from Rotterdam. Everything I make is filed in here.</p><p class="avail">Available for jobs, internships and freelance.</p>
 <ul class="apps">${APPS.map(a=>`<li><button type="button" data-open="${a.id}">${icon(a.id,'#0F2A33')}<span><b>${a.n}</b><small>${esc(a.d)}</small></span></button></li>`).join('')}</ul>
-<p class="feat-h">Last opened file</p><button type="button" class="feat" data-case-l="${P[0].s}">${plate(P[0].pl[0])}<span class="px"><span>${esc(P[0].f)}</span><span>Open</span></span></button>`;
+<p class="feat-h">Last opened file</p><button type="button" class="feat" data-case-l="${P[0].s}">${plate(P[0].pl[0],1)}<span class="px"><span>${esc(P[0].f)}</span><span>Open</span></span></button>`;
 desk.insertBefore(L,layer);
 L.addEventListener('click',e=>{const b=e.target.closest('[data-case-l]');if(b)goCase(b.dataset.caseL)});
 

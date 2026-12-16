@@ -40,7 +40,10 @@ dt{color:var(--g)}dd{margin:0}
 .plate[data-v="1"] b{left:auto;right:-.1em;top:-.08em;bottom:auto}.plate[data-v="2"] b{font-size:110cqw;left:-.2em;top:18%}
 .plate small{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:4px 8px;background:var(--ink);color:var(--silver);font:14px/1.1 Silkscreen,monospace}
 .plate img,.plate video{display:block;width:100%;height:100%;object-fit:cover}
-.full{margin-top:64px}.full .plate{max-height:72vh}
+.full{margin-top:64px}.full .plate{max-height:72vh;max-width:calc(72vh * (var(--r)))}
+.pair .plate{max-height:80vh;max-width:calc(80vh * (var(--r)))}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:40px 24px;margin-top:64px;align-items:start}.gal figure{margin:0}
+@media(prefers-reduced-motion:reduce){video{animation:none}}
 .blk{padding-top:64px}.blk h2{grid-column:1/4;margin:0;font-size:15px;font-weight:600}.blk p{grid-column:4/10;margin:0;max-width:62ch}
 .pair{margin-top:64px;align-items:start}.pair figure{margin:0}.pair .a{grid-column:1/6}.pair .b{grid-column:7/13;margin-top:64px}
 figcaption{margin-top:8px;font-size:13px;color:var(--g)}
@@ -66,10 +69,11 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 <dl><dt>Type</dt><dd>Self-initiated concept</dd><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>Research, concept, UX, UI, customer experience and visual identity.</dd><dt>Fields</dt><dd>UI/UX, Branding</dd></dl>
 <p class="lede">An unsolicited concept, made to pitch. The site starts from the situation a visitor is in, not from the list of services the bureau offers.</p>
 <div class="acts"><a class="btn pk" href="https://the-archivist-concept.netlify.app" target="_blank" rel="noopener">Open the concept site<span class="sr"> (opens in a new tab)</span></a><a class="btn" href="/#p-the-archivist">Open in JHAZ OS</a></div></header>
-<div class="full"><div class="plate" data-t="l" data-v="0" style="--r:16/9"><b aria-hidden="true" data-w="ARCHIVE"></b><small>Placeholder: Homepage of the new concept, desktop</small></div></div>
+<div class="full"><div class="plate" style="--r:1400/989"><img src="/media/archivist-14.webp" alt="Header and hero of the concept, from the pitch deck" loading="lazy" decoding="async"></div></div>
 <section class="blk g"><h2>Why</h2><p>The existing site does not show the care that goes into the work. I rebuilt the journey from a visitor’s first question to the moment they get in touch.</p></section>
-<div class="pair g"><figure class="a"><div class="plate" data-t="g" data-v="2" style="--r:9/16"><b aria-hidden="true" data-w="AR"></b><small>Placeholder: Homepage, mobile</small></div><figcaption>Homepage, mobile</figcaption></figure><figure class="b"><div class="plate" data-t="k" data-v="1" style="--r:4/5"><b aria-hidden="true" data-w="THE"></b><small>Placeholder: Team profiles as folder tabs</small></div><figcaption>Team profiles as folder tabs</figcaption></figure></div>
+<div class="pair g"><figure class="a"><div class="plate" style="--r:1400/989"><img src="/media/archivist-15.webp" alt="“Herkent u dit?”: situations first, then the cases" loading="lazy" decoding="async"></div><figcaption>“Herkent u dit?”: situations first, then the cases</figcaption></figure><figure class="b"><div class="plate" style="--r:1400/989"><img src="/media/archivist-17.webp" alt="Archiefscan: three questions before contact" loading="lazy" decoding="async"></div><figcaption>Archiefscan: three questions before contact</figcaption></figure></div>
 <section class="blk g"><h2>From situation to service</h2><p>“Herkent u dit?” opens with three situations people actually recognise: unlabelled boxes in a cellar, fragile photos that are requested more and more, a move where not everything needs keeping. Each one leads straight to the right service. The services themselves are grouped as advice, execution and knowledge.</p></section><section class="blk g"><h2>Trust before contact</h2><p>Six steps from first conversation to aftercare, an Archiefscan of three questions, team profiles filed as tabs on folders, and a short FAQ about costs and confidentiality. The contact form asks what kind of archive it is, so the first reply can already be specific.</p></section><section class="blk g"><h2>Status</h2><p>Concept preview, kept out of search engines. Some copy and photos are still placeholders. If it goes online, it becomes a proper paid project.</p></section>
+<div class="gal"><figure><div class="plate" style="--r:1400/989"><img src="/media/archivist-19.webp" alt="Nine pages, one whole: the full site map" loading="lazy" decoding="async"></div><figcaption>Nine pages, one whole: the full site map</figcaption></figure></div>
 </article>
 </main>
 <nav class="next" aria-label="More projects"><a href="/work/jouz-studio/"><span>Previous project</span><b>Jouz Studio</b></a><a href="/work/nour/"><span>Next project</span><b>Nour</b></a></nav>

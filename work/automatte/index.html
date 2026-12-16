@@ -40,7 +40,10 @@ dt{color:var(--g)}dd{margin:0}
 .plate[data-v="1"] b{left:auto;right:-.1em;top:-.08em;bottom:auto}.plate[data-v="2"] b{font-size:110cqw;left:-.2em;top:18%}
 .plate small{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:4px 8px;background:var(--ink);color:var(--silver);font:14px/1.1 Silkscreen,monospace}
 .plate img,.plate video{display:block;width:100%;height:100%;object-fit:cover}
-.full{margin-top:64px}.full .plate{max-height:72vh}
+.full{margin-top:64px}.full .plate{max-height:72vh;max-width:calc(72vh * (var(--r)))}
+.pair .plate{max-height:80vh;max-width:calc(80vh * (var(--r)))}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:40px 24px;margin-top:64px;align-items:start}.gal figure{margin:0}
+@media(prefers-reduced-motion:reduce){video{animation:none}}
 .blk{padding-top:64px}.blk h2{grid-column:1/4;margin:0;font-size:15px;font-weight:600}.blk p{grid-column:4/10;margin:0;max-width:62ch}
 .pair{margin-top:64px;align-items:start}.pair figure{margin:0}.pair .a{grid-column:1/6}.pair .b{grid-column:7/13;margin-top:64px}
 figcaption{margin-top:8px;font-size:13px;color:var(--g)}
@@ -66,10 +69,11 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 <dl><dt>Type</dt><dd>Tool in progress</dd><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>Concept and interface design.</dd><dt>Fields</dt><dd>Motion Design, UI/UX</dd></dl>
 <p class="lede">A matte is faster to work with than a transparent export, so the tool gives you exactly that and nothing else.</p>
 <div class="acts"><a class="btn" href="/#p-automatte">Open in JHAZ OS</a></div></header>
-<div class="full"><div class="plate" data-t="k" data-v="0" style="--r:16/9"><b aria-hidden="true" data-w="MATTE"></b><small>Placeholder: Matte output, side by side</small></div></div>
+<div class="full"><div class="plate" style="--r:9/16"><video src="/media/automatte-matte.mp4" poster="/media/automatte-matte.webp" muted loop playsinline autoplay preload="metadata" aria-label="Matte output: black and white, ready to use as a track matte"></video></div></div>
 <section class="blk g"><h2>Interface</h2><p>Built in the same hardware family as huh.: light grey body, black screen, one big knob.</p></section>
 <div class="pair g"><figure class="a"><div class="plate" data-t="l" data-v="2" style="--r:4/5"><b aria-hidden="true" data-w="AM"></b><small>Placeholder: Panel interface</small></div><figcaption>Panel interface</figcaption></figure><figure class="b"><div class="plate" data-t="g" data-v="1" style="--r:3/4"><b aria-hidden="true" data-w="AUTO"></b><small>Placeholder: Hair edge, close-up</small></div><figcaption>Hair edge, close-up</figcaption></figure></div>
 <section class="blk g"><h2>Next</h2><p>Choosing the subject or the background before the matte is made.</p></section>
+
 </article>
 </main>
 <nav class="next" aria-label="More projects"><a href="/work/huh/"><span>Previous project</span><b>huh.</b></a><a href="/work/om-de-beurt/"><span>Next project</span><b>Om de Beurt</b></a></nav>
