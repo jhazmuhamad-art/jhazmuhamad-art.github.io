@@ -1,14 +1,4 @@
 {
-  "trailingSlash": true,
-  "headers": [
-    {
-      "source": "/(media|fonts|assets)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    }
-  ]
+  "cleanUrls": false,
+  "trailingSlash": true
 }

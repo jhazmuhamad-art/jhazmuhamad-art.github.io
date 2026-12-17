@@ -1,7 +1,10 @@
-# jhazmuhamad.com
+# JHAZ OS
 
-Portfolio of Jhaz Muhamad. Static site, served by Vercel from this repo (every push to `main` goes live).
+Portfolio of Jhaz Muhamad — graphic designer, art director and motion maker from Rotterdam.
+Available for jobs, internships and freelance: jhazmuhamad@gmail.com
 
-- `index.html` — work overview, `/work/<project>/` — case studies, `/about/`, `/contact/`, `404.html`
-- `assets/` CSS and a small JS file (the site works without it), `fonts/` self-hosted Silkscreen + IBM Plex, `media/` images and clips
-- `src/` — the generator: `content.py` (structure), `p.json` (project copy), `build2.py` (writes the site)
+- `index.html` — JHAZ OS, the portfolio as a personal operating system
+- `work/<project>/` — every project as its own readable, indexable page
+- `sitemap.xml`, `robots.txt`, `404.html`, `og.png`
+
+Generated from the JHAZ OS source; edit the source and rebuild rather than editing these files by hand.
