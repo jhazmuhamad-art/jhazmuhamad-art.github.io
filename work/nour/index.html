@@ -14,18 +14,18 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Jhaz Muhamad">
-<meta name="theme-color" content="#397F91">
+<meta name="theme-color" content="#777B50">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--silver:#E6E8E8;--paper:#f6f7f7;--ice:#A6C8CE;--teal:#397F91;--peri:#A4B7E8;--pink:#E9A8B9;--ink:#0F2A33;--g:#4a6a73}
+:root{--silver:#E9E2D2;--paper:#F4EFE4;--ice:#C5A66B;--teal:#777B50;--peri:#C5A66B;--pink:#B65C3D;--ink:#1D211B;--g:#5C5E47}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Pixelify Sans",ui-monospace,monospace;-webkit-font-smoothing:antialiased}
 a{color:inherit}:focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--pink)}
-.bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:linear-gradient(#f7f9f9,#d6dee0);border-bottom:1px solid rgba(15,42,51,.22);font:16px/1 Silkscreen,monospace;text-transform:uppercase}
+.bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:linear-gradient(#F6F2EA,#D6D3C8);border-bottom:1px solid rgba(29,33,27,.22);font:16px/1 Silkscreen,monospace;text-transform:uppercase}
 .bar a{text-decoration:none;padding:10px 0}.bar .me::before{content:"";display:inline-block;width:8px;height:8px;background:var(--pink);margin-right:8px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);font:16px/1 Silkscreen,monospace;text-decoration:none;text-transform:uppercase}
-.btn:hover{background:var(--ink);color:var(--silver)}.btn.pk{background:var(--pink)}
+.btn:hover{background:var(--ink);color:var(--silver)}.btn.pk{background:#9A4A2F;border-color:#9A4A2F;color:var(--silver)}
 main{max-width:1280px;margin:0 auto;padding:clamp(32px,6vw,64px) clamp(16px,4vw,48px) 0}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 h1{grid-column:1/13;margin:0 0 48px;font:700 clamp(36px,8vw,128px)/.95 Silkscreen,monospace;letter-spacing:-.125em;overflow-wrap:anywhere}
@@ -33,8 +33,8 @@ dl{grid-column:1/5;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr
 dt{color:var(--g)}dd{margin:0}
 .lede{grid-column:6/13;margin:0;font-size:clamp(20px,1.7vw,24px);line-height:1.4;max-width:34ch}
 .acts{grid-column:6/13;display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.plate{position:relative;overflow:hidden;aspect-ratio:var(--r,4/5);background:var(--ice);color:#c6dde1;container-type:inline-size}
-.plate[data-t=k]{background:var(--teal);color:#4f95a6}.plate[data-t=g]{background:var(--peri);color:#bccaf0}.plate[data-t=l]{background:#eef0f0;color:#dfe5e6;box-shadow:inset 0 0 0 1px rgba(15,42,51,.14)}
+.plate{position:relative;overflow:hidden;aspect-ratio:var(--r,4/5);background:var(--ice);color:#D2B783;container-type:inline-size}
+.plate[data-t=k]{background:var(--teal);color:#868A5E}.plate[data-t=g]{background:var(--peri);color:#D2B783}.plate[data-t=l]{background:#EEE8DB;color:#DDD9CE;box-shadow:inset 0 0 0 1px rgba(29,33,27,.14)}
 .plate b::before{content:attr(data-w)}
 .plate b{position:absolute;font:700 46cqw/.8 Silkscreen,monospace;white-space:nowrap;left:-.06em;bottom:-.12em}
 .plate[data-v="1"] b{left:auto;right:-.1em;top:-.08em;bottom:auto}.plate[data-v="2"] b{font-size:110cqw;left:-.2em;top:18%}
@@ -47,18 +47,18 @@ dt{color:var(--g)}dd{margin:0}
 .blk{padding-top:64px}.blk h2{grid-column:1/4;margin:0;font-size:15px;font-weight:600}.blk p{grid-column:4/10;margin:0;max-width:62ch}
 .pair{margin-top:64px;align-items:start}.pair figure{margin:0}.pair .a{grid-column:1/6}.pair .b{grid-column:7/13;margin-top:64px}
 figcaption{margin-top:8px;font-size:13px;color:var(--g)}
-.next{display:grid;grid-template-columns:1fr 1fr;margin-top:96px;background:var(--teal);color:#fff}
-.next a{padding:48px clamp(16px,4vw,48px);text-decoration:none;border-right:1px solid rgba(255,255,255,.25)}.next a:last-child{text-align:right;border:0}
-.next span{display:block;font:16px/1 Silkscreen,monospace;color:var(--ice);margin-bottom:12px;text-transform:uppercase}
+.next{display:grid;grid-template-columns:1fr 1fr;margin-top:96px;background:#5A5E3B;color:#F6F2EA}
+.next a{padding:48px clamp(16px,4vw,48px);text-decoration:none;border-right:1px solid rgba(246,242,234,.25)}.next a:last-child{text-align:right;border:0}
+.next span{display:block;font:16px/1 Silkscreen,monospace;color:#E8D7AE;margin-bottom:12px;text-transform:uppercase}
 .next b{font:700 clamp(24px,3.2vw,40px)/1.05 Silkscreen,monospace}
 footer{padding:48px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;font-size:15px}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}footer a{display:inline-block;padding:10px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .list{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ink)}
-.list a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:16px 0;border-bottom:1px solid rgba(15,42,51,.22);text-decoration:none}
+.list a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:16px 0;border-bottom:1px solid rgba(29,33,27,.22);text-decoration:none}
 .list b{font:700 24px/1.1 Silkscreen,monospace}
 @media(max-width:760px){dl,.lede,.acts,.blk h2,.blk p{grid-column:1/13}.lede{margin-top:24px}.blk h2{margin-bottom:8px}
- .pair .a{grid-column:1/11}.pair .b{grid-column:3/13;margin-top:24px}.next{grid-template-columns:1fr}.next a,.next a:last-child{text-align:left;border:0}.next a+a{border-top:1px solid rgba(255,255,255,.25)}}
+ .pair .a{grid-column:1/11}.pair .b{grid-column:3/13;margin-top:24px}.next{grid-template-columns:1fr}.next a,.next a:last-child{text-align:left;border:0}.next a+a{border-top:1px solid rgba(246,242,234,.25)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Nour", "description": "A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.", "url": "https://jhazmuhamad.com/work/nour/", "dateCreated": "2026", "genre": ["UI/UX"], "creator": {"@type": "Person", "name": "Jhaz Muhamad", "url": "https://jhazmuhamad.com/"}}</script>
 </head><body>
