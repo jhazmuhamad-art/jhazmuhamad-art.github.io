@@ -5,361 +5,371 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jhaz Muhamad — motion, UX/UI, video and Shopify from Rotterdam</title>
 <meta name="description" content="Jhaz Muhamad, designer from Rotterdam. Motion graphics, UX/UI, video editing, product photography and Shopify development. Founder of Jouz Studio.">
-<meta name="theme-color" content="#C9CBCF">
+<meta name="theme-color" content="#D3202B">
 <meta property="og:title" content="Jhaz Muhamad — portfolio">
 <meta property="og:description" content="Motion, UX/UI, video and Shopify from Rotterdam. Founder of Jouz Studio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='7' width='20' height='23' rx='4' fill='%23C8102E'/%3E%3Crect x='10' y='14' width='12' height='12' rx='2' fill='%23FF9F1C'/%3E%3Cpath d='M19 8 L21 1 L26 1' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 <style>
 /* =====================================================================
-   THEME — the whole look is driven by these variables.
-   Every value is taken from the live Jouz Studio theme (jouz-tokens.css,
-   jz-pop.css and the "Jouz lock" section), so both sites share one world.
+   THEME — copied from the live Jouz Studio theme (jouz-tokens.css,
+   jz-pop.css, jz-inflatable.css). When the shop changes, change it here.
    ===================================================================== */
 @font-face{font-family:"Eina01";src:url("https://cdn.shopify.com/s/files/1/0825/0104/2442/files/Eina01-Bold.ttf?v=1782035916") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"GT Pressura Mono";src:url("https://cdn.shopify.com/s/files/1/0825/0104/2442/files/GTPressuraMono.ttf?v=1782035930") format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  /* the pink "world" of the Jouz lock screen: base, light, shade, text, accent */
-  --world:#F2B5C9;
-  --world-hi:#FFDBE7;
-  --world-lo:#CF8AA3;
-  --ink:#4B1D2D;        /* plum: headings, buttons, body text on light */
-  --pop:#FFC93D;        /* juice yellow accent */
-  --red:#C8102E;        /* Jouz red: the carton */
-  --red-dark:#9C0C23;
-  --juice:#FF9F1C;      /* juice waves (Jouz --wave) */
-  --juice-2:#FFC14A;    /* back wave (Jouz --wave2) */
-  --paper:#FFFFFF;      /* Jouz pages sit on white */
-  --text:#0A0A0A;       /* Jouz black */
-  /* type: same families as jouzstudio.com */
-  --font-display:"Eina01","Arial Black","Helvetica Neue",Arial,sans-serif;
-  --font-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-mono:"GT Pressura Mono","Courier New",Courier,monospace;
-  /* shape: Jouz panels are inset 8px with 30px corners */
-  --rim:8px;
-  --r-panel:30px;
-  --r-btn:22px;
-  /* motion: the two Jouz curves */
-  --spring:cubic-bezier(.175,.885,.32,1.275);   /* pops, hovers, squash */
-  --glide:cubic-bezier(.24,1,.24,1);            /* panels opening */
-  /* Jouz juice wave tiles */
+  /* the project on stage sets these five (the shop does the same per product) */
+  --jzi-bg:#f2b5c9; --jzi-hi:#ffdbe7; --jzi-lo:#cf8aa3; --jzi-ink:#4b1d2d; --jzi-pop:#ffc93d;
+  --plum:#4b1d2d;        /* headings, buttons */
+  --paper:#fffaf0;       /* every label, card and menu */
+  --print:#1d1410;       /* the black print on paper */
+  --star-c:#ffd23f;      /* price star, yellow buttons */
+  --carton:#d3202b;      /* the rim you look out of */
+  --foot:#b3151f;        /* footer */
+  --display:"Eina01","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --mono:"GT Pressura Mono","Assistant","Courier New",Courier,monospace;   /* the shop sets all body text in this */
+  --spring:cubic-bezier(.175,.885,.32,1.275);
+  --glide:cubic-bezier(.24,1,.24,1);
+  --rim:9px; --g:12px;   /* carton edge, page gutter */
+  --lift:0 14px 30px #7a2c0059;
+  --star:polygon(50% 0%,60.6% 10.4%,75% 6.7%,79% 21%,93.3% 25%,89.6% 39.4%,100% 50%,89.6% 60.6%,93.3% 75%,79% 79%,75% 93.3%,60.6% 89.6%,50% 100%,39.4% 89.6%,25% 93.3%,21% 79%,6.7% 75%,10.4% 60.6%,0% 50%,10.4% 39.4%,6.7% 25%,21% 21%,25% 6.7%,39.4% 10.4%);
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 36'%3E%3Cpath fill='%23ff9f1c' d='M0 18Q45-4 90 18T180 18 270 18 360 18V36H0z'/%3E%3C/svg%3E");
-  --wave2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 36'%3E%3Cpath fill='%23ffc14a' d='M0 18Q45-4 90 18T180 18 270 18 360 18V36H0z'/%3E%3C/svg%3E");
-  /* assets */
-  --box:url("media/jz-juicebox.webp");   /* the Jouz juice box: 13 frames, empty to full */
-  --logo:url("media/jhaz-logo.png");     /* Jhaz wordmark, used as a mask so it takes any colour */
-  --foil:#C9CBCF;                        /* the aluminium lining, flat colour while it loads */
-  --foil-img:url("media/foil.webp");     /* pre-lit foil, used when WebGL is not available */
-  --pad:clamp(20px,4vw,56px);
+  --box:url("media/jz-juicebox.webp");      /* the Jouz juice box: 13 frames, empty to full */
+  --logo:url("media/jhaz-logo.png");        /* Jhaz wordmark, used as a mask so it takes any colour */
+  --foil-p:url("jouz/jz-foil-phone.webp"); --foil:var(--foil-p);
 }
-@media(min-width:760px){:root{--rim:14px}}
+@media(min-aspect-ratio:1/1){:root{--foil:url("jouz/jz-foil-wide.webp")}}
+@media(min-width:760px){:root{--rim:14px;--g:26px}}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--foil)}
-body{margin:0;background:transparent;color:var(--text);font:400 18px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-
-/* ---------- the world: you are inside the carton ----------
-   #world is one WebGL canvas behind the whole page: crinkled aluminium lining,
-   and the juice you sink into as you scroll (pink, then red, then plum).
-   Without WebGL the page sits on a still photo of the same foil. */
-#world{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .8s}
-#world.on{opacity:1}
-html:not(.gl){background:var(--foil) var(--foil-img) 0 0/860px repeat}
-img,video{display:block;max-width:100%;height:auto}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:104px}
+body{position:relative;margin:0;background:#f07d0f;color:var(--plum);font:400 16px/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#ff9f1c,#ff9f1c 900px,#f58a17 60%,#e86f0b)}
+img,video{display:block;max-width:100%}
 a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:14px}
-::selection{background:var(--pop);color:var(--ink)}
-h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;color:var(--ink)}
-p{margin:0 0 1em}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:20px;top:-90px;z-index:300;background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;font:700 16px/1 var(--font-display);text-decoration:none}
-.skip:focus{top:20px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button,a,label,summary,input{touch-action:manipulation}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;color:inherit;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--print);outline-offset:3px;border-radius:14px}
+::selection{background:var(--star-c);color:var(--print)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:24px;top:-90px;z-index:300;background:var(--plum);color:#fff;padding:14px 18px;border-radius:16px;font:700 16px/1 var(--display);text-decoration:none}
+.skip:focus{top:24px}
+.under{text-decoration:underline;text-underline-offset:4px}
+.logo{display:block;aspect-ratio:900/362;background:var(--plum);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 
-/* the Jouz button: plum, a hard bottom edge you press down */
-.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border:0;border-radius:var(--r-btn);background:var(--ink);color:#fff;font:700 18px/1.2 var(--font-display);letter-spacing:-.01em;text-decoration:none;cursor:pointer;
-  box-shadow:0 6px 0 color-mix(in srgb,var(--ink),#000 45%),inset 0 3px 3px #ffffff3d;transition:translate .1s,box-shadow .1s}
-.go:hover{translate:0 -2px;box-shadow:0 8px 0 color-mix(in srgb,var(--ink),#000 45%),inset 0 3px 3px #ffffff3d}
-.go:active{translate:0 5px;box-shadow:0 1px 0 #000}
-.go.light{--ink:#fff;color:#4B1D2D;box-shadow:0 6px 0 #00000059,inset 0 -3px 3px #0000000f}
+/* the shop button: a colour with a hard bottom edge you press down */
+.cta{display:grid;place-items:center;width:100%;min-height:58px;padding:8px 14px;border-radius:22px;background:var(--jzi-ink);color:#fff;font:700 17px/1.15 var(--display);text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--jzi-ink),#000 45%),inset 0 3px 3px #ffffff3d;transition:translate .1s,box-shadow .1s,background .6s}
+.cta:active{translate:0 5px;box-shadow:0 1px 0 color-mix(in srgb,var(--jzi-ink),#000 45%)}
+.cta.y{background:var(--star-c);color:var(--print);box-shadow:0 6px 0 #c98d00,inset 0 3px 3px #fff9}
+.cta.y:active{box-shadow:0 1px 0 #c98d00}
+/* the shop label: paper with a printed black line around it */
+.label{background:var(--paper);color:var(--print);border-radius:18px;outline:3px solid var(--print);outline-offset:-9px;box-shadow:var(--lift);padding:28px 26px}
+.label>:is(h2,h3){font-size:clamp(32px,8vw,46px);line-height:1;letter-spacing:-.03em;padding-bottom:16px}
+.box{display:block;aspect-ratio:209/360;background:var(--box) calc(var(--f,0)*100%/12) 0/1300% 100% no-repeat;filter:drop-shadow(2px 6px 5px #0003)}
 
-/* ---------- the juice box (sprite of 13 fill frames from jouzstudio.com) ---------- */
-.box{display:block;aspect-ratio:209/360;background:var(--box) calc(var(--f,0)*100%/12) 0/1300% 100% no-repeat}
-.box.hit{animation:hit .5s}
-@keyframes hit{30%{scale:1.16 .84}60%{scale:.92 1.1}}
-
-/* juice waves, exactly like the Jouz pages */
-.wv{position:absolute;left:0;bottom:0;width:calc(100% + 360px);height:var(--wh,52px);pointer-events:none;
-  background:var(--wave) 0 0/360px 36px repeat-x,linear-gradient(var(--juice),var(--juice)) 0 35px/100% 100% no-repeat;animation:wv 6s linear infinite}
-.wv.b{height:calc(var(--wh,52px) + 16px);background:var(--wave2) 0 0/360px 36px repeat-x,linear-gradient(var(--juice-2),var(--juice-2)) 0 35px/100% 100% no-repeat;opacity:.78;animation:wv 9s linear infinite reverse}
+/* ---------- inside the carton: rim, juice behind everything, and the surge ---------- */
+#jzBub{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+#jzRim{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
+#jzRim::before{content:"";position:absolute;inset:var(--rim);border-radius:26px;box-shadow:0 0 0 2px #7d0c14,0 0 0 4px #ee5a61,0 0 0 60px var(--carton),inset 0 5px 12px #5a10005e,inset 0 0 0 1px #fff3}
+#jzSurge{position:fixed;inset:0;z-index:58;width:100%;height:100%;pointer-events:none;visibility:hidden}
+.wv{position:absolute;left:0;bottom:0;z-index:1;width:calc(100% + 360px);height:24px;pointer-events:none;background:var(--wave) 0 0/360px 36px repeat-x;animation:wv 6s linear infinite}
+@media(min-width:960px){.wv{height:14vh;background:var(--wave) 0 0/360px 36px repeat-x,linear-gradient(#ff9f1c,#ff9f1c) 0 35px/100% 100% no-repeat}}
+.jz-gl .wv{display:none}
 @keyframes wv{to{transform:translateX(-360px)}}
+/* loading screen, once per visit */
+#door{position:fixed;inset:0;z-index:999;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--paper);transition:opacity .22s}
+#door .logo{width:170px;background:#000}#door i{width:170px;height:10px;border-radius:5px;background:#1d14101f;overflow:hidden}
+#door b{display:block;height:100%;border-radius:5px;background:#ff9414;transform-origin:0 0;animation:load .9s cubic-bezier(.2,.7,.3,1) both}@keyframes load{from{transform:scaleX(.04)}to{transform:scaleX(.88)}}
+#door.ok b{animation:none}#door.go{opacity:0;pointer-events:none}
 
-/* panels: every big block is a rounded sheet with the Jouz rim around it */
-.panel{position:relative;margin:var(--rim);border-radius:var(--r-panel);overflow:hidden;isolation:isolate}
-
-/* ---------- header: wordmark, three links, and the box that fills as you scroll ---------- */
-.top{position:fixed;z-index:80;top:calc(var(--rim) + 10px);left:calc(var(--rim) + 10px);right:calc(var(--rim) + 10px);display:flex;align-items:center;gap:8px;pointer-events:none}
+/* ---------- header: burger, wordmark, juice box ---------- */
+.top{position:absolute;z-index:60;inset:0 0 auto;padding-top:calc(var(--rim) + 18px);pointer-events:none}
 .top>*{pointer-events:auto}
-.mark{display:block;padding:12px 16px;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f;text-decoration:none}
-.mark i{display:block;width:96px;aspect-ratio:900/362;background:var(--ink);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;transition:background-color .4s}
-.top[data-side="about"] .mark i{background:var(--red)}   /* the label takes the colour of the side you're on */
-.top nav{margin-left:auto;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f}
-.top ul{display:flex;list-style:none;margin:0;padding:4px}
-.top nav a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:16px;font:700 16px/1 var(--font-display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;transition:background .2s}
-.top nav a:hover,.top nav a[aria-current]{background:var(--world-hi)}
-.sip{width:52px;height:60px;display:grid;place-items:center;border:0;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f;cursor:pointer;padding:0;transition:rotate .3s var(--spring)}
-.sip .box{height:46px;filter:drop-shadow(1px 3px 2px #0003)}
-@media(hover:hover){.sip:hover{rotate:-7deg}}
-@media(max-width:520px){.mark{padding:11px 12px}.mark i{width:76px}.top nav a{padding:0 10px;font-size:15px}.top ul{padding:3px}.sip{width:44px}.sip .box{height:40px}}
-@media(max-width:350px){.mark i{width:60px}.top nav a{padding:0 7px;font-size:14px}}
+.top .home{display:block;width:124px;margin:0 auto}
+#burger{position:fixed;left:calc(var(--rim) + var(--g) - 2px);top:calc(var(--rim) + 12px);width:54px;height:54px;display:grid;place-items:center;border-radius:50%}
+#burger::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--paper);box-shadow:0 5px 14px #7a2c0040;transition:scale .3s var(--spring)}
+@media(hover:hover){#burger:hover::before{scale:1.1}#cart:hover{rotate:-7deg}}
+#burger i{position:absolute;width:27px;height:3px;border-radius:3px;background:var(--jzi-ink)}#burger i:nth-child(1){transform:translateY(-8px)}#burger i:nth-child(3){transform:translateY(8px)}
+#cart{position:fixed;right:calc(var(--rim) + var(--g) - 4px);top:calc(var(--rim) + 6px);width:58px;height:92px;transform-origin:50% 90%;transition:rotate .3s var(--spring)}
+#cart .box{height:92px;margin-left:auto}
+#cart.hit{animation:hit .7s}@keyframes hit{25%{scale:1.25 .72}50%{scale:.84 1.2}75%{scale:1.08 .94}}
+#count{position:absolute;left:-10px;top:24px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--jzi-ink);color:#fff;font:700 15px/26px var(--mono);text-align:center}
+#count[data-n="0"]{display:none}
 
-/* ---------- hero: inside the carton, on the foil, with the juice at your feet ---------- */
-.hero{min-height:calc(100svh - var(--rim)*2);display:grid;align-items:center;padding:120px var(--pad) 140px;overflow:visible}
-.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center;max-width:1360px;margin:0 auto;width:100%;position:relative;z-index:2}
-.hero h1{margin:0 0 clamp(20px,3vw,36px)}
-/* the wordmark is printed on the foil: plum ink, with a sheen that follows the same light as the foil */
-.hero h1 i{display:block;width:min(100%,640px);aspect-ratio:900/362;
-  background:linear-gradient(100deg,transparent 46%,#ffffff40 49.3%,#ffffff8c 50%,#ffffff40 50.7%,transparent 54%) var(--lx,50%) 0/400% 100% no-repeat,var(--ink);
-  -webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat;filter:drop-shadow(0 2px 0 #ffffff99) drop-shadow(0 10px 14px #4b1d2d33)}
-.hero .line{max-width:24ch;font:700 clamp(24px,2.6vw,36px)/1.15 var(--font-display);letter-spacing:-.02em;color:var(--ink);margin-bottom:clamp(24px,3vw,36px)}
-/* the stage: the box floating in front of the foil */
-.stage{position:relative;display:grid;place-items:center;aspect-ratio:1;max-height:min(68svh,600px);justify-self:center;width:100%;perspective:900px}
-.float{animation:bob 5s ease-in-out infinite;position:relative;z-index:2}
-@keyframes bob{50%{translate:0 -12px}}
-.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;cursor:pointer;touch-action:manipulation}
-.stage .box{height:clamp(220px,46svh,430px);filter:drop-shadow(6px 18px 14px #4b1d2d40)}
-.shadow{position:absolute;z-index:1;bottom:13%;width:30%;height:5%;border-radius:50%;background:radial-gradient(#4b1d2d40,transparent 70%);animation:sh 5s ease-in-out infinite}
-@keyframes sh{50%{scale:.85;opacity:.7}}
-.hint{position:absolute;bottom:3%;font:400 14px/1.3 var(--font-mono);color:var(--ink)}
-/* the juice rises in the hero as the box fills. With WebGL the canvas draws this juice
-   (and you sink into it); the CSS waves below are the fallback. */
-.hero .pool{position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(54px + var(--f,0)*1.1vh);transition:height .5s cubic-bezier(.3,1.3,.5,1);border-radius:0 0 var(--r-panel) var(--r-panel);overflow:hidden}
-.hero .pool .wv{--wh:100%}
-.gl .hero .pool{display:none}
-@media(max-width:860px){
-  .hero{padding:104px var(--pad) 120px;align-items:start}
-  .hero .in{grid-template-columns:1fr}
-  .stage{max-height:none;width:min(100%,420px);order:2;margin-top:-8px}
-  .stage .box{height:clamp(200px,34svh,320px)}
-  .hero h1 i{width:min(100%,520px)}
+/* ---------- pop-out menu: the projects as product bars ---------- */
+.pop{position:fixed;z-index:120;inset:var(--rim);border-radius:26px;background:var(--paper);color:var(--plum);overflow:auto;overscroll-behavior:contain;visibility:hidden;transform:scale(0);transition:transform .3s cubic-bezier(.7,.01,.6,1),visibility 0s .3s}
+.pop.open{visibility:visible;transform:none;transition:transform .6s var(--glide)}
+#menu{display:grid;align-content:start;justify-items:center;gap:10px;padding:76px 20px 28px;transform-origin:42px 38px}
+#menu>*{opacity:0;transform:translateY(28px) scale(.86);transition:opacity .15s,transform .15s}
+#menu.open>*{opacity:1;transform:none;transition:opacity .25s,transform .5s var(--spring);transition-delay:calc(.1s + var(--i,0)*.04s)}
+.bar{display:grid;grid-template-columns:60px minmax(0,1fr) 48px;gap:12px;align-items:center;width:100%;max-width:400px;min-height:68px;padding:4px 14px 4px 10px;border-radius:24px;background:var(--b);color:var(--k);text-decoration:none;font:700 19px/1.15 var(--display);box-shadow:inset 4px 4px 9px #ffffff80,inset -5px -5px 11px var(--l)}
+.bar img{width:60px;height:60px;object-fit:contain;transition:rotate .35s var(--spring),scale .35s var(--spring)}
+.bar small{display:block;margin-top:3px;font:400 14px/1.3 var(--mono)}
+.bar b{width:48px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center}.bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.bar:hover img{rotate:-10deg;scale:1.14}}.bar:active img{rotate:-10deg;scale:1.14}
+#menu nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:6px}#menu nav a{display:grid;align-items:center;min-height:48px;font-size:16px;text-decoration:none}#menu nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.x{position:absolute;width:54px;height:54px;border-radius:50%}
+.x::before,.x::after{content:"";position:absolute;left:calc(50% - 13px);top:calc(50% - 1px);width:27px;height:3px;border-radius:3px;background:currentColor;rotate:45deg}.x::after{rotate:-45deg}
+#menu .x{left:calc(var(--g) - 2px);top:12px}
+.veil{position:fixed;inset:0;z-index:119;background:#0003;opacity:0;pointer-events:none;transition:opacity .3s}
+.pop-open body{overflow:hidden}
+@media(min-width:760px){
+  #menu{inset:calc(var(--rim) + 10px) auto auto calc(var(--rim) + 10px);width:420px;max-height:calc(100dvh - 2*var(--rim) - 20px);transform-origin:26px 22px}#menu .x{left:8px;top:8px}
+  .pop-open .veil{opacity:1;pointer-events:auto}
 }
+/* ---------- the box (the shop's cart): what you have opened so far ---------- */
+#bag{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;isolation:isolate;background:linear-gradient(#fffc,#fff8),var(--foil-p) 50% 0/cover;transform-origin:calc(100% - 45px) 53px}
+#bag canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+#bag header{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 8px 0 20px}#bag header h2{font-size:24px}#bag .x{position:relative}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:0 20px 10px}.goal .box{height:104px}.goal b{display:block;font:700 30px/1.1 var(--display);letter-spacing:-.02em}
+.goal p{font-size:15px;line-height:1.4}
+#bagItems{overflow:auto;padding:16px 14px}
+#bagItems h3{margin:6px 6px 10px;font-size:22px;color:#2a0f04}
+.item{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--paper);box-shadow:0 8px 18px #7a2c0038;color:var(--print);text-decoration:none}
+.item img{width:72px;height:72px;object-fit:contain;border-radius:10px;background:var(--b)}.item b{display:block;font:700 17px/1.2 var(--display)}.item span span{font-size:15px;line-height:1.35}
+#bag footer{padding:24px 20px 18px;background:var(--paper);color:var(--print);font-size:15px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+#bag footer p{margin-bottom:12px}#bag .cta{margin-bottom:6px;--jzi-ink:#4b1d2d}
+@media(min-width:760px){#bag{inset:calc(var(--rim) + 10px) calc(var(--rim) + 10px) calc(var(--rim) + 10px) auto;width:440px;transform-origin:calc(100% - 29px) 37px}}
 
-/* ---------- work: each project is a flavour, like the Jouz closet ---------- */
-.work{padding:clamp(56px,8vw,112px) 0 var(--rim)}
-.work>h2{font-size:clamp(64px,12vw,180px);line-height:.85;margin:0 calc(var(--rim) + clamp(8px,2vw,28px)) clamp(24px,3vw,40px)}
-.shelf{list-style:none;margin:0 var(--rim);padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--rim);align-items:start}
-.shelf>li{grid-column-start:var(--start,auto);grid-column-end:span var(--span,12)}
-.flav{--b:#eee;--h:#fff;--l:#ccc;--k:#000;display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-panel);background:var(--b);color:var(--k);text-decoration:none;padding:clamp(16px,2.4vw,32px)}
-.flav .pic{position:relative;display:grid;place-items:center;padding:clamp(18px,4vw,64px) clamp(8px,3vw,48px)}
-.flav .pic::before{content:"";position:absolute;z-index:-1;height:92%;aspect-ratio:1;max-width:100%;border-radius:50%;background:var(--b);box-shadow:-12px -12px 30px var(--h),14px 14px 34px var(--l),inset 0 0 0 1px #ffffff10;transition:scale .5s var(--spring)}
-.flav .cover{position:relative;width:min(100%,var(--cw,100%));border-radius:20px;overflow:hidden;aspect-ratio:var(--r);background:var(--l);box-shadow:0 22px 40px color-mix(in srgb,var(--l),#000 45%);transition:transform .45s var(--spring)}
-.flav .cover img,.flav .cover video{width:100%;height:100%;object-fit:cover}
-.flav .cover video{position:absolute;inset:0;opacity:0;transition:opacity .3s}
-.flav.playing .cover video{opacity:1}
-.flav .txt{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding:clamp(4px,1vw,12px) clamp(4px,1vw,12px) 0}
-.flav h3{color:inherit;font-size:clamp(34px,4.2vw,64px);line-height:.92}
-.flav .res{flex:1 1 30ch;max-width:46ch;margin:0;font-size:17px;line-height:1.45}
-.flav .meta{width:100%;margin:6px 0 0;font:700 15px/1.3 var(--font-body);opacity:.9}
-@media(hover:hover){
-  .flav:hover .cover{transform:translateY(-10px) rotate(-1.6deg)}
-  .flav:nth-child(even):hover .cover,.shelf>li:nth-child(even) .flav:hover .cover{transform:translateY(-10px) rotate(1.6deg)}
-  .flav:hover .pic::before{scale:1.05}
+/* ---------- the stage: foil room, inflatable project, card ---------- */
+.shop{position:relative;height:100svh;min-height:600px;max-height:1100px}
+.win{position:relative;height:100%;overflow:hidden;isolation:isolate;background:#b9bbbd;--pl:9;--fade:130px}
+.jz-gl .win{-webkit-mask:linear-gradient(#000 calc(100% - var(--fade)),#0000);mask:linear-gradient(#000 calc(100% - var(--fade)),#0000)}
+.foil{position:absolute;inset:-12% 0 0;background:var(--foil) 50% 40%/cover no-repeat;filter:brightness(1.14);will-change:transform}
+.foil::after{content:"";position:absolute;inset:0;background:var(--jzi-bg);mix-blend-mode:multiply;opacity:.14;transition:background .6s}
+.jz-pool{position:absolute;left:0;bottom:0;z-index:1;width:100%;height:100%;pointer-events:none}
+#stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#flat{position:absolute;left:calc(50% - 190px);top:50%;width:min(84%,66vh);aspect-ratio:1;translate:-50% -50%;object-fit:contain;pointer-events:none}
+.near{position:absolute;z-index:2;left:-200px;width:120px;height:120px;margin:-60px;border-radius:50%}
+.say{position:absolute;z-index:3;right:calc(var(--rim) + var(--g) + 76px);top:calc(var(--rim) + 22px);width:354px;font-size:clamp(24px,2.3vw,32px);line-height:1.1;letter-spacing:-.025em;text-wrap:pretty}
+.buy{position:absolute;z-index:4;right:calc(var(--rim) + var(--g));bottom:calc(var(--rim) + var(--g));width:430px;padding:26px 24px 24px;border-radius:16px;background:var(--paper);color:var(--jzi-ink);box-shadow:var(--lift)}
+.buy .name{padding-right:92px;font-size:29px;line-height:1.08}
+.star{position:absolute;right:-6px;top:-40px;width:104px;height:104px;display:grid;place-items:center;background:var(--star-c);clip-path:var(--star);color:var(--print);font:700 21px/1 var(--display);letter-spacing:-.02em;text-align:center;rotate:9deg}.star.two{font-size:16px;line-height:1.05}
+.buy .sum{margin:12px 0 0;font-size:15px;line-height:1.45}
+.buy .type{margin-top:8px;font-size:14px;line-height:1.4}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 20px}
+.pick button{height:58px;border-radius:18px;background:color-mix(in srgb,var(--b) 62%,#fff);box-shadow:inset 3px 3px 6px #ffffffd9,inset -4px -4px 8px color-mix(in srgb,var(--l) 45%,transparent),2px 4px 8px color-mix(in srgb,var(--l) 50%,transparent);transition:box-shadow .2s,scale .25s var(--spring)}
+.pick button:active{scale:.93}.pick img{width:100%;height:50px;margin:4px 0;object-fit:contain}
+.pick [aria-pressed=true]{background:var(--b);box-shadow:inset 4px 4px 9px var(--l),inset -4px -4px 8px var(--h),0 0 0 3px var(--jzi-ink)}
+.go2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.go2:has(>:only-child){grid-template-columns:1fr}
+.case .go2{margin-top:20px}
+.buy .back{display:inline-block;margin:16px 0 -14px;padding:12px 0;font-size:15px}
+.case .say{display:none}
+@media(max-height:740px) and (min-width:960px){.say{font-size:22px}.buy{padding:20px 20px 18px}.pick{margin:12px 0 14px;gap:8px}.pick button{height:48px}.pick img{height:40px}.cta{min-height:52px}}
+@media(max-width:959px){
+  .shop{height:auto;min-height:0;max-height:none}
+  .win{height:clamp(400px,64svh,680px);--pl:-84px;--fade:26px}
+  #stage{top:128px}.case #stage{top:56px}#flat{left:50%;width:min(80%,42svh)}
+  .say{left:calc(var(--rim) + var(--g));right:calc(var(--rim) + var(--g));top:calc(var(--rim) + 88px);width:auto;max-width:17em;margin:0 auto;font-size:clamp(20px,5.6vw,30px);text-align:center;text-wrap:balance}
+  .buy{position:relative;right:auto;bottom:auto;width:calc(100% - 2*(var(--rim) + var(--g)));max-width:600px;margin:-6px auto 0;padding:24px 22px 28px}.buy .name{font-size:27px}
+  .top .home{width:104px}
 }
-.flav:focus-visible{outline:4px solid var(--k);outline-offset:-8px}
-@media(max-width:1099px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf>li{grid-column:span var(--span-m,1)!important;grid-column-start:auto!important}}
-@media(max-width:699px){.shelf{grid-template-columns:1fr}.shelf>li{grid-column:1!important}}
+@media(max-width:359px){.say{font-size:17px;max-width:13em}}
 
-/* ---------- about: the side of the carton, with an ingredients label ---------- */
-.about{background:var(--red);color:#fff;padding:clamp(64px,9vw,128px) var(--pad)}
-.about .in{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
-.about h2{color:#fff;font-size:clamp(56px,9vw,132px);line-height:.88;grid-column:1/-1}
-.about .me{grid-column:1/span 7;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:start}
-.about .me img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;box-shadow:0 22px 40px #5e061680;rotate:-2deg}
-.about .me p{max-width:52ch}
-.about .big{font:700 clamp(22px,2.1vw,28px)/1.25 var(--font-display);letter-spacing:-.02em}
-/* the label: white print on the carton, set like a real nutrition panel */
-.label{grid-column:9/span 4;background:#fff;color:var(--text);border-radius:18px;padding:22px 24px 20px;rotate:1.5deg;box-shadow:0 22px 40px #5e061680;font-size:16px;line-height:1.45}
-.label h3{color:var(--text);font-size:40px;line-height:1;padding-bottom:8px;border-bottom:10px solid var(--text)}
-.label .lead{padding:10px 0 12px;margin:0;border-bottom:4px solid var(--text);font-weight:600}
-.label dl{margin:0}
-.label dl div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--text)}
-.label dt{font-weight:700}
-.label dd{margin:0;text-align:right}
-.label .fine{margin:10px 0 0;font:400 13px/1.45 var(--font-mono)}
-@media(max-width:1000px){.about .me,.label{grid-column:1/-1}.label{max-width:440px}}
-@media(max-width:560px){.about .me{grid-template-columns:1fr}.about .me img{max-width:260px}}
+/* ---------- page ---------- */
+.page{padding-inline:calc(var(--rim) + var(--g))}
+.closet{scroll-margin-top:-60px;padding:clamp(72px,9vw,110px) 0 0}
+.closet h2,.about h2{font-size:clamp(38px,8vw,84px);line-height:.95;letter-spacing:-.03em}
+/* the shop's size buttons, here they choose a collection */
+.sizes{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;padding:0;border:0}
+.sizes label{position:relative;cursor:pointer}.sizes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sizes span{display:grid;place-items:center;min-height:50px;padding:0 18px;border-radius:18px;background:var(--paper);color:var(--print);font:700 17px/1 var(--display);box-shadow:inset 3px 3px 6px #fff,inset -4px -4px 8px #e9c48a73,2px 4px 8px #7a2c0040;transition:box-shadow .2s,scale .25s var(--spring)}
+.sizes label:active span{scale:.93}.sizes input:checked+span{background:var(--star-c);box-shadow:inset 4px 4px 9px #d99a00,inset -4px -4px 8px #ffe58a,0 0 0 3px var(--print)}
+.sizes input:focus-visible+span{outline:3px solid var(--print);outline-offset:5px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.tiles li{border-radius:30px;background:var(--b);overflow:hidden}
+@media(max-width:899px){.tiles li.wide{grid-column:span 2}.tiles li.wide .ring{aspect-ratio:2/1.15}}
+.tiles a{position:relative;display:block;isolation:isolate;color:var(--k);text-decoration:none}.tiles a:focus-visible{outline:4px solid var(--k);outline-offset:-6px;border-radius:30px}
+.ring{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.ring i{position:absolute;z-index:-1;height:82%;aspect-ratio:1;border-radius:50%;background:var(--b);box-shadow:-12px -12px 30px var(--h),14px 14px 34px var(--l),inset 0 0 0 14px var(--b),inset 14px 14px 34px 10px var(--l),inset -14px -14px 30px 10px var(--h)}
+.ring img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain;filter:drop-shadow(8px 14px 12px color-mix(in srgb,var(--l),#0000 25%));transition:rotate .45s var(--spring),scale .45s var(--spring)}
+.tiles a:active img{rotate:-5deg;scale:1.08}@media(hover:hover){.tiles a:hover img{rotate:-5deg;scale:1.08}}
+.tt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:0 18px 18px;font:700 clamp(17px,2.4vw,24px)/1.15 var(--display)}
+.tt em{font:400 clamp(13px,1.5vw,16px)/1.5 var(--mono);align-self:end}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles li{grid-column:span 2}.tiles li.half{grid-column:span 3}.tiles li.half .ring{aspect-ratio:3/2.03}.tiles li.full{grid-column:span 6}.tiles li.full .ring{aspect-ratio:3/1.03}}
 
-/* ---------- contact: plum, with the juice at the bottom ---------- */
-.contact{background:var(--ink);color:#fff;padding:clamp(64px,9vw,128px) var(--pad) clamp(120px,14vw,180px)}
-.contact .in{position:relative;z-index:2;max-width:1360px;margin:0 auto}
-.contact h2{color:#fff;font-size:clamp(56px,9vw,132px);line-height:.88;margin-bottom:24px}
-.contact .mail{display:inline-block;font:700 clamp(30px,5.6vw,84px)/1.05 var(--font-display);letter-spacing:-.03em;color:var(--pop);text-decoration:none;overflow-wrap:anywhere;margin-bottom:36px;transition:color .2s}
-.contact .mail:hover{color:var(--world)}
-.contact .mail span{display:inline-block;transition:translate .4s var(--spring)}
-.contact .mail:hover span{translate:0 -4px}
-.contact .row{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
-.contact .avail{margin:36px 0 0;max-width:48ch;color:#F3DDE5}
-.contact .pool{position:absolute;left:0;right:0;bottom:0;height:72px;z-index:1}
-.contact .pool .wv{--wh:100%}
-.foot{position:relative;z-index:2;max-width:1360px;margin:clamp(48px,6vw,72px) auto 0;font-size:15px;color:#F3DDE5}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start;max-width:1280px;margin:0 auto;padding:clamp(80px,9vw,120px) 0 0}
+.photo{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border:8px solid var(--paper);border-radius:18px;box-shadow:var(--lift)}
+@media(min-width:801px){.photo{position:sticky;top:calc(var(--rim) + 100px);max-height:calc(100svh - 160px)}}
+.about h2{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin-bottom:20px}
+.about p{margin-bottom:16px;max-width:60ch}
+.about .label{margin-top:32px}
+.parts{display:grid}.parts>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
+.parts i{width:84px;height:84px;border-radius:50%;background:#fff center/cover no-repeat;box-shadow:0 0 0 3px var(--print);display:grid;place-items:center;overflow:hidden}.parts .box{height:70px;filter:none}
+.parts p{margin:0;font-size:15px;line-height:1.45}.parts b{display:block;font:700 19px/1.25 var(--display)}
+.facts{width:100%;margin:14px 0 0;border-collapse:collapse;font-size:15px;line-height:1.45}.facts :is(th,td){padding:5px 0;text-align:left;vertical-align:top;font-weight:400}.facts th{width:7.5em;padding-right:14px;font:700 16px/1.4 var(--display)}
+.about .avail{margin:18px 0 0;font-size:14px}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr);gap:32px}}
 
-/* ---------- case study: the flavour panel you pressed unfolds into the whole view ----------
-   JS animates clip-path from the panel's exact outline to the full sheet (and back into it
-   on close), so the case is the same physical panel, opened up. "Next" pours the next
-   flavour in from its own bar. */
-dialog.case{position:fixed;inset:var(--rim);width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--r-panel);background:var(--paper);color:var(--text);overflow:auto;overscroll-behavior:contain}
-dialog.case::backdrop{background:#4b1d2d66;animation:bd .5s}
-@keyframes bd{from{opacity:0}}
-.case .st{opacity:0;transform:translateY(28px) scale(.96);animation:st .55s var(--spring) forwards;animation-delay:calc(.18s + var(--i,0)*.07s)}
-@keyframes st{to{opacity:1;transform:none}}
-.cbar{position:sticky;top:0;height:0;z-index:10}
-.close{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:20px;background:#fff;color:var(--ink);font:700 17px/1 var(--font-display);cursor:pointer;box-shadow:0 6px 18px #4b1d2d33;transition:scale .25s var(--spring)}
-.close:hover{scale:1.06}
-.close b{position:relative;width:22px;height:22px}
-.close b::before,.close b::after{content:"";position:absolute;left:0;top:10px;width:22px;height:3px;border-radius:3px;background:currentColor;rotate:45deg}
-.close b::after{rotate:-45deg}
-.case .head{background:var(--b);color:var(--k);padding:clamp(80px,9vw,120px) var(--pad) clamp(56px,7vw,96px);position:relative;overflow:hidden;isolation:isolate}
-/* the flavour ends in a juice surface, the same wave as the Jouz pages */
-.case .lip{position:absolute;z-index:-1;left:0;bottom:-1px;width:calc(100% + 360px);height:30px;background:var(--paper);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 30'%3E%3Cpath d='M0 15Q45-3 90 15T180 15 270 15 360 15V30H0z'/%3E%3C/svg%3E") 0 0/360px 30px repeat-x;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 30'%3E%3Cpath d='M0 15Q45-3 90 15T180 15 270 15 360 15V30H0z'/%3E%3C/svg%3E") 0 0/360px 30px repeat-x;
-  animation:wv 8s linear infinite}
-.case .head .w{max-width:1360px;margin:0 auto}
-.case h2{color:inherit;font-size:clamp(56px,11vw,168px);line-height:.86;margin-bottom:22px}
-.case .sum{font:700 clamp(20px,2.2vw,30px)/1.25 var(--font-display);letter-spacing:-.02em;max-width:34ch;margin-bottom:12px}
-.case .facts{font-size:17px;opacity:.9;margin:0}
-.case .heroimg{position:relative;margin-top:clamp(32px,5vw,64px);display:grid;place-items:center}
-.case .heroimg::before{content:"";position:absolute;z-index:-1;height:110%;aspect-ratio:1;max-width:100%;border-radius:50%;box-shadow:-12px -12px 30px var(--h),14px 14px 34px var(--l)}
-.case .heroimg .v{width:min(100%,var(--hw,1100px));border-radius:22px;overflow:hidden;aspect-ratio:var(--r);background:var(--l);box-shadow:0 26px 50px color-mix(in srgb,var(--l),#000 50%)}
-.case .heroimg img,.case .heroimg video{width:100%;height:100%;object-fit:cover}
-.case .body{max-width:1360px;margin:0 auto;padding:clamp(40px,6vw,88px) var(--pad) clamp(48px,6vw,80px)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
-.cols h3{font-size:clamp(30px,3vw,44px);margin-bottom:14px}
-.cols h4{margin:20px 0 4px;font-size:19px;letter-spacing:-.01em}
-.cols h4:first-of-type{margin-top:0}
-.cols p{font-size:17px;line-height:1.6;max-width:60ch}
-.cols .role{font-size:16px;color:#4b1d2dd9;margin-top:20px}
-.cols .go{margin:6px 8px 0 0}
-@media(max-width:1000px){.cols{grid-template-columns:1fr}}
-.vis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:clamp(48px,6vw,96px);align-items:start}
-.vis figure{margin:0;grid-column:span 6}
-.vis figure.w{grid-column:1/-1}.vis figure.p{grid-column:span 4}.vis figure.ph{grid-column:span 3}
-.vis .v{border-radius:22px;overflow:hidden;aspect-ratio:var(--r);background:#F7F6F2}
-.vis img,.vis video{width:100%;height:100%;object-fit:cover}
-.vis figcaption{margin-top:10px;font:400 14px/1.45 var(--font-mono);color:#4b1d2dd9}
-@media(max-width:860px){.vis figure,.vis figure.w{grid-column:1/-1}.vis figure.p,.vis figure.ph{grid-column:span 6}}
-@media(max-width:520px){.vis figure.p{grid-column:1/-1}}
-.nextp{display:block;margin:var(--rim);border-radius:var(--r-panel);background:var(--b);color:var(--k);padding:clamp(28px,4vw,56px) var(--pad);text-decoration:none;border:0;width:calc(100% - var(--rim)*2);text-align:left;cursor:pointer}
-.nextp span{display:block;font-size:17px;margin-bottom:6px}
-.nextp b{display:inline-block;font:700 clamp(40px,7vw,104px)/.9 var(--font-display);letter-spacing:-.03em;transition:translate .4s var(--spring)}
-.nextp:hover b{translate:12px 0}
-.case .back{margin:0 var(--pad) 28px}
+/* ---------- case study: the shop's product page ---------- */
+.info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start;max-width:1280px;margin:0 auto;padding:100px 0 0}
+.info .label{position:sticky;top:calc(var(--rim) + 100px)}
+.info summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font:700 19px/1.2 var(--display);cursor:pointer;list-style:none}.info summary::-webkit-details-marker{display:none}.info summary::after{content:"+";font-size:26px}.info details[open] summary::after{content:"\2013"}
+.info details>div{padding:0 0 14px;font-size:15px;line-height:1.6}.info details p{margin:0 0 10px}.info details h3{margin:14px 0 2px;font:700 16px/1.3 var(--display)}.info details>div>h3:first-child{margin-top:0}
+.code{display:grid;justify-items:center;gap:4px;margin:16px 0 0;font-size:13px;letter-spacing:.14em}
+.code i{width:min(100%,230px);height:54px;background:repeating-linear-gradient(90deg,var(--print) 0 2px,#0000 2px 4px,var(--print) 4px 5px,#0000 5px 9px,var(--print) 9px 13px,#0000 13px 15px,var(--print) 15px 16px,#0000 16px 19px,var(--print) 19px 22px,#0000 22px 23px)}
+.photos{display:grid;gap:26px}
+.row{display:flex;gap:16px;align-items:start;width:100%;margin-inline:auto}
+.row figure{flex:var(--r) 1 0;min-width:0;margin:0}
+.row button{display:block;width:100%;border:8px solid var(--paper);border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:var(--lift);cursor:zoom-in}.row button.film{cursor:pointer}
+.row :is(img,video){width:100%;aspect-ratio:var(--r);height:auto;object-fit:cover;object-position:top;border-radius:10px}
+.row figcaption{margin-top:12px;font-size:14px;line-height:1.45}
+.next{max-width:760px;margin:clamp(72px,9vw,110px) auto 0;padding:34px 22px 30px}
+.next div{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.next a{display:grid;justify-items:center;align-content:start;gap:4px;padding:18px 10px 16px;border-radius:18px;background:#fff;color:var(--print);text-align:center;text-decoration:none}
+.next .box{height:150px;margin-bottom:10px;transition:rotate .35s var(--spring),scale .35s var(--spring)}.next b{font:700 19px/1.15 var(--display)}.next span{font-size:14px;line-height:1.4}
+@media(hover:hover){.next a:hover .box{rotate:-5deg;scale:1.06}}
+@media(min-width:760px){.next{padding:48px 44px 44px}.next .box{height:210px}}
+@media(max-width:959px){.info{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:56px}.info .label{position:static;order:-1}}
+#zoom{border:0;border-radius:30px;padding:0;max-width:min(96vw,1200px);max-height:94vh;background:var(--paper);color:var(--print);overflow:auto}#zoom::backdrop{background:#000a}
+#zoom img{width:auto;max-width:100%;margin:0 auto;height:auto;cursor:zoom-out}#zoom .x{position:sticky;top:8px;left:calc(100% - 62px);z-index:1;display:block;margin-bottom:-54px;background:var(--paper);box-shadow:0 5px 14px #7a2c0040}
 
-/* ---------- reveal on scroll: a Jouz pop, not a fade ---------- */
-.js .rv{opacity:0;transform:translateY(36px) scale(.94);transition:opacity .35s,transform .7s var(--spring);transition-delay:calc(var(--i,0)*.08s)}
-.js .rv.shown{opacity:1;transform:none}
+/* ---------- sticky bar in a case, like the shop's buy bar ---------- */
+#bar{position:fixed;z-index:59;left:calc(var(--rim) + 8px);right:calc(var(--rim) + 8px);bottom:calc(var(--rim) + 8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;max-width:560px;margin:0 auto;padding:10px;border-radius:20px;background:var(--paper);color:var(--jzi-ink);box-shadow:0 10px 30px #7a2c0080;translate:0 170%;visibility:hidden;transition:translate .35s cubic-bezier(.3,1.3,.5,1),visibility 0s .35s}
+#bar.on{translate:0 0;visibility:visible;transition-delay:0s}
+#bar img{flex:none;width:48px;height:48px;object-fit:contain}#bar b{flex:1 1 0;min-width:0;font:700 16px/1.15 var(--display)}
+#bar button{flex:none;min-height:52px;margin-bottom:4px;padding:6px 14px;border-radius:14px;font:700 16px/1.15 var(--display);background:var(--jzi-ink);color:#fff;box-shadow:0 4px #0006,inset 0 3px 3px #fff3}#bar button:active{translate:0 3px}
+#bar button+button{background:var(--star-c);color:var(--print);box-shadow:0 4px #c98d00,inset 0 3px 3px #fff9}
 
-/* ---------- reduced motion: everything holds still, the box stays full ---------- */
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.case .st{opacity:1;transform:none}
-  .wv{width:100%}
-  .hint{display:none}
-  .case .lip{width:100%}
-}
+/* ---------- footer: contact ---------- */
+.foot{margin:clamp(72px,9vw,110px) calc(var(--rim) + var(--g)) 0;padding:clamp(28px,5vw,64px) max(20px,4vw) 28px;border-radius:22px;background:var(--foot);color:#fff;box-shadow:inset 0 3px #ee5a61}
+.after{height:calc(var(--rim) + var(--g))}.case-open .after{height:120px}
+.foot .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,6vw,90px)}
+.foot h2{margin-bottom:18px;font-size:clamp(28px,4.4vw,48px);line-height:1.02}
+.foot .lab{display:block;margin-bottom:6px}
+.mail{display:flex;gap:8px}.mail a{flex:1;min-width:0;display:flex;align-items:center;min-height:54px;padding:8px 12px;border-radius:18px;background:#fff;color:var(--plum);font:700 clamp(13.5px,3.9vw,19px)/1.2 var(--display);text-decoration:none;overflow-wrap:anywhere}
+.mail button{flex:none;min-height:54px;padding:0 16px;border-radius:18px;background:var(--star-c);color:var(--print);font:700 16px/1 var(--display)}
+.foot .av{margin-top:18px;max-width:44ch}
+.foot ul{columns:2;margin:0;padding:0;list-style:none}.foot li{break-inside:avoid}.foot li a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}.foot li a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot :focus-visible{outline-color:#fff}
+.foot .logo{width:150px;margin:36px 0 14px;background:#fff}.foot small{font-size:14px}
+@media(max-width:700px){.foot .two{grid-template-columns:minmax(0,1fr)}}
+
+/* the shop's page transition */
+::view-transition-old(root){animation:out .22s ease-in both}::view-transition-new(root){animation:in .38s cubic-bezier(.2,.9,.3,1) both}
+@keyframes out{to{opacity:0;transform:scale(1.12)}}@keyframes in{0%{opacity:0;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#jzSurge{display:none}}
 </style>
-<script>(function(d){d.classList.add('js');try{var c=document.createElement('canvas');if(c.getContext('webgl'))d.classList.add('gl')}catch(e){}})(document.documentElement)</script>
+<script src="jouz/jz-juice.js"></script>
 </head>
 <body>
-<canvas id="world" aria-hidden="true"></canvas>
 <a class="skip" href="#work">Skip to the work</a>
+<canvas id="jzBub" aria-hidden="true"></canvas><div id="jzRim" aria-hidden="true"></div><canvas id="jzSurge" aria-hidden="true"></canvas>
+<div id="door" hidden aria-hidden="true"><span class="logo"></span><i><b></b></i></div>
+<script>
+/* loading screen from the shop: once per visit, one second at most */
+(function(){var e=document.getElementById('door'),seen=1;try{seen=sessionStorage.jhzIn;sessionStorage.jhzIn=1}catch(_){}
+if(seen){e.remove();return}e.hidden=false;var t0=performance.now(),done=0;
+window.doorOpen=function(){if(done)return;done=1;setTimeout(function(){e.classList.add('ok');setTimeout(function(){e.classList.add('go')},90);setTimeout(function(){e.remove()},340)},Math.max(0,350-(performance.now()-t0)))};setTimeout(doorOpen,1000)})();
+</script>
 
 <header class="top">
-  <a class="mark" href="#hero"><i aria-hidden="true"></i><span class="sr">Jhaz Muhamad, back to the top</span></a>
-  <nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-  <button class="sip" type="button" id="sip" aria-label="Back to the top"><span class="box" id="sipBox" aria-hidden="true"></span></button>
+  <button type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <a class="home" href="#" data-home><span class="logo" aria-hidden="true"></span><span class="sr">Jhaz Muhamad, home</span></a>
+  <button type="button" id="cart" aria-expanded="false" aria-controls="bag"><span class="sr">Your box, projects you have opened: </span><span class="box" data-fill aria-hidden="true"></span><span id="count" data-n="0">0</span></button>
 </header>
 
-<main>
-<!-- HERO -->
-<section class="panel hero" id="hero" aria-labelledby="hero-t">
-  <div class="in">
-    <div>
-      <h1 id="hero-t"><i aria-hidden="true"></i><span class="sr">Jhaz Muhamad</span></h1>
-      <p class="line">I design, animate and build for brands. Mostly for my own, Jouz Studio.</p>
-      <a class="go" href="#work">See the work</a>
-    </div>
-    <div class="stage" id="stage" aria-hidden="true">
-      <span class="shadow"></span>
-      <div class="float"><div class="tilt" id="tilt"><span class="box" id="heroBox"></span></div></div>
-      <span class="hint">tap the box</span>
-    </div>
+<div class="pop" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert></div>
+<div class="pop" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagT" inert>
+  <canvas aria-hidden="true"></canvas>
+  <header><h2 id="bagT">Your box</h2><button type="button" class="x" data-close aria-label="Close your box"></button></header>
+  <div class="goal"><span class="box" data-fill aria-hidden="true"></span><p><b id="goalB"></b><span id="goalP"></span></p></div>
+  <div id="bagItems"></div>
+  <footer><p>Open to freelance motion and UX/UI work, jobs and internships.</p><a class="cta" href="mailto:jhazmuhamad@gmail.com">Say hi</a></footer>
+</div>
+<div class="veil"></div>
+
+<main id="main">
+<!-- THE STAGE: the shop's product window. On the home page it shows the projects, in a case study that one project. -->
+<section class="shop" id="shop" aria-label="Featured project">
+  <div class="win"><span class="foil"></span><canvas class="jz-pool" data-back aria-hidden="true"></canvas>
+    <div id="stage"><img id="flat" alt=""><button type="button" class="near" hidden></button><button type="button" class="near" hidden></button></div>
+    <canvas class="jz-pool" aria-hidden="true"></canvas><span class="wv" aria-hidden="true"></span>
   </div>
-  <div class="pool" id="pool" aria-hidden="true"><span class="wv b"></span><span class="wv"></span></div>
+  <h1 class="say" id="say"><span class="sr">Jhaz Muhamad. </span>I design, animate and build for brands. Mostly for my own, Jouz Studio.</h1>
+  <div class="buy" id="buy"></div>
 </section>
 
-<!-- WORK -->
-<section class="work" id="work" aria-labelledby="work-t">
-  <h2 id="work-t">Work</h2>
-  <ul class="shelf" id="shelf"></ul>
-  <noscript><p style="margin:0 24px">Turn on JavaScript to see the projects: Jouz Studio, Doekoe, The Archivist, Nour, Motion work, 3D in Blender, huh. and AutoMatte.</p></noscript>
-</section>
+<!-- HOME -->
+<div class="page" id="home">
+  <section class="closet" id="work" aria-labelledby="work-t">
+    <h2 id="work-t">Work</h2>
+    <fieldset class="sizes" id="filter"><legend class="sr">Show</legend></fieldset>
+    <ul class="tiles" id="tiles"></ul>
+    <noscript><p>Turn on JavaScript to see the projects: Jouz Studio, Doekoe, The Archivist, Nour, Motion work, 3D in Blender, AutoMatte and huh.</p></noscript>
+  </section>
 
-<!-- ABOUT -->
-<section class="panel about" id="about" aria-labelledby="about-t">
-  <div class="in">
-    <h2 id="about-t" class="rv">Hi, I’m Jhaz.</h2>
-    <div class="me rv" style="--i:1">
-      <img src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="1200" loading="lazy" decoding="async">
-      <div>
-        <p class="big">I learned design by having to ship it. A drop needs a wordmark, the wordmark needs a campaign, the campaign needs a film, and sometimes the film needs a tool that doesn’t exist yet. So I make that too.</p>
-        <p>I study Communication &amp; Multimedia Design in Rotterdam and take on freelance motion and UX/UI work next to it. About two years ago I started Jouz Studio, a streetwear label where I test everything I learn. I grew up Dutch-speaking with an Indonesian background, which is why the drop that defined Jouz was a batik jersey for Indonesian Independence Day.</p>
-        <!-- Waiting for Jhaz's approval before it goes back on the page:
-        <p>Outside the screen: kickboxing and drawing.</p> -->
+  <section class="about" id="about" aria-labelledby="about-t">
+    <img class="photo" src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="1200" loading="lazy" decoding="async">
+    <div>
+      <h2 id="about-t">Hi, I’m Jhaz</h2>
+      <p>I learned design by having to ship it. A drop needs a wordmark, the wordmark needs a campaign, the campaign needs a film, and sometimes the film needs a tool that doesn’t exist yet. So I make that too.</p>
+      <p>I study Communication &amp; Multimedia Design in Rotterdam and take on freelance motion and UX/UI work next to it. About two years ago I started Jouz Studio, a streetwear label where I test everything I learn. I grew up Dutch-speaking with an Indonesian background, which is why the drop that defined Jouz was a batik jersey for Indonesian Independence Day.</p>
+      <!-- Waiting for Jhaz's approval before it goes back on the page:
+      <p>Outside the screen: kickboxing and drawing.</p> -->
+      <div class="label">
+        <h3>Ingredients</h3>
+        <div class="parts">
+          <div><i style="background-image:url(media/motion-names.webp)"></i><p><b>Motion graphics</b>Explainers, UI animation and name animations</p></div>
+          <div><i style="background-image:url(media/nour-praten.webp);background-position:50% 0"></i><p><b>UX/UI design</b>Doekoe, Nour and The Archivist</p></div>
+          <div><i style="background-image:url(media/jouz-film.webp);background-position:20% 50%"></i><p><b>Video editing</b>Campaign films for Jouz Studio</p></div>
+          <div><i style="background-image:url(media/jouz-flat-front.webp);background-size:170%"></i><p><b>Product photography</b>For the Jouz Studio drops</p></div>
+          <div><i><span class="box" style="--f:12"></span></i><p><b>Shopify development</b>The Jouz Studio store</p></div>
+        </div>
+        <table class="facts">
+          <tr><th scope="row">Made in</th><td>Rotterdam, NL</td></tr>
+          <tr><th scope="row">Roots</th><td>Dutch-speaking, Indonesian</td></tr>
+          <tr><th scope="row">Studies</th><td>HBO Communication &amp; Multimedia Design</td></tr>
+          <tr><th scope="row">Also makes</th><td>Jouz Studio, since 2024</td></tr>
+          <tr><th scope="row">Tools</th><td>Figma, After Effects, Premiere Pro, Illustrator, Blender, Shopify</td></tr>
+        </table>
       </div>
     </div>
-    <div class="label rv" style="--i:2">
-      <h3>Ingredients</h3>
-      <p class="lead">Motion graphics, UX/UI design, video editing, product photography, Shopify development.</p>
-      <dl>
-        <div><dt>Made in</dt><dd>Rotterdam, NL</dd></div>
-        <div><dt>Roots</dt><dd>Dutch-speaking, Indonesian</dd></div>
-        <div><dt>Studies</dt><dd>HBO Communication &amp; Multimedia Design</dd></div>
-        <div><dt>Also makes</dt><dd>Jouz Studio, since 2024</dd></div>
-        <div><dt>Tools</dt><dd>Figma, After Effects, Premiere Pro, Illustrator, Blender, Shopify</dd></div>
-      </dl>
-      <p class="fine">Best served with a brief and a deadline.</p>
-    </div>
-  </div>
-</section>
+  </section>
+</div>
 
-<!-- CONTACT -->
-<section class="panel contact" id="contact" aria-labelledby="contact-t">
-  <div class="in rv">
-    <h2 id="contact-t">Say hi.</h2>
-    <a class="mail" href="mailto:jhazmuhamad@gmail.com"><span>jhazmuhamad@</span><wbr><span>gmail.com</span></a>
-    <div class="row">
-      <a class="go light" href="https://www.instagram.com/jhzmhd/" target="_blank" rel="noopener">Instagram @jhzmhd<span class="sr"> (opens in a new tab)</span></a>
-      <a class="go light" href="https://www.linkedin.com/in/jhaz-muhamad" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
-    </div>
-    <p class="avail">Open to freelance motion and UX/UI work, jobs and internships.</p>
-  </div>
-  <p class="foot">© 2026 Jhaz Muhamad, Rotterdam</p>
-  <div class="pool" aria-hidden="true"><span class="wv b"></span><span class="wv"></span></div>
-</section>
+<!-- CASE STUDY, filled by the script -->
+<div class="page" id="case" hidden></div>
 </main>
 
-<dialog class="case" id="case" aria-labelledby="case-t"></dialog>
+<footer class="foot" id="contact" aria-labelledby="contact-t">
+  <div class="two">
+    <div>
+      <h2 id="contact-t">Say hi</h2>
+      <span class="lab">My email</span>
+      <div class="mail"><a href="mailto:jhazmuhamad@gmail.com">jhazmuhamad@gmail.com</a><button type="button" id="copy">Copy</button></div>
+      <span class="sr" id="copied" role="status"></span>
+      <p class="av">Open to freelance motion and UX/UI work, jobs and internships.</p>
+    </div>
+    <nav aria-label="Footer"><ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://www.instagram.com/jhzmhd/" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/jhaz-muhamad" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+      <li><a href="https://jouzstudio.com" target="_blank" rel="noopener">Jouz Studio<span class="sr"> (opens in a new tab)</span></a></li>
+      <li><a href="#" data-home>Back to the top</a></li>
+    </ul></nav>
+  </div>
+  <span class="logo" aria-hidden="true"></span>
+  <small>© 2026 Jhaz Muhamad, Rotterdam</small>
+</footer>
+<div class="after"></div>
+
+<div id="bar" role="region" aria-label="This project" inert><img alt="" width="48" height="48"><b></b><button type="button" data-work>All work</button><button type="button" id="barNext">Next</button></div>
+<dialog id="zoom" aria-label="Enlarged image"><button type="button" class="x" aria-label="Close image"></button><img alt=""></dialog>
 
 <script>
 /* =====================================================================
-   PROJECTS — add, remove or edit entries here. Order = order on the shelf.
-   "flavour" sets the colours of the project's panel: bg, hi (light edge),
-   lo (shade edge) and ink (text). Images and videos live in /media.
-   Set "placeholder": true on a project that isn't real yet.
+   PROJECTS — add, remove or edit entries here. Order = order in the shop.
+   "world": the project's colours (bg, light, shade, ink), like every product in the shop has.
+   "object": what floats on the stage. shape "card" inflates any image (crop = x, y, width, height
+   in pixels); "back" is what you see when you spin it; "video" plays on it.
+   The tiles use media/shot-<slug>.webp: see README, "Product shots".
    ===================================================================== */
 const PROJECTS = [
  {
@@ -374,11 +384,6 @@ const PROJECTS = [
   ],
   "result": "An own label with drops, campaign films, a lookbook and its own Shopify store.",
   "summary": "My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.",
-  "cover": {
-   "img": "jouz-film.webp",
-   "video": "jouz-film.mp4",
-   "ratio": "800/600"
-  },
   "problem": [
    "Jouz started as a way to put my own graphic work on fabric. Two years in, it is also where I test everything else I design.",
    "A small label from Rotterdam with one line it keeps coming back to: “From a part, to the whole truth.” It is printed on the back of the first longsleeve."
@@ -470,11 +475,20 @@ const PROJECTS = [
     "cap": "Lookbook, seated. Photo: Lee"
    }
   ],
-  "flavour": {
-   "bg": "#C8102E",
-   "hi": "#E2384F",
-   "lo": "#9C0C23",
-   "ink": "#FFFFFF"
+  "world": {
+   "bg": "#f2b5c9",
+   "hi": "#ffdbe7",
+   "lo": "#cf8aa3",
+   "ink": "#4b1d2d"
+  },
+  "object": {
+   "shape": "shirt",
+   "front": {
+    "img": "jouz/longsleeve-front.webp"
+   },
+   "back": {
+    "img": "jouz/longsleeve-back.webp"
+   }
   }
  },
  {
@@ -488,11 +502,6 @@ const PROJECTS = [
   ],
   "result": "A tested prototype, a hi-fi app and a published case study for Avres.",
   "summary": "An app where young people find small paid jobs in their own neighbourhood, build work experience and save for a goal of their own.",
-  "cover": {
-   "img": "doekoe-hero.webp",
-   "video": null,
-   "ratio": "1000/1019"
-  },
   "problem": [
    "Doekoe came out of the GeldLab during Money Week: earn something on the side without a fixed job, and save while you do it. Over two design challenges we went from research to a tested prototype, a hi-fi app and a case study."
   ],
@@ -619,11 +628,22 @@ const PROJECTS = [
     "cap": "Research insight: trust and knowledge, not motivation"
    }
   ],
-  "flavour": {
-   "bg": "#D9D3FA",
-   "hi": "#F0EDFF",
-   "lo": "#AFA5E8",
-   "ink": "#2B1A6B"
+  "world": {
+   "bg": "#d9d3fa",
+   "hi": "#f0edff",
+   "lo": "#afa5e8",
+   "ink": "#2b1a6b"
+  },
+  "object": {
+   "shape": "card",
+   "front": {
+    "img": "media/doekoe-k2-1.webp",
+    "crop": [0, 66, 520, 960]
+   },
+   "back": {
+    "img": "media/doekoe-k3-3.webp",
+    "crop": [0, 40, 520, 960]
+   }
   }
  },
  {
@@ -636,11 +656,6 @@ const PROJECTS = [
   ],
   "result": "A live concept site, kept out of search until it becomes a paid project.",
   "summary": "A new website, identity and customer journey for an archive-services bureau in Rotterdam.",
-  "cover": {
-   "img": "archivist-14.webp",
-   "video": null,
-   "ratio": "1400/989"
-  },
   "problem": [
    "An unsolicited concept, made to pitch. The site starts from the situation a visitor is in, not from the list of services the bureau offers.",
    "The existing site does not show the care that goes into the work. I rebuilt the journey from a visitor’s first question to the moment they get in touch."
@@ -694,11 +709,18 @@ const PROJECTS = [
     "cap": "Nine pages, one whole: the full site map"
    }
   ],
-  "flavour": {
-   "bg": "#1F2B45",
-   "hi": "#2E3C5C",
-   "lo": "#141C2E",
-   "ink": "#F2EEE3"
+  "world": {
+   "bg": "#c5cd92",
+   "hi": "#e4ebb9",
+   "lo": "#98a262",
+   "ink": "#2c3314"
+  },
+  "object": {
+   "shape": "card",
+   "front": {
+    "img": "media/archivist-14.webp",
+    "crop": [92, 172, 714, 450]
+   }
   }
  },
  {
@@ -711,11 +733,6 @@ const PROJECTS = [
   ],
   "result": "A live web app, installable on the phone. Indonesian and Turkish are next.",
   "summary": "A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.",
-  "cover": {
-   "img": "nour-hero.webp",
-   "video": null,
-   "ratio": "1400/788"
-  },
   "problem": [
    "Most language apps teach isolated sentences. I wanted grammar and vocabulary in depth, like a real course, and someone to practise with."
   ],
@@ -776,11 +793,22 @@ const PROJECTS = [
     "cap": "Lezen: short texts, a Quran route and a listening mode"
    }
   ],
-  "flavour": {
-   "bg": "#F2B5C9",
-   "hi": "#FFDBE7",
-   "lo": "#CF8AA3",
-   "ink": "#4B1D2D"
+  "world": {
+   "bg": "#e59f86",
+   "hi": "#ffc9b4",
+   "lo": "#b9705a",
+   "ink": "#3d150d"
+  },
+  "object": {
+   "shape": "card",
+   "front": {
+    "img": "media/nour-home.webp",
+    "crop": [0, 0, 600, 1200]
+   },
+   "back": {
+    "img": "media/nour-praten.webp",
+    "crop": [0, 0, 600, 1200]
+   }
   }
  },
  {
@@ -794,11 +822,6 @@ const PROJECTS = [
   ],
   "result": "Two explainers, a hand-animated UI piece and four frame-by-frame name animations.",
   "summary": "Explainers, UI animation and hand-drawn type, mostly made in After Effects.",
-  "cover": {
-   "img": "motion-names.webp",
-   "video": "motion-names.mp4",
-   "ratio": "960/540"
-  },
   "problem": [
    "Most of what I design ends up moving. These are the pieces where the motion is the work."
   ],
@@ -845,11 +868,21 @@ const PROJECTS = [
     "cap": "Name animations, drawn frame by frame in Adobe Animate"
    }
   ],
-  "flavour": {
-   "bg": "#FFD23F",
-   "hi": "#FFE48A",
-   "lo": "#D9A900",
-   "ink": "#4B1D2D"
+  "world": {
+   "bg": "#f6d77a",
+   "hi": "#fff0b8",
+   "lo": "#cfa63f",
+   "ink": "#3f2c05"
+  },
+  "object": {
+   "shape": "card",
+   "front": {
+    "img": "media/motion-names.webp"
+   },
+   "back": {
+    "img": "media/motion-figma.webp"
+   },
+   "video": "media/motion-names.mp4"
   }
  },
  {
@@ -863,11 +896,6 @@ const PROJECTS = [
   ],
   "result": "Product renders for Bare Cosmetics and a wall of TVs for Lunchbreak.",
   "summary": "Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.",
-  "cover": {
-   "img": "blender-bare.webp",
-   "video": null,
-   "ratio": "933/1200"
-  },
   "problem": [
    "When a photo shoot is too expensive or impossible, I build the scene in 3D instead."
   ],
@@ -904,11 +932,20 @@ const PROJECTS = [
     "cap": "Bare Cosmetics, studio version"
    }
   ],
-  "flavour": {
-   "bg": "#3D4F3A",
-   "hi": "#4F6449",
-   "lo": "#2A3828",
-   "ink": "#F2EEE3"
+  "world": {
+   "bg": "#f2b5c9",
+   "hi": "#ffdbe7",
+   "lo": "#cf8aa3",
+   "ink": "#4b1d2d"
+  },
+  "object": {
+   "shape": "card",
+   "front": {
+    "img": "media/blender-bare.webp"
+   },
+   "back": {
+    "img": "media/blender-bare-duo.webp"
+   }
   }
  },
  {
@@ -922,11 +959,6 @@ const PROJECTS = [
   ],
   "result": "A working black-and-white matte, clean around the hair. Still in progress.",
   "summary": "Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.",
-  "cover": {
-   "img": "automatte-matte.webp",
-   "video": "automatte-matte.mp4",
-   "ratio": "360/640"
-  },
   "problem": [
    "A matte is faster to work with than a transparent export, so the tool gives you exactly that and nothing else."
   ],
@@ -952,11 +984,15 @@ const PROJECTS = [
     "cap": "Matte output: black and white, ready to use as a track matte"
    }
   ],
-  "flavour": {
-   "bg": "#E9E7E2",
-   "hi": "#FFFFFF",
-   "lo": "#C7C3BA",
-   "ink": "#0A0A0A"
+  "world": {
+   "bg": "#cfd1d3",
+   "hi": "#f6f7f8",
+   "lo": "#9fa2a6",
+   "ink": "#1d1410"
+  },
+  "object": {
+   "shape": "person",
+   "tint": "#ffffff"
   }
  },
  {
@@ -970,11 +1006,6 @@ const PROJECTS = [
   ],
   "result": "In development: glitch transitions work, more transition types are planned.",
   "summary": "An After Effects panel for glitch transitions and text animation presets, made for my own motion work.",
-  "cover": {
-   "img": "huh-ae.webp",
-   "video": "huh-ae.mp4",
-   "ratio": "1000/690"
-  },
   "problem": [
    "I kept rebuilding the same glitch transitions by hand. So I started a plugin that does them, and turns text animations I like into presets."
   ],
@@ -1012,350 +1043,228 @@ const PROJECTS = [
     "cap": "The screen tells you what each key just did"
    }
   ],
-  "flavour": {
-   "bg": "#FF9F1C",
-   "hi": "#FFC14A",
-   "lo": "#D97E00",
-   "ink": "#4B1D2D"
+  "world": {
+   "bg": "#c5cd92",
+   "hi": "#e4ebb9",
+   "lo": "#98a262",
+   "ink": "#2c3314"
+  },
+  "object": {
+   "shape": "card",
+   "front": {
+    "img": "media/huh-panel.webp",
+    "crop": [28, 18, 302, 548]
+   },
+   "back": {
+    "img": "media/huh-screen.webp",
+    "crop": [28, 18, 302, 548]
+   }
   }
  }
 ];
-
-/* How wide each project sits on the shelf (12 columns on desktop).
-   span = columns, start = first column (optional), cw = width of the cover inside the panel. */
-const SHELF = {
-  'jouz-studio':   {span:12, cw:'78%'},
-  'doekoe':        {span:5,  cw:'88%'},
-  'the-archivist': {span:7},
-  'nour':          {span:7},
-  'motion':        {span:5},
-  'blender':       {span:4,  cw:'78%'},
-  'automatte':     {span:3,  cw:'72%'},
-  'huh':           {span:5, m:2}
-};
 </script>
 <script>
 (function(){
-  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  function m(n){ return (window.MEDIA && MEDIA[n]) || ('media/' + n) }
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
+  var d = document, de = d.documentElement, $ = function(i){ return d.getElementById(i) };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, J = window.JZJ, N = PROJECTS.length;
+  function m(n){ return 'media/' + n }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
   function ratio(r){ var a = r.split('/'); return a[0] / a[1] }
-  function and(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] }
-  function vars(f){ return '--b:' + f.bg + ';--h:' + f.hi + ';--l:' + f.lo + ';--k:' + f.ink }
+  function vars(w){ return '--b:' + w.bg + ';--h:' + w.hi + ';--l:' + w.lo + ';--k:' + w.ink }
+  function shot(p){ return m('shot-' + p.slug + '.webp') }
+  function index(slug){ return PROJECTS.findIndex(function(p){ return p.slug === slug }) }
+  var ARROW = '<b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></b>';
+  var cur = 0, view = null, homeY = 0;      // project on stage, open case (slug or null), where you were on the home page
 
-  /* ---------- the shelf ---------- */
-  var shelf = document.getElementById('shelf');
-  shelf.innerHTML = PROJECTS.map(function(p, i){
-    var s = SHELF[p.slug] || {span: 6};
-    var st = '--span:' + s.span + (s.start ? ';--start:' + s.start : '') + (s.m || s.span === 12 ? ';--span-m:2' : '');
-    return '<li style="' + st + '"><a class="flav rv" href="#work/' + p.slug + '" data-open="' + p.slug + '" style="' + vars(p.flavour) + ';--i:' + (i % 2) + '"' + (p.cover.video ? ' data-clip="' + m(p.cover.video) + '"' : '') + '>' +
-      '<span class="pic"><span class="cover" style="--r:' + p.cover.ratio + (s.cw ? ';--cw:' + s.cw : '') + '"><img src="' + m(p.cover.img) + '" alt="" loading="' + (i < 1 ? 'eager' : 'lazy') + '" decoding="async"></span></span>' +
-      '<span class="txt"><h3>' + esc(p.title) + '</h3><span class="res">' + esc(p.result) + '</span>' +
-      '<span class="meta">' + (p.placeholder ? 'Placeholder project. ' : '') + esc(and(p.tags)) + ', ' + esc(p.year) + '</span></span></a></li>';
-  }).join('');
-
-  /* hover plays the cover clip (mouse only, never with reduced motion) */
-  if(FINE && !RM){
-    [].forEach.call(document.querySelectorAll('.flav[data-clip]'), function(b){
-      var v;
-      b.addEventListener('mouseenter', function(){
-        if(!v){ v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = b.dataset.clip; v.setAttribute('aria-hidden','true'); b.querySelector('.cover').appendChild(v) }
-        var pr = v.play(); if(pr && pr.then) pr.then(function(){ b.classList.add('playing') }).catch(function(){});
-      });
-      b.addEventListener('mouseleave', function(){ if(v){ v.pause(); b.classList.remove('playing') } });
+  /* ---------- juice: the shop's renderer (jouz/jz-juice.js) draws every pool ---------- */
+  var surge = function(){};
+  if(J){
+    J.add($('jzBub'), {deep:1, scale:.55});
+    var s = $('jzSurge'), t0 = 0;
+    surge = function(){ if(RM || !de.classList.contains('jz-gl')) return; t0 = performance.now(); s.style.visibility = 'visible'; J.slosh(.012) };
+    J.add(s, {snap:1, wave:2.4, scale:.7, seed:40, on:function(){ return t0 > 0 }, level:function(H){ var t = (performance.now() - t0) / 1500; if(t >= 1){ t0 = 0; s.style.visibility = 'hidden'; return -200 } return -110 + (H*.62 + 110) * Math.sin(Math.PI * Math.pow(t, .8)) }});
+    [].forEach.call(d.querySelectorAll('canvas.jz-pool'), function(c){
+      var b = c.hasAttribute('data-back');
+      J.add(c, {on:J.seen(c), scale:b ? .5 : .85, seed:b ? 33 : 0, snap:1, level:function(){ var y = RM ? 0 : Math.max(0, scrollY), wide = innerWidth >= 960; return (parseFloat(getComputedStyle(c).getPropertyValue('--pl')) || 10) / (wide ? 100 : 1) * (wide ? innerHeight : 1) + (b ? 34 + y*.22 : y*.5) }});
     });
+    J.add(d.querySelector('#bag canvas'), {scale:.8, seed:9, on:function(){ return $('bag').classList.contains('open') }, level:function(H){ return H*.12 + (H - 250 - H*.12) * frame() / 12 }});
   }
+  if(!RM){ var foil = d.querySelector('.foil'), stageEl = $('stage'); addEventListener('scroll', function(){ var y = Math.min(scrollY, innerHeight); stageEl.style.transform = 'translate3d(0,' + y*.2 + 'px,0)'; foil.style.transform = 'translate3d(0,' + y*.34 + 'px,0)' }, {passive:true}) }
 
-  /* ---------- the world: aluminium lining and the juice you sink into ----------
-     One full-screen fragment shader. The foil is a pre-made normal map (media/foil-normal.webp,
-     crinkles and folds, one tile per 860px) lit by a soft studio light that follows the cursor (or drifts with the
-     scroll on touch screens). The juice has a fixed level in the page: its surface is the hero
-     pool, so scrolling down means sinking. Below the surface the foil is seen through the juice,
-     refracted, with caustics and a few bubbles; the juice gets deeper in colour per section:
-     Jouz pink at the work, red at the carton side, plum at the end. */
-  var world = (function(){
-    var root = document.documentElement, cv = document.getElementById('world'), gl = null;
-    if(root.classList.contains('gl')) try{ gl = cv.getContext('webgl', {alpha: false, antialias: false, depth: false, powerPreference: 'low-power'}) }catch(e){}
-    if(!gl){ root.classList.remove('gl'); return null }
-    var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    var FS = [
-      '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
-      'uniform sampler2D uN;uniform vec2 uRes,uView,uLight;uniform float uDpr,uPar,uBub,uTime,uSurf,uAmp,uDeep;uniform vec3 uJuice;',
-      'const float TILE=860.;',
-      'float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}',
-      // the foil: normal from the map plus a slow sheet bend, reflected into a soft studio
-      'vec3 foil(vec2 p,vec2 c){',
-      ' vec4 t=texture2D(uN,p/TILE);vec3 n=vec3(t.xy*2.-1.,t.z);',
-      ' n.xy+=vec2(sin(p.y*.0023+p.x*.0011),cos(p.x*.0019-p.y*.0013))*.10;n=normalize(n);',
-      ' vec2 r=vec2(2.*n.x*n.z,-2.*n.y*n.z)+(c/uView-.5)*vec2(.40,-.35);',
-      ' vec2 k=vec2(-.25,.45)+uLight*vec2(.5,-.35);',
-      ' float v=.70+.22*clamp(r.y*.9+.45,0.,1.);',
-      ' vec2 d=r-k;v+=exp(-dot(d,d)/.06)*.9;',
-      ' d=r-vec2(-k.x*1.2,-.35);v+=exp(-dot(d,d)/.07)*.30;',
-      ' float s=r.x*.7+r.y*.5-.1+uLight.x*.15;v+=exp(-s*s/.012)*.22;',
-      ' v=pow(.38+.64*clamp(v,0.,1.5)/1.5,1.08);',
-      ' return vec3(v*.94,v*.955,v*.985);}',
-      'void main(){',
-      ' vec2 c=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;',
-      ' vec2 p=c+vec2(0.,uPar);float t=uTime;',
-      ' float w=sin(c.x*.011+t*1.3)*.6+sin(c.x*.023-t*1.9)*.3+sin(c.x*.0047+t*.7)*.8;',
-      ' float S=uSurf+w*uAmp,d=c.y-S;vec3 col;',
-      ' if(d<0.){',
-      '  col=foil(p,c);',
-      '  float g=exp(d/70.);col=mix(col,col*vec3(1.06,.93,.86)+vec3(1.,.62,.11)*.10,g*.9);',          // juice light on the foil
-      '  float w2=sin(c.x*.0135-t*1.1+1.7)*.7+sin(c.x*.006+t*.5)*.6;',
-      '  col=mix(col,vec3(1.,.757,.29),.8*smoothstep(-.8,.8,c.y-(S-13.+w2*uAmp*.8)));',             // back wave, Jouz --juice-2
-      ' }else{',
-      '  vec2 q=c+vec2(0.,uPar);',
-      '  vec2 a1=texture2D(uN,(q*.8+vec2(t*16.,-t*11.))/TILE).xy*2.-1.;',
-      '  vec2 a2=texture2D(uN,(q*1.3+vec2(400.-t*12.,-t*15.))/TILE).xy*2.-1.;',
-      '  vec3 f=foil(p+(a1+a2)*6.,c);',                                                               // refracted foil
-      '  float ab=.22+.30*uDeep+.14*clamp(d/800.,0.,1.);',
-      '  col=mix(uJuice*(.30+.86*f.g)+f*.06,uJuice,ab);',
-      '  col+=pow(clamp(1.-length(a1-a2)*1.3,0.,1.),5.)*.16*(1.-uDeep*.6);',                         // caustics
-      '  col=mix(col,vec3(1.,.624,.11),1.-smoothstep(14.,30.,d));',                                  // front wave, Jouz --juice
-      '  col+=.45*(1.-smoothstep(0.,1.6,d));',                                                        // meniscus
-      '  vec2 b=vec2(c.x,c.y+uBub+t*34.),cl=floor(b/110.);float h=hash(cl);',                         // a few bubbles
-      '  if(h>.9&&d>40.){vec2 o=(cl+vec2(.2+.6*hash(cl+3.1),.5))*110.;o.x+=sin(t*1.7+h*40.)*5.;',
-      '   float rr=2.5+5.*hash(cl+7.7),e=length(b-o);',
-      '   col=mix(col,vec3(1.),smoothstep(rr+.8,rr,e)*smoothstep(rr-2.2,rr-.6,e)*.45+smoothstep(1.4,.2,length(b-o+rr*.35))*.6);}',
-      ' }',
-      ' gl_FragColor=vec4(col,1.);}'
-    ].join('\n');
-    function sh(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null }
-    var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), pr = gl.createProgram();
-    if(!vs || !fs){ root.classList.remove('gl'); return null }
-    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-    if(!gl.getProgramParameter(pr, gl.LINK_STATUS)){ root.classList.remove('gl'); return null }
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-    var al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uN','uRes','uView','uLight','uDpr','uPar','uBub','uTime','uSurf','uAmp','uDeep','uJuice'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n) });
-    var ready = false, img = new Image();
-    img.onload = function(){
-      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-      gl.uniform1i(U.uN, 0); ready = true; need(); requestAnimationFrame(function(){ cv.classList.add('on') });
-    };
-    img.onerror = function(){ root.classList.remove('gl'); cv.remove() };
-    img.src = m('foil-normal.webp');
-
-    /* page layout, measured once and again when the page changes size */
-    var L = {heroEnd: 0, about: 0, contact: 0, max: 1};
-    function measure(){
-      var y = scrollY, a = document.getElementById('about'), c = document.getElementById('contact'), h = document.getElementById('hero');
-      L.heroEnd = h.getBoundingClientRect().bottom + y;
-      L.about = a.getBoundingClientRect().top + y; L.contact = c.getBoundingClientRect().top + y;
-      L.max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    }
-    var dpr = 1, W = 0, H = 0;
-    function size(){
-      dpr = Math.min(devicePixelRatio || 1, 1.5) * (FINE ? 1 : .8);
-      W = innerWidth; H = innerHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      gl.viewport(0, 0, cv.width, cv.height); measure(); need();
-    }
-    var PINK = [.949,.710,.788], RED = [.784,.063,.180], PLUM = [.294,.114,.176];
-    function ss(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) }
-    function mix(a, b, t){ return [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t] }
-
-    var st = {t: 0, fill: RM ? 12 : 0, goal: RM ? 12 : 0, amp: 7, lx: 0, ly: 0, tlx: 0, tly: 0, paused: false, busy: 0};
-    var dirty = true, last = 0, raf = 0, sheen = document.querySelector('.hero h1');
-    function need(){ dirty = true; if(!raf && !st.paused) raf = requestAnimationFrame(frame) }
-    function frame(now){
-      raf = 0; if(st.paused || document.hidden) return;
-      var dt = Math.min(.1, (now - (last || now)) / 1000);
-      var fps = now < st.busy ? 60 : 30;    // full rate while you scroll or move, half rate when idle
-      if(!RM && now - last < 1000 / fps - 2){ raf = requestAnimationFrame(frame); return }
-      last = now;
-      if(!RM){
-        st.t += dt;
-        st.fill += (st.goal - st.fill) * (1 - Math.exp(-dt * 7));
-        st.amp = 7 + (st.amp - 7) * Math.exp(-dt * 1.6);
-        if(!FINE){ st.tlx = Math.sin(scrollY * .0011) * .6; st.tly = Math.cos(scrollY * .0007) * .3 }
-        st.lx += (st.tlx - st.lx) * (1 - Math.exp(-dt * 4)); st.ly += (st.tly - st.ly) * (1 - Math.exp(-dt * 4));
-        if(sheen) sheen.style.setProperty('--lx', (50 - st.lx * 20).toFixed(1) + '%');
-      }
-      if(ready){
-        var mid = scrollY + H * .5;
-        var col = mix(mix(PINK, RED, ss(L.about - H * .6, L.about + H * .15, mid)), PLUM, ss(L.contact - H * .6, L.contact + H * .15, mid));
-        gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uView, W, H); gl.uniform1f(U.uDpr, cv.width / W);
-        gl.uniform2f(U.uLight, st.lx, st.ly);
-        gl.uniform1f(U.uPar, (scrollY * .55) % 860); gl.uniform1f(U.uBub, scrollY % 110);
-        gl.uniform1f(U.uTime, st.t % 3600);
-        gl.uniform1f(U.uSurf, L.heroEnd - (54 + st.fill * H * .011) - scrollY);
-        gl.uniform1f(U.uAmp, st.amp); gl.uniform1f(U.uDeep, Math.min(1, scrollY / L.max));
-        gl.uniform3f(U.uJuice, col[0], col[1], col[2]);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      }
-      dirty = false;
-      if(!RM) raf = requestAnimationFrame(frame);   // the juice keeps moving
-    }
-    addEventListener('resize', size);
-    if('ResizeObserver' in window) new ResizeObserver(function(){ measure(); need() }).observe(document.body);
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ last = 0; need() } });
-    size();
-    return {
-      need: function(){ st.busy = performance.now() + 1200; need() },
-      fill: function(f){ st.goal = f; need() },
-      slosh: function(){ st.amp = 26; st.busy = performance.now() + 2500; need() },
-      light: function(x, y){ st.tlx = x; st.tly = y; st.busy = performance.now() + 1200; need() },
-      pause: function(p){ st.paused = p; if(!p){ last = 0; need() } }
-    };
-  })();
-
-  /* ---------- the juice box: fills as you scroll, squashes when you tap it ---------- */
-  var heroBox = document.getElementById('heroBox'), sipBox = document.getElementById('sipBox'), hero = document.getElementById('hero'),
-      tilt = document.getElementById('tilt'), stage = document.getElementById('stage'), tap = 0, shown = -1, intro = RM ? 12 : 0;
-  function setFill(){
-    var p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .7)));
-    var f = RM ? 12 : Math.max(intro, tap, Math.round(p * 12));
-    if(f !== shown){ shown = f; heroBox.style.setProperty('--f', f); hero.style.setProperty('--f', f); if(world) world.fill(f) }
-    var d = document.documentElement.scrollHeight - innerHeight;
-    sipBox.style.setProperty('--f', d > 0 ? Math.round(Math.min(1, scrollY / d) * 12) : 0);
-    if(world) world.need();
+  /* ---------- the box: fills up with every project you open (the shop's cart) ---------- */
+  var seen = []; try{ seen = JSON.parse(sessionStorage.jhzBox || '[]').filter(function(x){ return index(x) > -1 }) }catch(e){}
+  function frame(){ return seen.length ? Math.max(1, Math.round(seen.length * 12 / N)) : 0 }
+  var shown = frame(), iv;
+  function paintBox(){
+    var n = seen.length, left = PROJECTS.filter(function(p){ return seen.indexOf(p.slug) < 0 });
+    $('count').textContent = n; $('count').dataset.n = n;
+    function put(){ [].forEach.call(d.querySelectorAll('[data-fill]'), function(e){ e.style.setProperty('--f', shown) }) } put();
+    clearInterval(iv); iv = setInterval(function(){ var to = frame(); if(shown === to) return clearInterval(iv); shown += Math.sign(to - shown); put() }, 70);
+    $('goalB').textContent = n + ' of ' + N; $('goalP').textContent = !n ? 'Open a project and it drops in here' : left.length ? 'Open the rest to fill the box' : 'The box is full, you have seen it all';
+    function item(p){ return '<a class="item" href="#work/' + p.slug + '" style="' + vars(p.world) + '"><img src="' + shot(p) + '" alt="" width="72" height="72" loading="lazy"><span><b>' + esc(p.title) + '</b><span>' + esc(p.type) + '</span></span></a>' }
+    $('bagItems').innerHTML = seen.map(function(x){ return item(PROJECTS[index(x)]) }).join('') + (left.length ? '<h3>' + (n ? 'Still to open' : 'Pick a flavour') + '</h3>' + left.map(item).join('') : '');
   }
-  if(!RM){ var iv = setInterval(function(){ intro++; setFill(); if(intro >= 3) clearInterval(iv) }, 140) }
-  function squash(el){ el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit') }
-  /* tap: the box gets squeezed, and the juice it pushes out sloshes through the whole carton */
-  tilt.addEventListener('click', function(){
-    if(RM) return;
-    tap = tap >= 12 ? 0 : Math.min(12, Math.max(tap, shown) + 3); intro = 0;
-    squash(heroBox); setFill(); if(world) world.slosh();
+  function drop(slug){ if(seen.indexOf(slug) > -1) return; seen.push(slug); try{ sessionStorage.jhzBox = JSON.stringify(seen) }catch(e){} paintBox(); var c = $('cart'); c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit'); surge() }
+
+  /* ---------- pop-out menu and box ---------- */
+  $('menu').innerHTML = '<button type="button" class="x" data-close aria-label="Close menu"></button>' +
+    PROJECTS.map(function(p, i){ return '<a class="bar" href="#work/' + p.slug + '" style="--i:' + i + ';' + vars(p.world) + '"><img src="' + shot(p) + '" alt="" width="60" height="60" loading="lazy"><span>' + esc(p.title) + '<small>' + esc(p.tags.join(', ')) + '</small></span>' + ARROW + '</a>' }).join('') +
+    '<nav aria-label="Main" style="--i:' + N + '"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>';
+  var pop = null, opener = null, rest = [].slice.call(d.querySelectorAll('#main,.foot,.top,.skip'));
+  function toggle(el, btn){
+    if(pop){ pop.classList.remove('open'); pop.inert = true; opener.setAttribute('aria-expanded', 'false') }
+    var was = opener; pop = el || null; opener = btn || opener;
+    if(pop){ pop.classList.add('open'); pop.inert = false; btn.setAttribute('aria-expanded', 'true'); setTimeout(function(){ if(pop) pop.querySelector('.x').focus({preventScroll:true}) }, 30) }
+    de.classList.toggle('pop-open', !!pop); rest.forEach(function(e){ e.inert = !!pop }); bar();
+    if(!pop && was && btn !== null) was.focus({preventScroll:true});
+  }
+  $('burger').onclick = function(){ toggle($('menu'), this) }; $('cart').onclick = function(){ toggle($('bag'), this) };
+  d.querySelector('.veil').onclick = function(){ toggle() };
+
+  /* ---------- the stage ---------- */
+  var buy = $('buy'), near = [].slice.call(d.querySelectorAll('.near')), G = null;
+  function world(p){ var w = p.world; de.style.setProperty('--jzi-bg', w.bg); de.style.setProperty('--jzi-hi', w.hi); de.style.setProperty('--jzi-lo', w.lo); de.style.setProperty('--jzi-ink', w.ink) }
+  function star(y){ var a = y.split('–'); return '<span class="star' + (a[1] ? ' two' : '') + '"><span>' + (a[1] ? esc(a[0]) + '–<br>' + esc(a[1]) : esc(y)) + '</span></span>' }
+  function ext(l, cls){ return '<a class="cta' + cls + '" href="' + esc(l[1]) + '" target="_blank" rel="noopener"><span>' + esc(l[0]) + '<span class="sr"> (opens in a new tab)</span></span></a>' }
+  function card(){
+    var p = PROJECTS[cur]; world(p);
+    var head = (view ? '<h1 class="name" id="name" tabindex="-1">' : '<h2 class="name" id="name">') + esc(p.title) + (view ? '</h1>' : '</h2>') + star(p.year) + '<p class="sum">' + esc(p.summary) + '</p>';
+    buy.innerHTML = head + (view
+      ? '<p class="type">' + (p.placeholder ? 'Placeholder project. ' : '') + esc(p.type) + ', ' + esc(p.tags.join(', ')) + '</p><div class="go2">' + (p.links.length ? p.links.map(function(l, i){ return ext(l, i === p.links.length - 1 ? ' y' : '') }).join('') : '<button type="button" class="cta y" data-look>See the project</button>') + '</div><a class="under back" href="#work" data-work>All work</a>'
+      : '<div class="pick" role="group" aria-label="Projects">' + PROJECTS.map(function(q, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === cur) + '" aria-label="' + esc(q.title) + '" style="' + vars(q.world) + '"><img src="' + shot(q) + '" alt="" width="50" height="50"></button>' }).join('') + '</div>' +
+        '<div class="go2"><button type="button" class="cta" data-step>Next project</button><a class="cta y" href="#work/' + p.slug + '">Open project</a></div>');
+    $('flat').src = shot(p); $('flat').alt = p.title;
+    near[0].setAttribute('aria-label', 'Show ' + PROJECTS[(cur + N - 1) % N].title); near[1].setAttribute('aria-label', 'Show ' + PROJECTS[(cur + 1) % N].title);
+    watch();
+  }
+  function stage(i, focus){ cur = i; card(); if(G) G.show(i); if(focus){ var f = buy.querySelector(focus); if(f) f.focus({preventScroll:true}) } }
+  function side(i){ var n = (cur + (i ? 1 : N - 1)) % N; if(view) location.hash = '#work/' + PROJECTS[n].slug; else stage(n) }
+  near[0].onclick = function(){ side(0) }; near[1].onclick = function(){ side(1) };
+  buy.addEventListener('click', function(e){
+    var b = e.target.closest('[data-i]'); if(b) return stage(+b.dataset.i, '[data-i="' + b.dataset.i + '"]');
+    if(e.target.closest('[data-step]')) return stage((cur + 1) % N, '[data-step]');
+    if(e.target.closest('[data-look]')) $('case').scrollIntoView({behavior:RM ? 'auto' : 'smooth'});
   });
-  /* pointer: the box tilts with a little lag, and the light on the foil follows the same pointer */
-  if(FINE && !RM){
-    var tx = 0, ty = 0, cx = 0, cy = 0, run = false;
-    function loop(){
-      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
-      tilt.style.setProperty('--ry', (cx * 12).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-cy * 9).toFixed(2) + 'deg');
-      if(Math.abs(tx - cx) + Math.abs(ty - cy) > .002) requestAnimationFrame(loop); else run = false;
-    }
-    hero.addEventListener('pointermove', function(e){
-      var r = stage.getBoundingClientRect();
-      tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 1.2)));
-      ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 1.2)));
-      if(!run){ run = true; requestAnimationFrame(loop) }
-    });
-    hero.addEventListener('pointerleave', function(){ tx = ty = 0; if(!run){ run = true; requestAnimationFrame(loop) } });
-    if(world) addEventListener('pointermove', function(e){ world.light(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1) }, {passive: true});
+  /* 3D is a layer on top: without WebGL, or with data saver on, the product shots stay */
+  function boot(){
+    if((navigator.connection && navigator.connection.saveData) || !de.classList.contains('jz-gl')) return window.doorOpen && doorOpen();
+    var src = ['three-r128.min.js', 'shapes.js', 'inflatable.js'];
+    (function next(){ var f = src.shift(); if(f){ var x = d.createElement('script'); x.src = 'jouz/' + f; x.onload = next; x.onerror = function(){ window.doorOpen && doorOpen() }; d.head.append(x); return }
+      try{
+        G = JouzStage({stage:$('stage'), flat:$('flat'), near:near, still:RM, start:cur, covered:function(){ return !!pop },
+          pieces:PROJECTS.map(function(p){ var o = p.object; function side(x){ return x && {img:x.img, crop:x.crop} } return {shape:o.shape, tint:o.tint, front:side(o.front), back:side(o.back), video:o.video, colors:[p.world.bg, p.world.hi, p.world.lo, p.world.ink]} })});
+        G.ready.catch(function(e){ console.warn('3D off, showing the product shot', e && e.message) }).then(function(){ window.doorOpen && doorOpen() });
+      }catch(e){ G = null; console.warn('3D off, showing the product shot', e.message); window.doorOpen && doorOpen() }
+    })();
   }
-  document.getElementById('sip').addEventListener('click', function(){ squash(sipBox); scrollTo({top: 0, behavior: RM ? 'auto' : 'smooth'}) });
 
-  /* header: mark the section you are in */
-  var links = [].slice.call(document.querySelectorAll('.top nav a'));
-  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')) });
-  function current(){
-    var y = innerHeight * .4, on = -1;
-    secs.forEach(function(s, i){ var r = s.getBoundingClientRect(); if(r.top < y && r.bottom > y) on = i });
-    links.forEach(function(a, i){ if(i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') });
-    topBar.dataset.side = on === 1 ? 'about' : '';
+  /* ---------- work: tiles, and the collections you can pick ---------- */
+  var tags = []; PROJECTS.forEach(function(p){ p.tags.forEach(function(t){ if(tags.indexOf(t) < 0) tags.push(t) }) });
+  $('filter').insertAdjacentHTML('beforeend', ['All'].concat(tags).map(function(t, i){ return '<label><input type="radio" name="col" value="' + esc(t) + '"' + (i ? '' : ' checked') + '><span>' + esc(t) + '</span></label>' }).join(''));
+  function tiles(t){
+    var list = PROJECTS.filter(function(p){ return t === 'All' || p.tags.indexOf(t) > -1 }), n = list.length, left = n % 3;
+    $('tiles').innerHTML = list.map(function(p, i){
+      var last = i >= n - left, c = (i % 3 === 0 || (i === n - 1 && n % 3 === 2) ? 'wide ' : '') + (last && left === 2 ? 'half' : last && left === 1 ? 'full' : '');   // no holes in the last row
+      return '<li class="' + c + '" style="' + vars(p.world) + '"><a href="#work/' + p.slug + '"><span class="ring"><i></i><img src="' + shot(p) + '" alt="" width="800" height="800" loading="lazy" decoding="async"></span><span class="tt"><b>' + esc(p.title) + '</b><em>' + esc(p.tags.join(', ')) + '</em></span></a></li>' }).join('');
   }
-  var topBar = document.querySelector('.top');
-  var ticking = false;
-  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ setFill(); current(); ticking = false }) } }, {passive: true});
-  addEventListener('resize', setFill); setFill(); current();
+  $('filter').onchange = function(e){ tiles(e.target.value) };
 
-  /* ---------- case study ---------- */
-  var dlg = document.getElementById('case'), lastFocus = null, vio = null;
-  function fig(v){
-    var r = ratio(v.ratio), cls = r >= 1.7 ? 'w' : r > .85 ? '' : r > .5 ? 'p' : 'ph';
-    var el = v.video
-      ? '<video src="' + m(v.video) + '" poster="' + m(v.img) + '" muted loop playsinline preload="none" ' + (RM ? 'controls' : 'data-auto') + ' aria-label="' + esc(v.cap) + '"></video>'
-      : '<img src="' + m(v.img) + '" alt="' + esc(v.cap) + '" loading="lazy" decoding="async">';
-    return '<figure class="' + cls + '"><div class="v" style="--r:' + v.ratio + '">' + el + '</div><figcaption>' + esc(v.cap) + '</figcaption></figure>';
+  /* ---------- case study: the shop's product page ---------- */
+  function photo(v, r){
+    var el = v.video ? '<button type="button" class="film" aria-label="Pause or play: ' + esc(v.cap) + '"><video src="' + m(v.video) + '" poster="' + m(v.img) + '" muted loop playsinline preload="none"></video></button>'
+      : '<button type="button" data-zoom="' + m(v.img) + '" aria-label="Enlarge: ' + esc(v.cap) + '"><img src="' + m(v.img) + '" alt="' + esc(v.cap) + '" loading="lazy" decoding="async"></button>';
+    return '<figure style="--r:' + r.toFixed(3) + '">' + el + '<figcaption>' + esc(v.cap) + '</figcaption></figure>';
   }
-  /* the outline of an element as a clip-path on the dialog, so the dialog can start as that exact shape */
-  function outline(el, rad){
-    var r = el.getBoundingClientRect(), d = dlg.getBoundingClientRect();
-    return 'inset(' + (r.top - d.top).toFixed(1) + 'px ' + (d.right - r.right).toFixed(1) + 'px ' + (d.bottom - r.bottom).toFixed(1) + 'px ' + (r.left - d.left).toFixed(1) + 'px round ' + rad + 'px)';
+  /* photos keep their own shape: they are packed into rows of equal height */
+  function rows(vs, W){
+    var r = vs.map(function(v){ return Math.max(.52, Math.min(2.4, ratio(v.ratio))) }), n = r.length, want = W > 600 ? 430 : 300, best = [0], cut = [0];
+    for(var i = 1; i <= n; i++){ best[i] = 1e12; for(var j = i - 1, sum = 0; j >= 0 && i - j <= 4; j--){ sum += r[j]; var h = (W - 16*(i-j-1)) / sum, c = best[j] + Math.pow(Math.log(h / want), 2); if(c < best[i]){ best[i] = c; cut[i] = j } } }
+    var out = []; for(i = n; i > 0; i = cut[i]) out.unshift([cut[i], i]);
+    return out.map(function(x){ var sum = 0; for(var k = x[0]; k < x[1]; k++) sum += r[k]; var max = Math.round(640 * sum + 16*(x[1]-x[0]-1));
+      return '<div class="row"' + (max < W ? ' style="max-width:' + max + 'px"' : '') + '>' + vs.slice(x[0], x[1]).map(function(v, k){ return photo(v, r[x[0] + k]) }).join('') + '</div>' }).join('');
   }
-  function inView(el){ var r = el.getBoundingClientRect(); return r.bottom > 40 && r.top < innerHeight - 40 && r.width > 0 }
-  var FULL = 'inset(0px 0px 0px 0px round 30px)', openSlug = null, anim = null;
-  function unfold(from){
-    if(RM || !dlg.animate) return;
-    if(anim) anim.cancel();
-    anim = dlg.animate([{clipPath: from}, {clipPath: FULL}], {duration: 760, easing: 'cubic-bezier(.24,1,.24,1)'});
+  var plan = '';
+  function lay(){ var el = d.querySelector('.photos'); if(!el || !view) return; var h = rows(PROJECTS[cur].visuals, el.clientWidth), key = h.replace(/max-width:\d+px/g, ''); if(key !== plan){ plan = key; el.innerHTML = h; films() }
+    var l = d.querySelector('.info .label'); l.style.top = innerWidth < 960 ? '' : Math.min(114, innerHeight - l.offsetHeight - 110) + 'px' }   // long facts stick by their last line
+  function pairs(a){ return a.map(function(x){ return '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p>' }).join('') }
+  function fold(t, html, open){ return '<details' + (open ? ' open' : '') + '><summary>' + t + '</summary><div>' + html + '</div></details>' }
+  function caseHTML(p){
+    var wide = innerWidth >= 960, a = PROJECTS[(cur + 1) % N], b = PROJECTS[(cur + 2) % N];
+    return '<div class="info"><div class="photos" role="group" aria-label="Project images"></div><div class="label"><h2>Project facts</h2>' +
+      fold('Problem', p.problem.map(function(t){ return '<p>' + esc(t) + '</p>' }).join(''), true) + fold('Process', pairs(p.process), wide) + fold('My role', '<p>' + esc(p.role) + '</p>', wide) + fold('Outcome', '<p>' + esc(p.result) + '</p>' + pairs(p.outcome), wide) +
+      '<p class="code" aria-hidden="true"><i></i>' + esc(p.title) + '</p></div></div>' +
+      '<section class="label next" id="next" aria-labelledby="next-t"><h2 id="next-t">Pick the next flavour</h2><div>' + [a, b].map(function(q){ return '<a href="#work/' + q.slug + '"><span class="box" aria-hidden="true"></span><b>' + esc(q.title) + '</b><span>' + esc(q.type) + '</span></a>' }).join('') + '</div></section>';
   }
-  function open(slug, push, from){
-    var i = PROJECTS.findIndex(function(p){ return p.slug === slug }); if(i < 0) return;
-    /* where the sheet unfolds from: the panel you pressed, or the "Next" bar inside the case */
-    var start = null, wasOpen = dlg.open;
-    if(wasOpen && from && from.classList.contains('nextp')) start = outline(from, 30);
-    openSlug = slug;
-    var p = PROJECTS[i], n = PROJECTS[(i + 1) % PROJECTS.length], hv = p.visuals[0], rest = p.visuals.slice(1), hr = ratio(hv.ratio);
-    var hw = hr < .8 ? '420px' : hr < 1.2 ? '760px' : '1100px';
-    dlg.setAttribute('style', vars(p.flavour));
-    dlg.innerHTML =
-      '<div class="cbar"><button class="close" type="button"><b aria-hidden="true"></b>Close</button></div>' +
-      '<header class="head"><span class="lip" aria-hidden="true"></span><div class="w">' +
-        '<h2 id="case-t" class="st">' + esc(p.title) + '</h2>' +
-        '<p class="sum st" style="--i:1">' + esc(p.summary) + '</p>' +
-        '<p class="facts st" style="--i:2">' + (p.placeholder ? 'Placeholder project. ' : '') + esc(p.type) + ', ' + esc(p.year) + '. ' + esc(and(p.tags)) + '.</p>' +
-        '<div class="heroimg st" style="--i:3"><div class="v" style="--r:' + hv.ratio + ';--hw:' + hw + '">' +
-          (hv.video ? '<video src="' + m(hv.video) + '" poster="' + m(hv.img) + '" muted loop playsinline ' + (RM ? 'controls' : 'autoplay data-auto') + ' aria-label="' + esc(hv.cap) + '"></video>' : '<img src="' + m(hv.img) + '" alt="' + esc(hv.cap) + '">') +
-        '</div></div></div></header>' +
-      '<div class="body"><div class="cols">' +
-        '<section class="st" style="--i:4"><h3>Problem</h3>' + p.problem.map(function(t){ return '<p>' + esc(t) + '</p>' }).join('') + '</section>' +
-        '<section class="st" style="--i:5"><h3>Process</h3>' + p.process.map(function(x){ return '<h4>' + esc(x[0]) + '</h4><p>' + esc(x[1]) + '</p>' }).join('') + '<p class="role">My role: ' + esc(p.role) + '</p></section>' +
-        '<section class="st" style="--i:6"><h3>Outcome</h3><p>' + esc(p.result) + '</p>' + p.outcome.map(function(x){ return '<h4>' + esc(x[0]) + '</h4><p>' + esc(x[1]) + '</p>' }).join('') +
-          p.links.map(function(l){ return '<a class="go" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '<span class="sr"> (opens in a new tab)</span></a>' }).join('') + '</section>' +
-      '</div>' + (rest.length ? '<div class="vis">' + rest.map(fig).join('') + '</div>' : '') + '</div>' +
-      '<button class="go back" type="button" data-close>All work</button>' +
-      '<button class="nextp" type="button" data-open="' + n.slug + '" style="' + vars(n.flavour) + '"><span>Next</span><b>' + esc(n.title) + '</b></button>';
-    if(!wasOpen){
-      lastFocus = from || document.activeElement; dlg.showModal(); document.body.style.overflow = 'hidden';
-      if(world) world.pause(true);
-      var panel = document.querySelector('.flav[data-open="' + slug + '"]');
-      start = panel && inView(panel) ? outline(panel, 30) : 'inset(45% 45% 45% 45% round 30px)';
-    }
-    dlg.scrollTop = 0; dlg.querySelector('.close').focus({preventScroll: true});
-    if(start) unfold(start);
-    if(push !== false) history.pushState({c: slug}, '', '#work/' + slug);
-    autoplay(dlg);
+  /* choosing the next one fills its box, like voting in the shop */
+  function pour(a, on){ var b = a.querySelector('.box'); clearInterval(b._iv); if(RM) return b.style.setProperty('--f', on ? 12 : 0); var f = b._f || 0; b._iv = setInterval(function(){ f += on ? 1 : -1; if(f < 0 || f > 12) return clearInterval(b._iv); b._f = f; b.style.setProperty('--f', f) }, on ? 55 : 30) }
+  ['pointerover', 'focusin', 'pointerout', 'focusout'].forEach(function(t, i){ $('case').addEventListener(t, function(e){ var a = e.target.closest('.next a'); if(a && !(e.relatedTarget && a.contains(e.relatedTarget))) pour(a, i < 2) }) });
+  var vio = null;
+  function films(){
+    if(vio) vio.disconnect(); if(RM || !('IntersectionObserver' in window)) return;
+    vio = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if(x.isIntersecting && !v.dataset.off) v.play().catch(function(){}); else v.pause() }) }, {threshold:.25});
+    [].forEach.call(d.querySelectorAll('.photos video'), function(v){ vio.observe(v) });
   }
-  /* closing folds the sheet back into the panel of the case you were reading */
-  function close(push){
-    if(!dlg.open) return;
-    var panel = openSlug && document.querySelector('.flav[data-open="' + openSlug + '"]');
-    function done(){
-      dlg.close(); if(anim) anim.cancel(); anim = null; document.body.style.overflow = ''; dlg.innerHTML = '';
-      if(world) world.pause(false);
-      var back = panel || lastFocus; if(back && back.focus) back.focus({preventScroll: true});
-    }
-    if(push !== false && location.hash.indexOf('#work/') === 0) history.pushState({}, '', '#work');
-    if(RM || !dlg.animate) return done();
-    if(panel && !inView(panel)) panel.scrollIntoView({block: 'center', behavior: 'auto'});
-    if(anim) anim.cancel();
-    var into = panel ? outline(panel, 30) : 'inset(45% 45% 45% 45% round 30px)';
-    anim = dlg.animate([{clipPath: FULL}, {clipPath: into, opacity: 1, offset: .85}, {clipPath: into, opacity: 0}], {duration: 460, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards'});
-    anim.onfinish = done;
-  }
-  document.addEventListener('click', function(e){
-    var o = e.target.closest('[data-open]'); if(o){ e.preventDefault(); open(o.dataset.open, true, o.closest('.flav') || o); return }
-    if(e.target.closest('.close,[data-close]')) close();
+  $('case').addEventListener('toggle', lay, true);
+  $('case').addEventListener('click', function(e){
+    var f = e.target.closest('.film'), z = e.target.closest('[data-zoom]');
+    if(f){ var v = f.firstChild; if(v.paused){ delete v.dataset.off; v.play() } else { v.dataset.off = 1; v.pause() } }
+    if(z){ var im = $('zoom').querySelector('img'); im.src = z.dataset.zoom; im.alt = z.querySelector('img').alt; $('zoom').showModal(); $('zoom').scrollTop = 0 }
   });
-  dlg.addEventListener('cancel', function(e){ e.preventDefault(); close() });
-  function fromHash(){ var h = location.hash.match(/^#work\/([\w-]+)/); if(h) open(h[1], false, document.querySelector('.flav[data-open="' + h[1] + '"]')); else close(false) }
-  addEventListener('popstate', fromHash);
-  if(/^#work\//.test(location.hash)) fromHash();
+  $('zoom').onclick = function(){ this.close() };
 
-  function autoplay(root){
-    if(RM || !('IntersectionObserver' in window)) return;
-    if(vio) vio.disconnect();
-    vio = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if(x.isIntersecting){ if(v.preload === 'none') v.preload = 'auto'; var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}) } else v.pause() }) }, {root: root, threshold: .25});
-    [].forEach.call(root.querySelectorAll('video[data-auto]'), function(v){ vio.observe(v) });
+  /* sticky bar: shows when the card is out of sight and the "next" block is not in view yet */
+  var cardOut = false, nextIn = false, bio = null;
+  function bar(){ var on = !!view && cardOut && !nextIn && !pop; $('bar').classList.toggle('on', on); $('bar').inert = !on }
+  function watch(){
+    if(bio) bio.disconnect(); cardOut = nextIn = false; bar(); if(!view) return;
+    bio = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.target === buy) cardOut = !x.isIntersecting; else { x.target._in = x.isIntersecting; nextIn = $('next') && $('next')._in || $('contact')._in } }); bar() });
+    bio.observe(buy); if($('next')) bio.observe($('next')); bio.observe($('contact'));
   }
+  $('barNext').onclick = function(){ location.hash = '#work/' + PROJECTS[(cur + 1) % N].slug };
 
-  /* pop things in as they scroll into view */
-  var els = [].slice.call(document.querySelectorAll('.rv'));
-  if(RM || !('IntersectionObserver' in window)) els.forEach(function(e){ e.classList.add('shown') });
-  else { var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('shown'); io.unobserve(x.target) } }) }, {rootMargin: '0px 0px -8% 0px'}); els.forEach(function(e){ io.observe(e) }) }
+  /* ---------- routes: #work/slug is a case, everything else is the home page ---------- */
+  var title = d.title;
+  function swap(fn){ if(!RM && d.startViewTransition) return d.startViewTransition(fn).updateCallbackDone; fn(); return Promise.resolve() }
+  function jump(id){ var el = id && $(id); if(el) el.scrollIntoView({behavior:'instant'}); else scrollTo({top:0, behavior:'instant'}) }
+  function enter(slug, first){
+    var i = index(slug); if(i < 0) return leave('', first);
+    function go(){
+      if(!view) homeY = first ? 0 : scrollY; view = slug; cur = i; plan = '';
+      d.body.className = 'case'; de.classList.add('case-open'); $('home').hidden = true; $('case').hidden = false; $('case').innerHTML = caseHTML(PROJECTS[i]);
+      card(); lay(); $('bar').querySelector('img').src = shot(PROJECTS[i]); $('bar').querySelector('b').textContent = PROJECTS[i].title;
+      d.title = PROJECTS[i].title + ' — Jhaz Muhamad'; jump(); if(G){ G.fit(); G.show(i) }
+    }
+    if(first){ go(); drop(slug); return }
+    swap(go).then(function(){ $('name').focus({preventScroll:true}); setTimeout(function(){ drop(slug) }, RM ? 0 : 260) });
+  }
+  function leave(id, first, back){
+    if(!view){ if(id && !first) $(id).scrollIntoView({behavior:RM ? 'auto' : 'smooth'}); else if(!id && !first && !back) scrollTo({top:0, behavior:RM ? 'auto' : 'smooth'}); return }
+    var was = view;
+    swap(function(){ view = null; d.body.className = ''; de.classList.remove('case-open'); $('case').hidden = true; $('case').innerHTML = ''; $('home').hidden = false; d.title = title; card();
+      if(back) scrollTo({top:homeY, behavior:'instant'}); else jump(id); if(G){ G.fit(); G.show(cur) }
+    }).then(function(){ var a = back && d.querySelector('.tiles a[href="#work/' + was + '"]'); if(a && homeY > innerHeight * .5) a.focus({preventScroll:true}) });
+  }
+  function route(e){
+    var h = location.hash, c = h.match(/^#work\/([\w-]+)/), first = !e;
+    if(c){ if(c[1] !== view) enter(c[1], first) } else leave(/^#(work|about|contact)$/.test(h) ? h.slice(1) : '', first, e === 'back');
+  }
+  d.addEventListener('click', function(e){
+    if(e.target.closest('[data-close]')) return toggle();
+    if(e.target.closest('[data-work]')){ e.preventDefault(); if(pop) toggle(null, null); history.pushState(null, '', '#work'); return route('back') }
+    var a = e.target.closest('a[href^="#"]'); if(!a || e.metaKey || e.ctrlKey || e.shiftKey || a.classList.contains('skip')) return;
+    e.preventDefault(); if(pop) toggle(null, null);
+    var h = a.getAttribute('href'); if(h !== location.hash) history.pushState(null, '', h === '#' ? location.pathname + location.search : h);
+    if(h === '#work/' + view) return scrollTo({top:0, behavior:RM ? 'auto' : 'smooth'});
+    route('click');
+  });
+  d.addEventListener('keydown', function(e){ if(e.key !== 'Escape' || $('zoom').open) return; if(pop) toggle(); else if(view){ history.pushState(null, '', '#work'); route('back') } });
+  addEventListener('popstate', function(){ if(pop) toggle(null, null); route('back') });
+
+  $('copy').onclick = function(){ var b = this; (navigator.clipboard ? navigator.clipboard.writeText('jhazmuhamad@gmail.com') : Promise.reject()).then(function(){ b.textContent = 'Copied'; $('copied').textContent = 'Email address copied' }, function(){ location.href = 'mailto:jhazmuhamad@gmail.com' }); setTimeout(function(){ b.textContent = 'Copy' }, 2200) };
+
+  tiles('All'); paintBox(); card(); route();
+  var rz; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(lay, 150) });
+  if(d.readyState === 'complete') boot(); else addEventListener('load', boot, {once:true});
 })();
 </script>
 </body>
