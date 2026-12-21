@@ -2,974 +2,1170 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JHAZ OS — Portfolio of Jhaz, graphic designer from Rotterdam</title>
-<meta name="description" content="JHAZ OS: the portfolio of Jhaz, graphic designer, art director and motion maker from Rotterdam. Work, lab, profile and contact, inside a personal operating system.">
-<meta property="og:title" content="JHAZ OS — Portfolio of Jhaz">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="author" content="Jhaz Muhamad">
-<meta name="theme-color" content="#777B50">
-<meta property="og:description" content="The portfolio of Jhaz, built as a personal operating system.">
-<link rel="canonical" href="https://jhazmuhamad.com/">
-<meta property="og:url" content="https://jhazmuhamad.com/">
-<meta property="og:image" content="https://jhazmuhamad.com/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jhaz Muhamad", "url": "https://jhazmuhamad.com/", "image": "https://jhazmuhamad.com/media/jhaz-portrait.webp", "jobTitle": "Graphic designer, art director and motion maker", "seeks": {"@type": "Demand", "description": "Jobs, internships and freelance projects"}, "email": "mailto:jhazmuhamad@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"}, "sameAs": ["https://www.instagram.com/jhzmhd/", "https://www.linkedin.com/in/jhaz-muhamad"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jhaz Muhamad — motion, UX/UI, video and Shopify from Rotterdam</title>
+<meta name="description" content="Jhaz Muhamad, designer from Rotterdam. Motion graphics, UX/UI, video editing, product photography and Shopify development. Founder of Jouz Studio.">
+<meta name="theme-color" content="#F2B5C9">
+<meta property="og:title" content="Jhaz Muhamad — portfolio">
+<meta property="og:description" content="Motion, UX/UI, video and Shopify from Rotterdam. Founder of Jouz Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='7' width='20' height='23' rx='4' fill='%23C8102E'/%3E%3Crect x='10' y='14' width='12' height='12' rx='2' fill='%23FF9F1C'/%3E%3Cpath d='M19 8 L21 1 L26 1' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  personal, dry, a little self-aware. The system talks; the work stays serious.
-   IDEA   a designer's own machine: boot it, open the files, read the work on white "paper".
-   PICTURE the desktop itself: pixel icons, windows with folder-tab title bars, a huge wordmark.
-   COLOUR+TYPE Earthy Industrial: bone #E9E2D2, olive #777B50, ochre #C5A66B, rust #B65C3D as signal; ink #1D211B for text. Silkscreen (display + system) + Pixelify Sans (reading). One pixel voice.
-   LAYOUT status bar / desktop / taskbar on desktop; full-screen launcher + sheets on phones. 4/8px scale. */
+/* =====================================================================
+   THEME — the whole look is driven by these variables.
+   Every value is taken from the live Jouz Studio theme (jouz-tokens.css,
+   jz-pop.css and the "Jouz lock" section), so both sites share one world.
+   ===================================================================== */
+@font-face{font-family:"Eina01";src:url("https://cdn.shopify.com/s/files/1/0825/0104/2442/files/Eina01-Bold.ttf?v=1782035916") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"GT Pressura Mono";src:url("https://cdn.shopify.com/s/files/1/0825/0104/2442/files/GTPressuraMono.ttf?v=1782035930") format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  color-scheme:light;
-  /* roles kept from v1 names: --k = surface, --w = ink, --red = signal */
-  --k:#E9E2D2;--k1:#777B50;--k2:#D9D0BC;--k3:#C5A66B;--g:#5C5E47;--g2:#34372B;--w:#1D211B;--red:#B65C3D;--peri:#C5A66B;--teal:#777B50;--ice:#C5A66B;--ink:#1D211B;--silver:#E9E2D2;--rust-d:#9A4A2F;
-  --line:1px solid rgba(29,33,27,.22);--line-hi:1px solid #1D211B;
-  --f:"Pixelify Sans",ui-monospace,monospace;--fd:"Silkscreen",ui-monospace,monospace;--px:"Silkscreen",ui-monospace,monospace;
-  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
-  --t-px:16px;--t1:13px;--t2:15px;--t3:17px;--t4:clamp(20px,1.6vw,24px);--t5:clamp(24px,3.2vw,40px);
-  --bar:36px;--task:44px;--ctl:36px;--btn:44px;
-  --ease:cubic-bezier(.2,.7,0,1);--d1:140ms;--d2:260ms;--d3:520ms;
+  /* the pink "world" of the Jouz lock screen: base, light, shade, text, accent */
+  --world:#F2B5C9;
+  --world-hi:#FFDBE7;
+  --world-lo:#CF8AA3;
+  --ink:#4B1D2D;        /* plum: headings, buttons, body text on light */
+  --pop:#FFC93D;        /* juice yellow accent */
+  --red:#C8102E;        /* Jouz red: the carton */
+  --red-dark:#9C0C23;
+  --juice:#FF9F1C;      /* juice waves (Jouz --wave) */
+  --juice-2:#FFC14A;    /* back wave (Jouz --wave2) */
+  --paper:#FFFFFF;      /* Jouz pages sit on white */
+  --text:#0A0A0A;       /* Jouz black */
+  /* type: same families as jouzstudio.com */
+  --font-display:"Eina01","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"GT Pressura Mono","Courier New",Courier,monospace;
+  /* shape: Jouz panels are inset 8px with 30px corners */
+  --rim:8px;
+  --r-panel:30px;
+  --r-btn:22px;
+  /* motion: the two Jouz curves */
+  --spring:cubic-bezier(.175,.885,.32,1.275);   /* pops, hovers, squash */
+  --glide:cubic-bezier(.24,1,.24,1);            /* panels opening */
+  /* Jouz juice wave tiles */
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 36'%3E%3Cpath fill='%23ff9f1c' d='M0 18Q45-4 90 18T180 18 270 18 360 18V36H0z'/%3E%3C/svg%3E");
+  --wave2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 36'%3E%3Cpath fill='%23ffc14a' d='M0 18Q45-4 90 18T180 18 270 18 360 18V36H0z'/%3E%3C/svg%3E");
+  /* assets */
+  --box:url("media/jz-juicebox.webp");   /* the Jouz juice box: 13 frames, empty to full */
+  --logo:url("media/jhaz-logo.png");     /* Jhaz wordmark, used as a mask so it takes any colour */
+  --pad:clamp(20px,4vw,56px);
 }
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--k);color:var(--w);font:400 var(--t3)/1.5 var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;cursor:pointer}
+@media(min-width:760px){:root{--rim:14px}}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:400 18px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--red)}
-.px{font-family:var(--px);font-size:var(--t-px);line-height:1}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:var(--btn);padding:0 var(--s5);border:var(--line-hi);font:var(--t-px)/1 var(--px);text-decoration:none;white-space:nowrap;transition:background var(--d1),color var(--d1),transform 80ms}
-.btn:hover{background:var(--w);color:var(--k)}
-.btn:active{transform:translateY(1px)}
-.btn.red{background:var(--red);border-color:var(--red);color:var(--w)}
-.btn.red:hover{background:#B8040F;border-color:#B8040F}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* ---------- TV set ---------- */
-:root{--bz:clamp(10px,2vw,28px);--bzb:clamp(34px,4.4vw,56px)}
-.tv{position:fixed;inset:0;padding:var(--bz) var(--bz) var(--bzb);background:linear-gradient(180deg,#EEE8DB 0%,#D8D4C9 45%,#C7C4BA 100%)}
-.tv::before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 2px 0 #F6F2EA,inset 0 -3px 0 rgba(29,33,27,.18),inset 0 0 0 1px rgba(29,33,27,.12)}
-.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:28px/36px;transform:translateZ(0);background:var(--teal);box-shadow:0 0 0 5px #A39A7E,0 0 0 6px rgba(29,33,27,.35),0 0 0 10px rgba(197,166,107,.55),0 0 0 11px #F6F2EA}
-.glass{position:absolute;inset:0;z-index:3100;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 56px rgba(29,33,27,.45),inset 0 0 0 2px rgba(29,33,27,.6);background:linear-gradient(155deg,rgba(246,242,234,.22),transparent 30%)}
-.brand{position:absolute;inset:auto 0 0;height:var(--bzb);display:flex;align-items:center;justify-content:center;gap:12px;font:700 clamp(14px,1.8vw,24px)/1 var(--fd);color:#C9C6BC;text-shadow:0 1px 0 #F6F2EA,0 -1px 0 rgba(29,33,27,.3);user-select:none}
-.led{position:absolute;right:calc(var(--bz) + 20px);top:50%;width:6px;height:6px;margin-top:-3px;background:var(--red);border-radius:50%;box-shadow:0 0 8px 2px rgba(182,92,61,.9),inset 0 -1px 0 rgba(29,33,27,.3)}
-@media(max-width:900px){.screen{border-radius:18px/22px}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:14px}
+::selection{background:var(--pop);color:var(--ink)}
+h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+p{margin:0 0 1em}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:20px;top:-90px;z-index:300;background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;font:700 16px/1 var(--font-display);text-decoration:none}
+.skip:focus{top:20px}
+
+/* the Jouz button: plum, a hard bottom edge you press down */
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border:0;border-radius:var(--r-btn);background:var(--ink);color:#fff;font:700 18px/1.2 var(--font-display);letter-spacing:-.01em;text-decoration:none;cursor:pointer;
+  box-shadow:0 6px 0 color-mix(in srgb,var(--ink),#000 45%),inset 0 3px 3px #ffffff3d;transition:translate .1s,box-shadow .1s}
+.go:hover{translate:0 -2px;box-shadow:0 8px 0 color-mix(in srgb,var(--ink),#000 45%),inset 0 3px 3px #ffffff3d}
+.go:active{translate:0 5px;box-shadow:0 1px 0 #000}
+.go.light{--ink:#fff;color:#4B1D2D;box-shadow:0 6px 0 #00000059,inset 0 -3px 3px #0000000f}
+
+/* ---------- the juice box (sprite of 13 fill frames from jouzstudio.com) ---------- */
+.box{display:block;aspect-ratio:209/360;background:var(--box) calc(var(--f,0)*100%/12) 0/1300% 100% no-repeat}
+.box.hit{animation:hit .5s}
+@keyframes hit{30%{scale:1.16 .84}60%{scale:.92 1.1}}
+
+/* juice waves, exactly like the Jouz pages */
+.wv{position:absolute;left:0;bottom:0;width:calc(100% + 360px);height:var(--wh,52px);pointer-events:none;
+  background:var(--wave) 0 0/360px 36px repeat-x,linear-gradient(var(--juice),var(--juice)) 0 35px/100% 100% no-repeat;animation:wv 6s linear infinite}
+.wv.b{height:calc(var(--wh,52px) + 16px);background:var(--wave2) 0 0/360px 36px repeat-x,linear-gradient(var(--juice-2),var(--juice-2)) 0 35px/100% 100% no-repeat;opacity:.78;animation:wv 9s linear infinite reverse}
+@keyframes wv{to{transform:translateX(-360px)}}
+
+/* panels: every big block is a rounded sheet with the Jouz rim around it */
+.panel{position:relative;margin:var(--rim);border-radius:var(--r-panel);overflow:hidden;isolation:isolate}
+
+/* ---------- header: wordmark, three links, and the box that fills as you scroll ---------- */
+.top{position:fixed;z-index:80;top:calc(var(--rim) + 10px);left:calc(var(--rim) + 10px);right:calc(var(--rim) + 10px);display:flex;align-items:center;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.mark{display:block;padding:12px 16px;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f;text-decoration:none}
+.mark i{display:block;width:96px;aspect-ratio:900/362;background:var(--ink);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.top nav{margin-left:auto;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f}
+.top ul{display:flex;list-style:none;margin:0;padding:4px}
+.top nav a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:16px;font:700 16px/1 var(--font-display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;transition:background .2s}
+.top nav a:hover,.top nav a[aria-current]{background:var(--world-hi)}
+.sip{width:52px;height:60px;display:grid;place-items:center;border:0;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f;cursor:pointer;padding:0;transition:rotate .3s var(--spring)}
+.sip .box{height:46px;filter:drop-shadow(1px 3px 2px #0003)}
+@media(hover:hover){.sip:hover{rotate:-7deg}}
+@media(max-width:520px){.mark{padding:11px 12px}.mark i{width:76px}.top nav a{padding:0 10px;font-size:15px}.top ul{padding:3px}.sip{width:44px}.sip .box{height:40px}}
+@media(max-width:350px){.mark i{width:60px}.top nav a{padding:0 7px;font-size:14px}}
+
+/* ---------- hero: the pink Jouz world with the box in the middle ---------- */
+.hero{min-height:calc(100svh - var(--rim)*2);background:var(--world);display:grid;align-items:center;padding:120px var(--pad) 140px}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center;max-width:1360px;margin:0 auto;width:100%;position:relative;z-index:2}
+.hero h1{margin:0 0 clamp(20px,3vw,36px)}
+.hero h1 i{display:block;width:min(100%,640px);aspect-ratio:900/362;background:var(--ink);-webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat;filter:drop-shadow(0 2px 0 #ffffff80)}
+.hero .line{max-width:24ch;font:700 clamp(24px,2.6vw,36px)/1.15 var(--font-display);letter-spacing:-.02em;color:var(--ink);margin-bottom:clamp(24px,3vw,36px)}
+/* the stage: a soft ring pressed into the world, the box floating in it */
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:1;max-height:min(68svh,600px);justify-self:center;width:100%;perspective:900px}
+.ring{position:absolute;inset:4%;border-radius:50%;box-shadow:-22px -22px 50px var(--world-hi),22px 22px 50px var(--world-lo);transform:translate(var(--px,0),var(--py,0))}
+.ring::after{content:"";position:absolute;inset:12%;border-radius:50%;box-shadow:inset -14px -14px 32px var(--world-hi),inset 14px 14px 32px var(--world-lo)}
+.float{animation:bob 5s ease-in-out infinite;position:relative;z-index:2}
+@keyframes bob{50%{translate:0 -12px}}
+.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;cursor:pointer;touch-action:manipulation}
+.stage .box{height:clamp(220px,46svh,430px);filter:drop-shadow(6px 18px 14px #4b1d2d40)}
+.shadow{position:absolute;z-index:1;bottom:13%;width:30%;height:5%;border-radius:50%;background:radial-gradient(#4b1d2d40,transparent 70%);animation:sh 5s ease-in-out infinite}
+@keyframes sh{50%{scale:.85;opacity:.7}}
+.hint{position:absolute;bottom:3%;font:400 14px/1.3 var(--font-mono);color:var(--ink);opacity:.8}
+/* puffy clouds from the Jouz lock screen */
+.cloud{position:absolute;z-index:0;width:150px;height:74px;border-radius:50px;background:var(--world);box-shadow:inset -10px -14px 22px var(--world-lo),inset 10px 12px 20px var(--world-hi),0 16px 26px color-mix(in srgb,var(--world-lo) 60%,transparent);animation:cl 7s ease-in-out infinite alternate}
+.cloud::before{content:"";position:absolute;left:30px;top:-38px;width:84px;height:84px;border-radius:50%;background:var(--world);box-shadow:inset 8px 12px 18px var(--world-hi);clip-path:inset(-20px -20px 44px)}
+.cloud:nth-of-type(1){left:-46px;top:30%}.cloud:nth-of-type(2){right:-54px;top:14%;scale:1.2;animation-delay:-3s}.cloud:nth-of-type(3){right:-40px;bottom:24%;animation-delay:-5s}
+@keyframes cl{to{translate:14px -10px}}
+/* the juice rises in the hero as the box fills */
+.hero .pool{position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(54px + var(--f,0)*1.1vh);transition:height .5s cubic-bezier(.3,1.3,.5,1)}
+.hero .pool .wv{--wh:100%}
+@media(max-width:860px){
+  .hero{padding:104px var(--pad) 120px;align-items:start}
+  .hero .in{grid-template-columns:1fr}
+  .stage{max-height:none;width:min(100%,420px);order:2;margin-top:-8px}
+  .stage .box{height:clamp(200px,34svh,320px)}
+  .hero h1 i{width:min(100%,520px)}
+  .cloud:nth-of-type(1){top:56%}
+}
+
+/* ---------- work: each project is a flavour, like the Jouz closet ---------- */
+.work{padding:clamp(56px,8vw,112px) 0 var(--rim)}
+.work>h2{font-size:clamp(64px,12vw,180px);line-height:.85;margin:0 calc(var(--rim) + clamp(8px,2vw,28px)) clamp(24px,3vw,40px)}
+.shelf{list-style:none;margin:0 var(--rim);padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--rim);align-items:start}
+.shelf>li{grid-column-start:var(--start,auto);grid-column-end:span var(--span,12)}
+.flav{--b:#eee;--h:#fff;--l:#ccc;--k:#000;display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-panel);background:var(--b);color:var(--k);text-decoration:none;padding:clamp(16px,2.4vw,32px)}
+.flav .pic{position:relative;display:grid;place-items:center;padding:clamp(18px,4vw,64px) clamp(8px,3vw,48px)}
+.flav .pic::before{content:"";position:absolute;z-index:-1;height:92%;aspect-ratio:1;max-width:100%;border-radius:50%;background:var(--b);box-shadow:-12px -12px 30px var(--h),14px 14px 34px var(--l),inset 0 0 0 1px #ffffff10;transition:scale .5s var(--spring)}
+.flav .cover{position:relative;width:min(100%,var(--cw,100%));border-radius:20px;overflow:hidden;aspect-ratio:var(--r);background:var(--l);box-shadow:0 22px 40px color-mix(in srgb,var(--l),#000 45%);transition:transform .45s var(--spring)}
+.flav .cover img,.flav .cover video{width:100%;height:100%;object-fit:cover}
+.flav .cover video{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.flav.playing .cover video{opacity:1}
+.flav .txt{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding:clamp(4px,1vw,12px) clamp(4px,1vw,12px) 0}
+.flav h3{color:inherit;font-size:clamp(34px,4.2vw,64px);line-height:.92}
+.flav .res{flex:1 1 30ch;max-width:46ch;margin:0;font-size:17px;line-height:1.45}
+.flav .meta{width:100%;margin:6px 0 0;font:700 15px/1.3 var(--font-body);opacity:.9}
+@media(hover:hover){
+  .flav:hover .cover{transform:translateY(-10px) rotate(-1.6deg)}
+  .flav:nth-child(even):hover .cover,.shelf>li:nth-child(even) .flav:hover .cover{transform:translateY(-10px) rotate(1.6deg)}
+  .flav:hover .pic::before{scale:1.05}
+}
+.flav:focus-visible{outline:4px solid var(--k);outline-offset:-8px}
+@media(max-width:1099px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf>li{grid-column:span var(--span-m,1)!important;grid-column-start:auto!important}}
+@media(max-width:699px){.shelf{grid-template-columns:1fr}.shelf>li{grid-column:1!important}}
+
+/* ---------- about: the side of the carton, with an ingredients label ---------- */
+.about{background:var(--red);color:#fff;padding:clamp(64px,9vw,128px) var(--pad)}
+.about .in{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.about h2{color:#fff;font-size:clamp(56px,9vw,132px);line-height:.88;grid-column:1/-1}
+.about .me{grid-column:1/span 7;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:start}
+.about .me img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;box-shadow:0 22px 40px #5e061680;rotate:-2deg}
+.about .me p{max-width:52ch}
+.about .big{font:700 clamp(22px,2.1vw,28px)/1.25 var(--font-display);letter-spacing:-.02em}
+/* the label: white print on the carton, set like a real nutrition panel */
+.label{grid-column:9/span 4;background:#fff;color:var(--text);border-radius:18px;padding:22px 24px 20px;rotate:1.5deg;box-shadow:0 22px 40px #5e061680;font-size:16px;line-height:1.45}
+.label h3{color:var(--text);font-size:40px;line-height:1;padding-bottom:8px;border-bottom:10px solid var(--text)}
+.label .lead{padding:10px 0 12px;margin:0;border-bottom:4px solid var(--text);font-weight:600}
+.label dl{margin:0}
+.label dl div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--text)}
+.label dt{font-weight:700}
+.label dd{margin:0;text-align:right}
+.label .fine{margin:10px 0 0;font:400 13px/1.45 var(--font-mono)}
+@media(max-width:1000px){.about .me,.label{grid-column:1/-1}.label{max-width:440px}}
+@media(max-width:560px){.about .me{grid-template-columns:1fr}.about .me img{max-width:260px}}
+
+/* ---------- contact: plum, with the juice at the bottom ---------- */
+.contact{background:var(--ink);color:#fff;padding:clamp(64px,9vw,128px) var(--pad) clamp(120px,14vw,180px)}
+.contact .in{position:relative;z-index:2;max-width:1360px;margin:0 auto}
+.contact h2{color:#fff;font-size:clamp(56px,9vw,132px);line-height:.88;margin-bottom:24px}
+.contact .mail{display:inline-block;font:700 clamp(30px,5.6vw,84px)/1.05 var(--font-display);letter-spacing:-.03em;color:var(--pop);text-decoration:none;overflow-wrap:anywhere;margin-bottom:36px;transition:color .2s}
+.contact .mail:hover{color:var(--world)}
+.contact .mail span{display:inline-block;transition:translate .4s var(--spring)}
+.contact .mail:hover span{translate:0 -4px}
+.contact .row{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
+.contact .avail{margin:36px 0 0;max-width:48ch;color:#F3DDE5}
+.contact .pool{position:absolute;left:0;right:0;bottom:0;height:72px;z-index:1}
+.contact .pool .wv{--wh:100%}
+.foot{position:relative;z-index:2;max-width:1360px;margin:clamp(48px,6vw,72px) auto 0;font-size:15px;color:#F3DDE5}
+
+/* ---------- case study: grows out of the flavour you pressed ---------- */
+dialog.case{position:fixed;inset:var(--rim);width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--r-panel);background:var(--paper);color:var(--text);overflow:auto;overscroll-behavior:contain;transform-origin:var(--ox,50%) var(--oy,50%)}
+dialog.case::backdrop{background:#4b1d2d66}
+dialog.case[open]{animation:grow .6s var(--glide)}
+dialog.case.out{animation:shrink .28s cubic-bezier(.7,.01,.6,1) forwards}
+@keyframes grow{from{transform:scale(.12);opacity:.3;border-radius:120px}}
+@keyframes shrink{to{transform:scale(.12);opacity:0}}
+.case .st{opacity:0;transform:translateY(28px) scale(.96);animation:st .55s var(--spring) forwards;animation-delay:calc(.18s + var(--i,0)*.07s)}
+@keyframes st{to{opacity:1;transform:none}}
+.cbar{position:sticky;top:0;height:0;z-index:10}
+.close{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:20px;background:#fff;color:var(--ink);font:700 17px/1 var(--font-display);cursor:pointer;box-shadow:0 6px 18px #4b1d2d33;transition:scale .25s var(--spring)}
+.close:hover{scale:1.06}
+.close b{position:relative;width:22px;height:22px}
+.close b::before,.close b::after{content:"";position:absolute;left:0;top:10px;width:22px;height:3px;border-radius:3px;background:currentColor;rotate:45deg}
+.close b::after{rotate:-45deg}
+.case .head{background:var(--b);color:var(--k);padding:clamp(80px,9vw,120px) var(--pad) clamp(32px,5vw,64px);position:relative;overflow:hidden;isolation:isolate}
+.case .head .w{max-width:1360px;margin:0 auto}
+.case h2{color:inherit;font-size:clamp(56px,11vw,168px);line-height:.86;margin-bottom:22px}
+.case .sum{font:700 clamp(20px,2.2vw,30px)/1.25 var(--font-display);letter-spacing:-.02em;max-width:34ch;margin-bottom:12px}
+.case .facts{font-size:17px;opacity:.9;margin:0}
+.case .heroimg{position:relative;margin-top:clamp(32px,5vw,64px);display:grid;place-items:center}
+.case .heroimg::before{content:"";position:absolute;z-index:-1;height:110%;aspect-ratio:1;max-width:100%;border-radius:50%;box-shadow:-12px -12px 30px var(--h),14px 14px 34px var(--l)}
+.case .heroimg .v{width:min(100%,var(--hw,1100px));border-radius:22px;overflow:hidden;aspect-ratio:var(--r);background:var(--l);box-shadow:0 26px 50px color-mix(in srgb,var(--l),#000 50%)}
+.case .heroimg img,.case .heroimg video{width:100%;height:100%;object-fit:cover}
+.case .body{max-width:1360px;margin:0 auto;padding:clamp(40px,6vw,88px) var(--pad) clamp(48px,6vw,80px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.cols h3{font-size:clamp(30px,3vw,44px);margin-bottom:14px}
+.cols h4{margin:20px 0 4px;font-size:19px;letter-spacing:-.01em}
+.cols h4:first-of-type{margin-top:0}
+.cols p{font-size:17px;line-height:1.6;max-width:60ch}
+.cols .role{font-size:16px;color:#4b1d2dd9;margin-top:20px}
+.cols .go{margin:6px 8px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+.vis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:clamp(48px,6vw,96px);align-items:start}
+.vis figure{margin:0;grid-column:span 6}
+.vis figure.w{grid-column:1/-1}.vis figure.p{grid-column:span 4}.vis figure.ph{grid-column:span 3}
+.vis .v{border-radius:22px;overflow:hidden;aspect-ratio:var(--r);background:#F7F6F2}
+.vis img,.vis video{width:100%;height:100%;object-fit:cover}
+.vis figcaption{margin-top:10px;font:400 14px/1.45 var(--font-mono);color:#4b1d2dd9}
+@media(max-width:860px){.vis figure,.vis figure.w{grid-column:1/-1}.vis figure.p,.vis figure.ph{grid-column:span 6}}
+@media(max-width:520px){.vis figure.p{grid-column:1/-1}}
+.nextp{display:block;margin:var(--rim);border-radius:var(--r-panel);background:var(--b);color:var(--k);padding:clamp(28px,4vw,56px) var(--pad);text-decoration:none;border:0;width:calc(100% - var(--rim)*2);text-align:left;cursor:pointer}
+.nextp span{display:block;font-size:17px;margin-bottom:6px}
+.nextp b{display:inline-block;font:700 clamp(40px,7vw,104px)/.9 var(--font-display);letter-spacing:-.03em;transition:translate .4s var(--spring)}
+.nextp:hover b{translate:12px 0}
+.case .back{margin:0 var(--pad) 28px}
+
+/* ---------- reveal on scroll: a Jouz pop, not a fade ---------- */
+.js .rv{opacity:0;transform:translateY(36px) scale(.94);transition:opacity .35s,transform .7s var(--spring);transition-delay:calc(var(--i,0)*.08s)}
+.js .rv.shown{opacity:1;transform:none}
+
+/* ---------- reduced motion: everything holds still, the box stays full ---------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.case .st{opacity:1;transform:none}
+  .wv{width:100%}
+  .hint{display:none}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="tv"><div class="screen" id="screen">
+<a class="skip" href="#work">Skip to the work</a>
 
-<style>
-/* ---------- CRT layer ---------- */
-.crt{position:fixed;inset:0;z-index:3000;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-.vig{position:fixed;inset:0;z-index:2999;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.55))}
-.noise{position:fixed;inset:-50%;z-index:2998;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
-@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
-.signal .desk,.signal .launcher{filter:sepia(1) saturate(6) hue-rotate(-50deg) brightness(.9)}
-/* ---------- boot ---------- */
-.boot{position:fixed;inset:0;z-index:2000;background:var(--k);display:grid;place-items:center;padding:var(--s6) var(--s5);transform-origin:center}
-.boot.off{animation:crtOff 420ms var(--ease) forwards}
-@keyframes crtOff{60%{transform:scale(1,.004);filter:brightness(4)}100%{transform:scale(0,.004);opacity:0}}
-.boot .skip{position:absolute;top:var(--s4);right:var(--s4);height:var(--btn);padding:0 var(--s4);color:var(--g)}
-.boot .skip:hover{color:var(--w)}
-.boot .in{width:min(720px,100%);animation:crtOn 600ms var(--ease) both}
-@keyframes crtOn{0%{transform:scale(1,.004);filter:brightness(5)}45%{transform:scale(1,.004)}100%{transform:none;filter:none}}
-.log{margin:0 0 var(--s7);min-height:9em;white-space:pre-wrap;color:var(--g2);font:var(--t-px)/1.25 var(--px)}
-.log b{color:var(--w);font-weight:400}.log i{color:var(--red);font-style:normal}
-.logo{opacity:0;transform:translateY(8px);transition:opacity var(--d3),transform var(--d3) var(--ease)}
-.logo.on{opacity:1;transform:none}
-.wm{display:block;font:700 clamp(64px,13vw,152px)/.9 var(--fd);letter-spacing:-.125em}
-.wm i{font-style:normal;color:var(--red)}
-.logo p{margin:var(--s5) 0 var(--s6);max-width:40ch;color:var(--g2);font-size:var(--t2)}
-.press{height:var(--btn);padding:0 var(--s5);border:var(--line-hi);font:700 16px/1 var(--px);text-transform:uppercase}
-.press::before{content:"> ";color:var(--red)}
-.press:hover{background:var(--w);color:var(--k)}
-.press span{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.glitch{animation:gl 300ms steps(2) 1}
-@keyframes gl{0%{text-shadow:-3px 0 var(--red),3px 0 #F6F2EA;transform:translateX(2px)}50%{text-shadow:3px 0 var(--red);transform:translateX(-2px)}100%{text-shadow:none;transform:none}}
-</style>
-<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="JHAZ OS start-up">
-  <button class="skip px" id="skip" type="button">Skip intro</button>
+<header class="top">
+  <a class="mark" href="#hero"><i aria-hidden="true"></i><span class="sr">Jhaz Muhamad, back to the top</span></a>
+  <nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <button class="sip" type="button" id="sip" aria-label="Back to the top"><span class="box" id="sipBox" aria-hidden="true"></span></button>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="panel hero" id="hero" aria-labelledby="hero-t">
+  <span class="cloud" aria-hidden="true"></span><span class="cloud" aria-hidden="true"></span><span class="cloud" aria-hidden="true"></span>
   <div class="in">
-    <pre class="log" id="log" aria-hidden="true"></pre>
-    <div class="logo" id="logo">
-      <span class="wm" aria-hidden="true">JHAZ<i>.</i></span>
-      <p>Personal operating system of Jhaz: graphic designer, art director and motion maker from Rotterdam.</p>
-      <button class="press" id="enter" type="button"><span id="enterTxt">Press enter</span></button>
+    <div>
+      <h1 id="hero-t"><i aria-hidden="true"></i><span class="sr">Jhaz Muhamad</span></h1>
+      <p class="line">I design, animate and build for brands. Mostly for my own, Jouz Studio.</p>
+      <a class="go" href="#work">See the work</a>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <span class="ring"></span>
+      <span class="shadow"></span>
+      <div class="float"><div class="tilt" id="tilt"><span class="box" id="heroBox"></span></div></div>
+      <span class="hint">tap the box</span>
     </div>
   </div>
-</div>
+  <div class="pool" id="pool" aria-hidden="true"><span class="wv b"></span><span class="wv"></span></div>
+</section>
 
-<style>
-/* ---------- status bar ---------- */
-.os{position:fixed;inset:0;visibility:hidden}
-.os.on{visibility:visible;animation:crtOn 520ms var(--ease) both}
-.status{position:absolute;inset:0 0 auto;height:var(--bar);z-index:1000;display:flex;align-items:center;gap:var(--s5);padding:0 var(--s4);background:var(--k);border-bottom:var(--line);font:var(--t-px)/1 var(--px);white-space:nowrap}
-.status .me{display:flex;align-items:center;gap:var(--s2);height:100%}
-.status .me::before{content:"";width:8px;height:8px;background:var(--red)}
-.status .hint{flex:1;min-width:0;color:var(--g);overflow:hidden;text-overflow:ellipsis}
-.status time,.status .ses{color:var(--g2);font-variant-numeric:tabular-nums}
-/* ---------- desktop ---------- */
-.desk{position:absolute;inset:var(--bar) 0 var(--task);overflow:hidden;background:
- radial-gradient(rgba(246,242,234,.07) 1px,transparent 1.5px) 0 0/8px 8px,var(--k1)}
-.icons{position:absolute;left:var(--s4);top:var(--s4);display:grid;gap:var(--s2);z-index:2;list-style:none;margin:0;padding:0}
-.ic{display:grid;justify-items:center;gap:var(--s2);width:104px;padding:var(--s3) var(--s1) var(--s2);border:1px solid transparent;text-align:center}
-.ic svg{width:48px;height:auto;image-rendering:pixelated;transition:transform var(--d2) var(--ease)}
-.ic span{font:var(--t-px)/1 var(--px);padding:2px 4px}
-.ic:hover{border-color:rgba(246,242,234,.3)}
-.ic:hover svg{transform:translateY(-3px)}
-.ic:hover span,.ic.sel span{background:var(--w);color:var(--k)}
-.paper{position:absolute;right:var(--s6);bottom:var(--s6);z-index:1;display:grid;justify-items:end;text-align:right;gap:var(--s4)}
-.paper .wm{font-size:clamp(80px,10.5vw,184px)}
-.dot{display:inline-block;width:.2em;height:.2em;background:var(--red);vertical-align:baseline;margin-left:.02em;transition:transform var(--d2) var(--ease)}
-.dot:hover{transform:scale(1.15)}
-.dot.hop{animation:hop 360ms steps(3)}
-@keyframes hop{50%{transform:translateY(-.3em)}}
-.paper p{margin:0;max-width:36ch;color:var(--g2);font-size:var(--t2)}
-/* ---------- taskbar ---------- */
-.task{position:absolute;inset:auto 0 0;height:var(--task);z-index:1000;display:flex;align-items:stretch;background:var(--k);border-top:var(--line)}
-.task .os-btn{padding:0 var(--s4);border-right:var(--line);font:var(--t-px)/1 var(--px);display:flex;align-items:center;gap:var(--s2)}
-.task .os-btn:hover{background:var(--w);color:var(--k)}
-.procs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
-.procs button{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-right:var(--line);font:var(--t-px)/1 var(--px);white-space:nowrap;color:var(--g)}
-.procs button::before{content:"";width:6px;height:6px;background:currentColor}
-.procs button[aria-pressed=true]{color:var(--w)}
-.procs button.top{background:var(--w);color:var(--k)}
-.procs button.top::before{background:var(--red)}
-.task .cnt{display:flex;align-items:center;padding:0 var(--s4);border-left:var(--line);font:var(--t-px)/1 var(--px);color:var(--g)}
-/* ---------- toast ---------- */
-.toasts{position:fixed;right:var(--s4);bottom:calc(var(--task) + var(--s4));z-index:1500;display:grid;gap:var(--s2);pointer-events:none}
-.toast{display:flex;gap:var(--s3);align-items:center;max-width:320px;padding:var(--s3) var(--s4);background:var(--k);border:var(--line-hi);box-shadow:6px 6px 0 var(--k3);font:var(--t-px)/1.15 var(--px);animation:tIn var(--d2) var(--ease)}
-.toast::before{content:"SYS";padding:3px 5px;background:var(--red);color:var(--w);font-size:12px}
-.toast.out{animation:tOut var(--d2) forwards}
-@keyframes tIn{from{transform:translateY(8px);opacity:0}}
-@keyframes tOut{to{transform:translateY(8px);opacity:0}}
-</style>
-<div class="os" id="os">
-  <div class="status" role="status" aria-live="off">
-    <span class="me">JHAZ OS<span class="ver">1.0</span></span>
-    <span class="hint" id="hint">Click an icon to open it.</span>
-    <nav class="route" id="route" aria-label="Suggested route"></nav>
-    <span class="ses" id="ses" title="Time you've spent here">Session 00:00</span>
-    <time id="clock" title="Local time in Rotterdam">Rotterdam --:--</time>
-  </div>
-  <main class="desk" id="desk">
-    <a class="skip-w" href="#work">Skip to the work</a>
-    <h1 class="sr">JHAZ OS, the portfolio of Jhaz</h1>
-    <ul class="icons" id="icons" aria-label="Applications"></ul>
-    <div class="paper">
-      <span class="wm">JHAZ<button type="button" class="dot" id="dot" aria-label="Red dot"></button></span>
-      <p>Graphic designer, art director and motion maker from Rotterdam. Founder of Jouz Studio. Everything I make is filed in here.</p>
-      <p class="avail">Available for jobs, internships and freelance.</p>
+<!-- WORK -->
+<section class="work" id="work" aria-labelledby="work-t">
+  <h2 id="work-t">Work</h2>
+  <ul class="shelf" id="shelf"></ul>
+  <noscript><p style="margin:0 24px">Turn on JavaScript to see the projects: Jouz Studio, Doekoe, The Archivist, Nour, Motion work, 3D in Blender, huh. and AutoMatte.</p></noscript>
+</section>
+
+<!-- ABOUT -->
+<section class="panel about" id="about" aria-labelledby="about-t">
+  <div class="in">
+    <h2 id="about-t" class="rv">Hi, I’m Jhaz.</h2>
+    <div class="me rv" style="--i:1">
+      <img src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="1200" loading="lazy" decoding="async">
+      <div>
+        <p class="big">I learned design by having to ship it. A drop needs a wordmark, the wordmark needs a campaign, the campaign needs a film, and sometimes the film needs a tool that doesn’t exist yet. So I make that too.</p>
+        <p>I study Communication &amp; Multimedia Design in Rotterdam and take on freelance motion and UX/UI work next to it. About two years ago I started Jouz Studio, a streetwear label where I test everything I learn. I grew up Dutch-speaking with an Indonesian background, which is why the drop that defined Jouz was a batik jersey for Indonesian Independence Day.</p>
+        <p>Outside the screen: kickboxing and drawing.</p>
+      </div>
     </div>
-    <div id="wins"></div>
-  </main>
-  <nav class="task" aria-label="Running applications">
-    <button class="os-btn" type="button" data-open="readme">README</button>
-    <div class="procs" id="procs"></div>
-    <span class="cnt" id="cnt">0 open</span>
-  </nav>
-</div>
+    <div class="label rv" style="--i:2">
+      <h3>Ingredients</h3>
+      <p class="lead">Motion graphics, UX/UI design, video editing, product photography, Shopify development.</p>
+      <dl>
+        <div><dt>Made in</dt><dd>Rotterdam, NL</dd></div>
+        <div><dt>Roots</dt><dd>Dutch-speaking, Indonesian</dd></div>
+        <div><dt>Studies</dt><dd>HBO Communication &amp; Multimedia Design</dd></div>
+        <div><dt>Also makes</dt><dd>Jouz Studio, since 2024</dd></div>
+        <div><dt>Tools</dt><dd>Figma, After Effects, Premiere Pro, Illustrator, Blender, Shopify</dd></div>
+      </dl>
+      <p class="fine">Best served with a brief and a deadline.</p>
+    </div>
+  </div>
+</section>
 
-<style>
-/* ---------- mobile launcher ---------- */
-.launcher{display:none}
-@media(max-width:900px){
-  .desk .icons,.desk .paper,.task{display:none}
-  .desk{inset:var(--bar) 0 0;background:var(--k1)}
-  .status .hint,.status .ses{display:none}
-  .status{justify-content:space-between}
-  .launcher{display:block;position:absolute;inset:0;overflow-y:auto;padding:var(--s6) var(--s4) var(--s8)}
-  .launcher .wm{font-size:18vw}
-  .launcher>p{margin:var(--s4) 0 var(--s5);color:var(--g2);font-size:var(--t2)}
-  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin:var(--s6) 0;list-style:none;padding:0}
-  .apps button{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);align-items:start;text-align:left;min-height:72px;padding:var(--s3);border:var(--line);background:var(--k)}
-  .apps button:active{background:var(--w);color:var(--k)}
-  .apps svg{width:40px;height:auto;image-rendering:pixelated}
-  .apps b{display:block;font:var(--t-px)/1 var(--px);font-weight:400;overflow-wrap:anywhere}
-  .toasts{bottom:var(--s4);left:var(--s4);right:var(--s4)}
-  .apps small{display:block;color:var(--g);font-size:12px;line-height:1.3;margin-top:2px}
-  .feat{display:block;width:100%;text-align:left;border:var(--line);padding:var(--s3);background:var(--k)}
-  .feat .px{display:flex;justify-content:space-between;margin-top:var(--s3)}
-  .feat-h{font:var(--t-px)/1 var(--px);color:var(--g);margin:0 0 var(--s2)}
-}
-</style>
-<!-- launcher is inserted into .desk by script on phones -->
+<!-- CONTACT -->
+<section class="panel contact" id="contact" aria-labelledby="contact-t">
+  <div class="in rv">
+    <h2 id="contact-t">Say hi.</h2>
+    <a class="mail" href="mailto:jhazmuhamad@gmail.com"><span>jhazmuhamad@</span><wbr><span>gmail.com</span></a>
+    <div class="row">
+      <a class="go light" href="https://www.instagram.com/jhzmhd/" target="_blank" rel="noopener">Instagram @jhzmhd<span class="sr"> (opens in a new tab)</span></a>
+      <a class="go light" href="https://www.linkedin.com/in/jhaz-muhamad" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+    </div>
+    <p class="avail">Open to freelance motion and UX/UI work, jobs and internships.</p>
+  </div>
+  <p class="foot">© 2026 Jhaz Muhamad, Rotterdam</p>
+  <div class="pool" aria-hidden="true"><span class="wv b"></span><span class="wv"></span></div>
+</section>
+</main>
 
-<style>
-/* ---------- windows ---------- */
-.win{position:absolute;display:flex;flex-direction:column;background:var(--k);border:1px solid #50524B;box-shadow:8px 8px 0 rgba(246,242,234,.06);transform-origin:50% 0}
-.win.top{border-color:var(--w)}
-.win.opening{animation:wIn 280ms var(--ease)}
-.win.closing{animation:wOut 200ms ease-in forwards}
-@keyframes wIn{0%{transform:scale(.96,.02);opacity:.2;filter:brightness(3)}60%{transform:scale(1,.02)}100%{transform:none;opacity:1}}
-@keyframes wOut{60%{transform:scale(1,.02);opacity:1}100%{transform:scale(0,.02);opacity:0}}
-.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;box-shadow:none}
-.tb{flex:none;display:flex;align-items:stretch;height:var(--ctl);border-bottom:var(--line);user-select:none;touch-action:none}
-.tab{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s6) 0 var(--s3);background:var(--k3);color:var(--w);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 100%,0 100%);font:var(--t-px)/1 var(--px);white-space:nowrap}
-.tab::before{content:"";width:8px;height:8px;background:var(--g)}
-.top .tab{background:var(--w);color:var(--k)}
-.top .tab::before{background:var(--red)}
-.tb .sub{flex:1;display:flex;align-items:center;padding:0 var(--s3);font:var(--t-px)/1 var(--px);color:var(--g);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ctl{display:flex}
-.ctl button{width:var(--ctl);height:var(--ctl);display:grid;place-items:center;border-left:var(--line);font:700 16px/1 var(--px)}
-.ctl button:hover{background:var(--w);color:var(--k)}
-.ctl button[data-a=close]:hover{background:var(--red);color:var(--w)}
-.wb{flex:1;overflow:auto;overscroll-behavior:contain;container-type:inline-size;scrollbar-color:#65665E transparent}
-@media(max-width:900px){
-  .win,.win.max{position:fixed;inset:var(--bar) 0 0!important;width:auto!important;height:auto!important;border:0;border-top:var(--line);box-shadow:none}
-  .win.opening{animation:sheet 320ms var(--ease)}
-  @keyframes sheet{from{transform:translateY(24px);opacity:0}}
-  .tb{height:52px;touch-action:auto}
-  .ctl [data-a=min],.ctl [data-a=max]{display:none}
-  .ctl button{width:auto;display:flex;gap:6px;align-items:center;padding:0 var(--s4);font-size:var(--t-px)}
-  .tb .sub{visibility:hidden}
-  .ctl [data-a=close]::after{content:" Close"}
-}
-/* ---------- plates (image placeholders) ---------- */
-.plate{position:relative;overflow:hidden;aspect-ratio:var(--r,4/5);background:#D4D0C6;color:var(--k);container-type:inline-size}
-.plate[data-t=k]{background:var(--k);color:#42453E;outline:1px solid #42453E;outline-offset:-1px}
-.plate[data-t=g]{background:#A1A097;color:#C2BFB5}
-.plate[data-t=l]{background:#EEE8DB;color:#D2CFC4}
-.plate::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);pointer-events:none}
-.plate b{position:absolute;font:700 46cqw/.8 var(--fd);white-space:nowrap;left:-.06em;bottom:-.12em}
-.plate[data-v="1"] b{left:auto;right:-.1em;top:-.08em;bottom:auto}
-.plate[data-v="2"] b{font-size:110cqw;left:-.2em;top:18%}
-.plate small{position:absolute;z-index:1;left:var(--s3);bottom:var(--s3);display:flex;gap:var(--s2);align-items:center;max-width:calc(100% - 24px);padding:4px 8px;background:var(--w);color:var(--k);font:16px/1.1 var(--px)}
-.plate small::before{content:"";width:6px;height:6px;background:var(--red);flex:none}
-</style>
+<dialog class="case" id="case" aria-labelledby="case-t"></dialog>
 
-<style>
-/* ---------- WORK.EXE explorer ---------- */
-.ex{display:grid;grid-template-columns:200px minmax(0,1fr) 288px;height:100%}
-.ex-side{border-right:var(--line);padding:var(--s3) 0;display:flex;flex-direction:column}
-.ex-side button{display:flex;justify-content:space-between;gap:var(--s2);height:36px;align-items:center;padding:0 var(--s4);font:var(--t-px)/1 var(--px);color:var(--g2);text-align:left}
-.ex-side button:hover{color:var(--w);background:var(--k2)}
-.ex-side button[aria-pressed=true]{background:var(--w);color:var(--k)}
-.ex-side button span:last-child{color:var(--g)}
-.ex-side button span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.file .plate small{display:none}
-.ex-main{overflow:auto;padding:var(--s4)}
-.ex-path{font:var(--t-px)/1 var(--px);color:var(--g);margin:0 0 var(--s4)}
-.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--s4);list-style:none;margin:0;padding:0}
-.file{display:block;width:100%;text-align:left;padding:var(--s2);border:1px solid transparent}
-.file .plate{--r:4/3}
-.file .fn{display:block;margin-top:var(--s2);font:var(--t-px)/1 var(--px);padding:2px 4px;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.file .ty{display:block;font-size:var(--t1);color:var(--g);padding:2px 4px 0}
-.file:hover{border-color:rgba(246,242,234,.3)}
-.file[aria-current=true]{border-color:var(--red)}
-.file[aria-current=true] .fn{background:var(--w);color:var(--k)}
-.ex-det{border-left:var(--line);padding:var(--s4);overflow:auto;display:flex;flex-direction:column;gap:var(--s4)}
-.ex-det h2{margin:0;font:700 24px/1.1 var(--fd)}
-.ex-det p{margin:0;font-size:var(--t2);color:var(--g2)}
-.ex-det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s4);margin:0;font-size:var(--t1)}
-.ex-det dt{color:var(--g)}.ex-det dd{margin:0}
-.ex-det .btn{align-self:start}
-.ex-det .tip{font:var(--t-px)/1 var(--px);color:var(--g)}
-@container (max-width:760px){.ex{grid-template-columns:minmax(0,1fr)}.ex-det{display:none}.ex-side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:var(--line);padding:0}.ex-side button{flex:none}}
-@container (max-width:420px){.ex-grid{grid-template-columns:minmax(0,1fr)}}
-/* ---------- case viewer (white paper) ---------- */
-.case{background:var(--w);color:var(--k);min-height:100%}
-.cin{max-width:1280px;margin:0 auto;padding:var(--s8) var(--s7) 0}
-.cg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5)}
-.case h2{grid-column:1/13;margin:0 0 var(--s7);font:700 clamp(36px,7.4cqw,128px)/.95 var(--fd);letter-spacing:-.125em;overflow-wrap:anywhere;text-wrap:balance}
-.case dl{grid-column:1/5;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s4);font-size:var(--t2);align-content:start}
-.case dt{color:#6C6D65}.case dd{margin:0}
-.case .lede{grid-column:6/13;margin:0;font-size:var(--t4);line-height:1.4;max-width:34ch}
-.case .full{margin-top:var(--s8)}
-.case .blk{padding-block:var(--s8) 0}
-.case h3{grid-column:1/4;margin:0;font-size:var(--t2);font-weight:600}
-.case .blk p{grid-column:4/10;margin:0;max-width:62ch}
-.case .pair{margin-top:var(--s8);align-items:start}
-.case .pair figure{margin:0}.case .pair .a{grid-column:1/6}.case .pair .b{grid-column:7/13;margin-top:var(--s8)}
-.case figcaption{margin-top:var(--s2);font-size:var(--t1);color:#6C6D65}
-.cnav{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--s9);background:var(--k);color:var(--w)}
-.cnav button{text-align:left;padding:var(--s7);border-right:var(--line)}
-.cnav button:last-child{text-align:right;border-right:0}
-.cnav span{display:block;font:var(--t-px)/1 var(--px);color:var(--g);margin-bottom:var(--s3)}
-.cnav b{font:700 var(--t5)/1 var(--fd);transition:color var(--d1)}
-.cnav button:hover b{color:var(--red)}
-@container (max-width:760px){
-  .cin{padding:var(--s6) var(--s4) 0}
-  .case dl,.case .lede,.case h3,.case .blk p{grid-column:1/13}
-  .case .lede{margin-top:var(--s5)}.case h3{margin-bottom:var(--s2)}
-  .case .pair .a{grid-column:1/11}.case .pair .b{grid-column:3/13;margin-top:var(--s5)}
-  .cnav{grid-template-columns:1fr}.cnav button,.cnav button:last-child{text-align:left;border-right:0;padding:var(--s5) var(--s4)}
-  .cnav button+button{border-top:var(--line)}
-}
-</style>
-
-<style>
-/* ---------- ABOUT.EXE ---------- */
-.ab{padding:var(--s6);display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s6)}
-.ab .plate{--r:3/4}
-.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s4);margin:var(--s4) 0 0;font-size:var(--t1)}
-.spec dt{font:var(--t-px)/1.1 var(--px);color:var(--g)}.spec dd{margin:0}
-.ab h2{margin:0 0 var(--s4);font:700 var(--t5)/1 var(--fd);max-width:16ch}
-.ab h3{margin:var(--s6) 0 var(--s3);font:var(--t-px)/1 var(--px);color:var(--g);font-weight:400}
-.ab p{margin:0 0 var(--s3);max-width:58ch;color:var(--g2)}
-.mods{list-style:none;margin:0;padding:0}
-.mods li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4);align-items:baseline;padding:var(--s2) 0;border-bottom:var(--line)}
-.mods b{font:600 20px/1.2 var(--f)}
-.mods span{display:flex;flex-wrap:wrap;gap:var(--s3)}
-.lk{font-size:var(--t1);text-decoration:none;color:var(--g2);background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size var(--d2) var(--ease),color var(--d1)}
-.lk:hover{background-size:100% 1px;color:var(--w)}
-.chips{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0;padding:0}
-.chips li{padding:4px 8px;border:var(--line);font:var(--t-px)/1 var(--px)}
-@container (max-width:620px){.ab{grid-template-columns:minmax(0,1fr);padding:var(--s5) var(--s4)}.ab>div:first-child{max-width:240px}}
-/* ---------- LAB.EXE ---------- */
-.lab{display:grid;grid-template-columns:240px minmax(0,1fr);height:100%}
-.lab-list{border-right:var(--line);overflow:auto;list-style:none;margin:0;padding:0}
-.lab-list button{display:block;width:100%;text-align:left;padding:var(--s3) var(--s4);border-bottom:var(--line)}
-.lab-list b{display:block;font:var(--t-px)/1 var(--px);font-weight:400}
-.lab-list small{display:block;color:var(--g);font-size:12px;margin-top:4px}
-.lab-list button:hover{background:var(--k2)}
-.lab-list button[aria-pressed=true]{background:var(--w);color:var(--k)}
-.lab-list button[aria-pressed=true] small{color:#6C6D65}
-.stage{overflow:auto;padding:var(--s5)}
-.stage h2{margin:0 0 var(--s2);font:700 24px/1.1 var(--fd)}
-.stage .st{display:inline-block;margin-bottom:var(--s4);padding:2px 6px;border:1px solid var(--red);color:var(--w);font:var(--t-px)/1 var(--px)}
-.stage p{margin:0 0 var(--s4);max-width:56ch;color:var(--g2)}
-.stage .plate{--r:16/9;max-width:640px}
-.toy canvas{display:block;width:100%;height:auto;aspect-ratio:16/7;background:var(--k);border:var(--line);image-rendering:pixelated}
-.tc{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:end;margin-top:var(--s4)}
-.fld{display:grid;gap:var(--s1)}
-.fld span{font:var(--t-px)/1 var(--px);color:var(--g)}
-.fld input[type=text],.fld textarea,.fld input[type=email]{height:var(--btn);padding:0 var(--s3);background:var(--k);border:var(--line);font-size:16px;color:var(--w);border-radius:0}
-.fld textarea{height:auto;min-height:120px;padding:var(--s3);resize:vertical}
-.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--w)}
-.fld input[type=range]{accent-color:var(--red);height:var(--btn);width:160px}
-@container (max-width:620px){.lab{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.lab-list{display:flex;overflow-x:auto;border-right:0;border-bottom:var(--line)}.lab-list li{flex:none}.lab-list button{border-bottom:0;border-right:var(--line)}.lab-list small{display:none}.stage{padding:var(--s4)}}
-/* ---------- CONTACT.EXE ---------- */
-.ct{padding:var(--s6);display:grid;gap:var(--s6)}
-.ct h2{margin:0;font:700 var(--t5)/1 var(--fd);}
-.ct h2 i{font-style:normal;color:var(--red)}
-.mail{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
-.mail a{font:600 clamp(22px,4.4cqw,36px)/1.15 var(--f);text-decoration:none;overflow-wrap:anywhere}
-.ct .note{font:var(--t-px)/1.1 var(--px);color:var(--g);margin:var(--s2) 0 0}
-.soc{list-style:none;margin:0;padding:0;border-top:var(--line)}
-.soc li{display:flex;justify-content:space-between;gap:var(--s4);align-items:center;min-height:var(--btn);border-bottom:var(--line)}
-.soc a{text-decoration:none;font-size:var(--t3)}
-.soc a:hover{color:var(--red)}
-.soc span{font:var(--t-px)/1 var(--px);color:var(--g)}
-.cf{display:grid;gap:var(--s4)}
-.cf .row{display:flex;flex-wrap:wrap;gap:var(--s3)}
-@container (max-width:520px){.ct{padding:var(--s5) var(--s4)}}
-/* ---------- README / TRASH ---------- */
-.txt{padding:var(--s5);font:var(--t3)/1.5 var(--f);color:var(--g2)}
-.txt h2{margin:0 0 var(--s4);font:700 24px/1.1 var(--fd);color:var(--w)}
-.txt p{margin:0 0 var(--s4)}
-.txt kbd{font:inherit;padding:0 4px;border:var(--line);color:var(--w)}
-.txt .btn{margin-top:var(--s2)}
-</style>
-
-<nav class="sr" aria-label="All projects as separate pages"><ul><li><a href="/work/jouz-studio/">Jouz Studio: My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.</a></li><li><a href="/work/the-archivist/">The Archivist: A new website, identity and customer journey for an archive-services bureau in Rotterdam.</a></li><li><a href="/work/motion/">Motion work: Explainers, UI animation and hand-drawn type, mostly made in After Effects.</a></li><li><a href="/work/nour/">Nour: A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.</a></li><li><a href="/work/huh/">huh.: An After Effects panel for glitch transitions and text animation presets, made for my own motion work.</a></li><li><a href="/work/automatte/">AutoMatte: Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.</a></li><li><a href="/work/blender/">3D in Blender: Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.</a></li><li><a href="/work/doekoe/">Doekoe: An app where young people find small paid jobs in their own neighbourhood, build work experience and save for a goal of their own.</a></li></ul></nav>
-<div class="crt" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
-<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-<div class="glass" aria-hidden="true"></div>
-</div><div class="brand" aria-hidden="true">JHAZ<span class="led"></span></div></div>
-
-<style>
-/* ---------- Y2K theme layer: role fixes on top of the shared components ---------- */
-.boot{background:radial-gradient(120% 100% at 50% 20%,#3A3D2C,#1D211B 70%);color:var(--silver)}
-.boot .skip{color:var(--ice)}.boot .skip:hover{color:#F6F2EA}
-.log{color:var(--ice)}.log b{color:#F6F2EA}.log i{color:var(--red)}
-.boot .wm{color:#F6F2EA;text-shadow:3px 3px 0 rgba(29,33,27,.5)}
-.logo p{color:var(--ice)}
-.press{border-color:var(--silver);color:var(--silver)}.press:hover{background:var(--silver);color:var(--ink)}
-.status,.task{background:linear-gradient(180deg,#F6F2EA,#D6D3C8)}
-.desk{background:radial-gradient(rgba(246,242,234,.12) 1px,transparent 1.5px) 0 0/8px 8px,linear-gradient(160deg,#8A8E60,#777B50 45%,#5A5E3B)}
-.ic span{background:rgba(233,226,210,.92);color:var(--ink)}
-.ic:hover{border-color:rgba(233,226,210,.6)}
-.ic:hover span,.ic.sel span{background:var(--ink);color:var(--silver)}
-.paper{color:var(--silver)}.paper .wm{text-shadow:4px 4px 0 rgba(29,33,27,.35)}
-.paper p{color:var(--silver)}
-.win{border-color:var(--ice);box-shadow:6px 6px 0 rgba(29,33,27,.28)}
-.win.top{border-color:var(--ink)}
-.tb{background:linear-gradient(180deg,#F6F2EA,#DDD9CF)}
-.tab{background:var(--ice);color:var(--ink)}
-.top .tab{background:var(--ink);color:var(--silver)}
-.ctl button:hover{background:var(--peri);color:var(--ink)}
-.ctl button[data-a=close]:hover{background:var(--red);color:var(--ink)}
-.btn.red{color:var(--silver);background:var(--rust-d);border-color:var(--rust-d)}.btn.red:hover{background:var(--peri);border-color:var(--peri)}
-.file[aria-current=true]{border-color:var(--ink);background:rgba(197,166,107,.25)}
-.ex-side button[aria-pressed=true],.lab-list button[aria-pressed=true]{background:var(--ink);color:var(--silver)}
-.ex-side button[aria-pressed=true] span:last-child{color:var(--ice)}
-.lab-list button[aria-pressed=true] small{color:var(--ice)}
-.procs button.top{background:var(--ink);color:var(--silver)}
-.toast{box-shadow:6px 6px 0 rgba(29,33,27,.25)}.toast::before{color:var(--ink)}
-.plate{background:var(--ice);color:#D2B783}
-.plate[data-t=k]{background:var(--teal);color:#868A5E;outline:0}
-.plate[data-t=g]{background:var(--peri);color:#D2B783}
-.plate[data-t=l]{background:#EEE8DB;color:#DDD9CE;box-shadow:inset 0 0 0 1px rgba(29,33,27,.14)}
-.plate small{background:var(--ink);color:var(--silver)}
-.case{background:#F4EFE4;color:var(--ink)}
-.case dt,.case figcaption{color:var(--g)}
-.cnav{background:var(--teal);color:#F6F2EA}.cnav span{color:var(--ice)}.cnav button:hover b{color:var(--red)}
-.cnav button{border-color:rgba(246,242,234,.25)}
-.soc a:hover{color:var(--teal)}
-.lk{color:var(--g2)}.lk:hover{color:var(--ink)}
-.stage .st{color:var(--ink);background:rgba(182,92,61,.35)}
-.toy canvas{background:var(--ink)}
-.fld input[type=text],.fld textarea,.fld input[type=email]{background:#F6F2EA;color:var(--ink)}
-.fld input:focus,.fld textarea:focus{border-color:var(--ink)}
-.signal .desk,.signal .launcher{filter:hue-rotate(140deg) saturate(1.4)}
-@media(max-width:900px){
-  .launcher{color:var(--silver)}.launcher>p,.feat-h{color:var(--silver)}
-  .launcher .wm{color:#F6F2EA;text-shadow:3px 3px 0 rgba(29,33,27,.35)}
-  .apps button,.feat{color:var(--ink)}
-  .apps small{color:var(--g)}
-}
-
-/* ---------- nudging: suggested route ---------- */
-.route{display:flex;flex:none;align-items:center;gap:4px;height:100%}
-.route button{height:26px;padding:0 8px;display:flex;align-items:center;gap:6px;font:var(--t-px)/1 var(--px);color:var(--g);border:1px solid transparent}
-.route button:hover{border-color:var(--ink);color:var(--ink)}
-.route .done{color:var(--ink)}
-.route .done::before{content:"";width:6px;height:6px;background:var(--ink)}
-.route .nx{background:var(--rust-d);color:var(--silver);border-color:var(--ink)}
-.route .nx::before{content:">"}
-.route i{font-style:normal;color:var(--g);font:var(--t-px)/1 var(--px)}
-.route .lab{color:var(--g);margin-right:4px}
-@media(max-width:1400px){.status .hint{display:none}}
-@media(max-width:1100px){.status .ses{display:none}}
-@media(max-width:400px){.status .ver{display:none}}
-@media(max-width:900px){.route{margin-left:auto}.route .lab,.route i,.route button:not(.nx){display:none}.route .nx{height:28px}.status time{display:none}}
-.ic.nudge,.apps button.nudge{position:relative;outline:2px solid var(--red);outline-offset:2px;animation:nudge 1.2s ease-in-out 3}
-.ic.nudge::after,.apps button.nudge::after{content:"NEXT";position:absolute;top:-8px;right:-6px;padding:2px 4px;background:var(--red);color:var(--ink);font:10px/1 var(--px);border:1px solid var(--ink)}
-@keyframes nudge{50%{outline-color:transparent}}
-.file.nudge .fn::after{content:" < start here";color:var(--g)}
-.cnext{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4) var(--s6);align-items:center;margin-top:var(--s9);padding:var(--s7);background:var(--red);color:var(--ink)}
-.cnext span{display:block;font:var(--t-px)/1 var(--px);margin-bottom:var(--s3)}
-.cnext b{font:700 var(--t5)/1.05 var(--fd)}
-.cnext .btn{background:var(--ink);color:var(--silver);border-color:var(--ink)}
-.cnext .btn:hover{background:var(--silver);color:var(--ink)}
-.cnext+.cnav{margin-top:0}
-@container (max-width:760px){.cnext{grid-template-columns:minmax(0,1fr);padding:var(--s5) var(--s4)}}
-.ab-next{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
-/* a11y fixes from the audit */
-@media(max-width:900px){.ex-side button{height:44px}}
-.paper p{font-size:19px;font-weight:600;color:#F6F2EA}
-.log{color:var(--silver)}.logo p{color:var(--silver)}.boot .skip{color:var(--silver)}
-@media(max-width:900px){.launcher>p{font-size:19px;font-weight:600;color:#F6F2EA}}
-
-.plate.img{background:#F6F2EA}.plate.img::after{display:none}
-.plate.img video{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink)}
-.plate.img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.acts{grid-column:6/13;display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
-.ex-det .acts{margin:0}
-.tab{min-width:0;overflow:hidden}.ctl{flex:none}
-@container (max-width:760px){.acts{grid-column:1/13}}
-
-/* ================= responsive layer ================= */
-/* 1. windows never grow past their frame: the body scrolls instead */
-.wb{min-height:0}
-/* 2. tablet portrait (601–900px): the launcher gets a tablet composition, not a stretched phone */
-@media(min-width:601px) and (max-width:900px){
-  .launcher{padding:var(--s8) var(--s7) var(--s8)}
-  .launcher .wm{font-size:clamp(96px,15vw,136px)}
-  .launcher>p{max-width:30ch;font-size:24px;line-height:1.35}
-  .apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin:var(--s7) 0}
-  .apps button{min-height:132px;padding:var(--s4);gap:var(--s4)}
-  .apps svg{width:48px}
-  .feat{max-width:560px}
-  .toasts{left:auto;right:var(--s5);bottom:var(--s5);max-width:360px}
-}
-/* 3. touch: every target at least 44px, no hover-only paths */
-@media(pointer:coarse){
-  :root{--ctl:44px}
-  .ex-side button{height:44px}
-  .soc a{display:block;padding-block:12px;flex:1}
-  .lk{display:inline-block;padding-block:12px}
-  .mail a{display:inline-block;padding-block:8px}
-  .route button{height:36px}
-  .dot{min-width:24px;min-height:24px}
-  .procs button,.task .os-btn{min-height:44px}
-}
-@media(pointer:coarse) and (min-width:901px){:root{--task:48px;--bar:44px}}
-/* 4. large displays: scale the whole machine like a higher-resolution screen, so pixel type stays on its grid
-      and windows keep their proportion to the desk instead of floating in empty space */
-@media(min-width:1800px) and (min-height:900px){.screen{zoom:1.25}}
-@media(min-width:2400px) and (min-height:1200px){.screen{zoom:1.5}}
-/* short screens (small or landscape phones): the boot screen scrolls itself and tightens up, so Enter is always reachable */
-.boot{overflow-y:auto;place-items:safe center}
-@media(max-height:700px){.log{min-height:0;margin-bottom:var(--s5)}.logo p{margin:var(--s3) 0 var(--s4)}.boot .wm{font-size:clamp(48px,11vw,96px)}}
-/* the screen and desk are never scroll containers: only window bodies scroll (prevents the whole OS shifting when an input gets focus) */
-.screen,.desk,.os{overflow:hidden;overflow:clip}
-/* 6. small fixes from the visual pass */
-.ex-det>*{flex:none}
-.ex-det .plate{aspect-ratio:4/3}
-.file[aria-current=true] .ty{color:var(--g2)}
-.paper{bottom:calc(var(--s6) + 64px)}
-@media(max-width:400px){.ctl [data-a=close]::after{content:""}.ctl [data-a=close]{min-width:52px;justify-content:center}}
-@media(max-width:1600px){.status .hint{display:none}}
-/* 5. case imagery never outgrows the reading column on wide desks */
-.case .full .plate{max-height:72vh}
-.case .full .plate.img img{object-position:top center}
-.case .full .plate.img{max-width:calc(72vh * (var(--r)));max-height:none}
-.case .pair .plate.img{max-height:80vh;max-width:calc(80vh * (var(--r)))}
-.case .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--s5) var(--s4);margin-top:var(--s8);align-items:start}
-.case .gal figure{margin:0}
-
-/* ================= QA layer ================= */
-.avail{display:inline-flex;align-items:center;gap:var(--s2);padding:6px 10px;background:var(--ink);color:var(--silver)!important;font:var(--t-px)/1 var(--px)!important;max-width:none!important}
-.avail::before{content:"";width:8px;height:8px;background:var(--red)}
-.launcher .avail{margin:0 0 var(--s5)}
-.avail-i{font-weight:600}
-.avail-c{margin:var(--s3) 0 0;color:var(--g2);max-width:44ch}
-.plate b::before{content:attr(data-w)}
-.skip-w{position:absolute;left:var(--s4);top:var(--s2);z-index:1200;padding:10px 14px;background:var(--ink);color:var(--silver);font:var(--t-px)/1 var(--px);text-decoration:none;transform:translateY(-200%)}
-.skip-w:focus{transform:none}
-.mods li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);align-items:baseline}
-.mods em{grid-column:1;font-style:normal;font-size:var(--t1);color:var(--g)}
-.mods li>span{grid-column:2;grid-row:1/3;align-self:center;justify-content:flex-end}
-@media(max-width:520px){.mods li{grid-template-columns:minmax(0,1fr)}.mods li>span{grid-column:1;grid-row:auto;justify-content:flex-start}}
-</style>
 <script>
-{
-
-/* ================= data ================= */
-const P=[
- {s:'jouz-studio',f:'jouz_studio.prj',t:'Jouz Studio',k:'Own label',y:'2024–now',c:['Branding','Art Direction','Graphic Design','Motion Design'],
-  short:'My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.',
-  role:'Founder. Wordmark, garment graphics, campaign film, product photography and the Shopify store.',
-  lede:'Jouz started as a way to put my own graphic work on fabric. Two years in, it is also where I test everything else I design.',
-  sec:[['What it is','A small label from Rotterdam with one line it keeps coming back to: “From a part, to the whole truth.” It is printed on the back of the first longsleeve.'],
-       ['Drops','The batik jersey, made for Indonesian Independence Day, became the drop that defined the label. The latest capsule goes quieter: a green heavyweight hoodie with a tone-on-tone wordmark, a yellow tee with a red diamond label on the sleeve, and a canvas crossbody bag.'],
-       ['How it gets made','Campaigns are mostly shot and cut by me: short cinematic pieces for TikTok, static graphic posts for Instagram. The store, the product pages and the sign-up flow are mine too. The latest lookbook was shot by photographer Lee.']],
-  pl:[['Campaign film, shot and cut by me','JOUZ','k','4/3','0','media/jouz-film.webp','media/jouz-film.mp4'],
-      ['Campaign edit for TikTok, styled as a game menu','JZ','g','9/16','2','media/jouz-gta.webp','media/jouz-gta.mp4'],
-      ['Lookbook, the striped longsleeve. Photo: Lee','FROM A PART','l','4/5','1','media/jouz-shoot-46.webp'],
-      ['Lookbook, tee and longsleeve. Photo: Lee','','','4/5','','media/jouz-shoot-16.webp'],
-      ['Running campaign film. Creative direction and edit: me. Creative producer: Godswill Ibrahim (TEGAH)','','','4/3','','media/jouz-running.webp','media/jouz-running.mp4'],
-      ['Longsleeve flat, back: “from a part”','','','4/5','','media/jouz-flat-back.webp'],
-      ['Longsleeve flat, front with pocket patch','','','4/5','','media/jouz-flat-front.webp'],
-      ['Bag with tone-on-tone wordmark. Photo: Lee','','','4/5','','media/jouz-shoot-34.webp'],
-      ['Neck label: “don’t spill”. Photo: Lee','','','4/5','','media/jouz-shoot-63.webp'],
-      ['Green heavyweight hoodie. Photo: Lee','','','4/5','','media/jouz-shoot-26.webp'],
-      ['Campaign clip, washing line','','','4/3','','media/jouz-wash.webp','media/jouz-wash.mp4'],
-      ['Lookbook, seated. Photo: Lee','','','4/5','','media/jouz-shoot-72.webp']],
-  todo:'Missing: final campaign images and drop photography.'},
- {s:'the-archivist',f:'the_archivist.prj',t:'The Archivist',k:'Self-initiated concept',y:'2026',c:['UI/UX','Branding'],
-  short:'A new website, identity and customer journey for an archive-services bureau in Rotterdam.',
-  role:'Research, concept, UX, UI, customer experience and visual identity.',
-  lede:'An unsolicited concept, made to pitch. The site starts from the situation a visitor is in, not from the list of services the bureau offers.',
-  live:'https://the-archivist-concept.netlify.app',liveLabel:'Open the concept site',
-  sec:[['Why','The existing site does not show the care that goes into the work. I rebuilt the journey from a visitor’s first question to the moment they get in touch.'],
-       ['From situation to service','“Herkent u dit?” opens with three situations people actually recognise: unlabelled boxes in a cellar, fragile photos that are requested more and more, a move where not everything needs keeping. Each one leads straight to the right service. The services themselves are grouped as advice, execution and knowledge.'],
-       ['Trust before contact','Six steps from first conversation to aftercare, an Archiefscan of three questions, team profiles filed as tabs on folders, and a short FAQ about costs and confidentiality. The contact form asks what kind of archive it is, so the first reply can already be specific.'],
-       ['Status','Concept preview, kept out of search engines. Some copy and photos are still placeholders. If it goes online, it becomes a proper paid project.']],
-  pl:[['Header and hero of the concept, from the pitch deck','ARCHIVE','l','1400/989','0','media/archivist-14.webp'],
-      ['“Herkent u dit?”: situations first, then the cases','AR','g','1400/989','2','media/archivist-15.webp'],
-      ['Archiefscan: three questions before contact','THE','k','1400/989','1','media/archivist-17.webp'],
-      ['Nine pages, one whole: the full site map','','','1400/989','','media/archivist-19.webp']],
-  todo:'Missing: screenshots of the new concept and the research summary behind the design choices.'},
- {s:'motion',f:'motion_reel.aep',t:'Motion work',k:'Motion design',y:'2026',c:['Motion Design','UI/UX'],
-  short:'Explainers, UI animation and hand-drawn type, mostly made in After Effects.',
-  role:'Concept, design, animation and edit.',
-  lede:'Most of what I design ends up moving. These are the pieces where the motion is the work.',
-  sec:[['Explainers','Two 2D explainers: one about Figma, one that breaks laser hair removal down into something simple. Short sentences on screen, one idea per shot.'],
-       ['UI, reverse-engineered','Apple’s UI rebuilt in motion. Every bubble, tail and notification is built and animated by hand in After Effects.'],
-       ['Type','Name animations, drawn frame by frame in Adobe Animate.']],
-  pl:[['Explainer about Figma, After Effects','MOTION','k','4/3','0','media/motion-figma.webp','media/motion-figma.mp4'],
-      ['Apple’s UI, animated by hand','UI','l','1/1','2','media/motion-ui.webp','media/motion-ui.mp4'],
-      ['Explainer about laser hair removal','2D','g','4/3','1','media/motion-laser.webp','media/motion-laser.mp4'],
-      ['Name animations, drawn frame by frame in Adobe Animate','','','16/9','','media/motion-names.webp','media/motion-names.mp4']]},
- {s:'nour',f:'nour.app',t:'Nour',k:'Personal project',y:'2026',c:['UI/UX'],
-  short:'A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.',
-  role:'Concept, design and build. Shared as an installable app with friends and family.',
-  lede:'Most language apps teach isolated sentences. I wanted grammar and vocabulary in depth, like a real course, and someone to practise with.',
-  sec:[['What it does','Lessons built from real course books, a level system, and a league so friends and family can compete. Nour, the AI conversation partner, answers in Arabic, corrects you and suggests replies when you’re stuck.'],
-       ['What’s next','Indonesian and Turkish, each with its own conversation partner. The app will get a name that isn’t tied to one language.']],
-  live:'https://nour-arabisch.netlify.app',liveLabel:'Open the live app',
-  pl:[['Home, Praten and Woorden, screens from the live app','نور','k','1400/788','0','media/nour-hero.webp'],
-      ['Chapter 1: letters first, then words, drills and a chat with Nour','NOUR','l','390/844','2','media/nour-les1.webp'],
-      ['Liga: learn together with family and friends','LV','g','390/844','1','media/nour-liga.webp'],
-      ['Home: today’s lesson, a one-minute option and the daily task','','','390/844','','media/nour-home.webp'],
-      ['Praten: pick a dialect, a level and a situation','','','390/844','','media/nour-praten.webp'],
-      ['Lezen: short texts, a Quran route and a listening mode','','','390/844','','media/nour-lezen.webp']],
-  todo:'Missing: app screenshots and a short screen recording.'},
- {s:'huh',f:'huh.aex',t:'huh.',k:'Tool in progress',y:'2026',c:['Motion Design','UI/UX'],
-  short:'An After Effects panel for glitch transitions and text animation presets, made for my own motion work.',
-  role:'Concept, interface design, transition and preset design.',
-  lede:'I kept rebuilding the same glitch transitions by hand. So I started a plugin that does them, and turns text animations I like into presets.',
-  sec:[['Interface','The panel looks like a piece of hardware: a small screen, keycaps and one big knob. Soft, tactile, and quick to read while you’re deep in a timeline.'],
-       ['Status','In development. More transition types beyond glitch are planned.']],
-  pl:[['The panel docked in After Effects','huh.','l','1000/690','0','media/huh-ae.webp','media/huh-ae.mp4'],
-      ['Panel interface: screen, keycaps, one big knob','GL','k','330/590','2','media/huh-panel.webp','media/huh-panel.mp4'],
-      ['The screen tells you what each key just did','HUH','g','330/590','1','media/huh-screen.webp']],
-  todo:'Missing: panel renders and transition clips.'},
- {s:'automatte',f:'automatte.aex',t:'AutoMatte',k:'Tool in progress',y:'2026',c:['Motion Design','UI/UX'],
-  short:'Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.',
-  role:'Concept and interface design.',
-  lede:'A matte is faster to work with than a transparent export, so the tool gives you exactly that and nothing else.',
-  sec:[['Interface','Built in the same hardware family as huh.: light grey body, black screen, one big knob.'],
-       ['Next','Choosing the subject or the background before the matte is made.']],
-  pl:[['Matte output: black and white, ready to use as a track matte','MATTE','k','9/16','0','media/automatte-matte.webp','media/automatte-matte.mp4'],['Panel interface','AM','l','4/5','2'],['Hair edge, close-up','AUTO','g','3/4','1']],
-  todo:'Missing: before/after frames and panel renders.'},
- {s:'blender',f:'renders.blend',t:'3D in Blender',k:'3D and product renders',y:'2026',c:['3D','Art Direction'],
-  short:'Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.',
-  role:'Modelling, materials, lighting and render.',
-  lede:'When a photo shoot is too expensive or impossible, I build the scene in 3D instead.',
-  sec:[['Lunchbreak','A wall of retro TVs built in Blender, with live footage composited into the scene.'],
-       ['Bare Cosmetics','A product photo for a shampoo brand, made entirely in Blender. The bottle base comes from a Sketchfab model; the labels, materials, lighting and set are mine.']],
-  pl:[['Lunchbreak: a wall of retro TVs, built in Blender','3D','k','4/3','0','media/blender-tvwall.webp','media/blender-tvwall.mp4'],
-      ['Bare Cosmetics, shampoo and conditioner','BARE','l','933/1200','2','media/blender-bare.webp'],
-      ['Bare Cosmetics, studio version','B','g','710/1000','1','media/blender-bare-duo.webp']]},
- {s:'doekoe',f:'doekoe.fig',t:'Doekoe',k:'CMD group project',y:'2026',c:['UI/UX','Motion Design'],
-  short:'An app where young people find small paid jobs in their own neighbourhood, build work experience and save for a goal of their own.',
-  role:'Team #HEX, with Aya Achehboune, Tarun Yelagandula and Valeria Cantsheva. My part: research on the money side, the prototype, the motion video and, in the hi-fi, K2: choosing a job and responding. Client: Avres, with the municipalities of Gorinchem, Molenlanden and Vijfheerenlanden.',
-  lede:'Doekoe came out of the GeldLab during Money Week: earn something on the side without a fixed job, and save while you do it. Over two design challenges we went from research to a tested prototype, a hi-fi app and a case study.',
-  live:'https://doekoe.jhazmuhamad.com',liveLabel:'Read the case study',live2:'https://doekoe-prototype.netlify.app',liveLabel2:'Open the clickable prototype',
-  sec:[['Research','I took the money side: what stops young people from starting to earn or save? I compared GoHenry with Fiverr, worked through a gamification framework, read the literature and ran two focus groups. What came out: motivation is often already there. Trust and knowing what to expect at the first job are the real thresholds, and a concrete savings goal helps to keep going.'],
-       ['From guidelines to K2','The team set five guidelines, each with a measure: safety and support, transparency about who hires you, growth and matching, money overview and saving, inclusion and starter jobs. My part of the app, K2, is the moment it all comes together: pick a job, see what it pays and who the client is, respond, and know what happens next.'],
-       ['Test and iteration','In test round 1, the tester responded on their own and understood the job info, but still had questions about payment, cancelling and safety. So the hi-fi job page now says when you get paid, what the ID check means, how to cancel and where to find help, and you can ask a question before you respond. The hi-fi itself has not been tested yet, and the case study says so.'],
-       ['Case study','We published the project as a case study site in seven tabs, from brief to advice for Avres: test the hi-fi with more starters, and decide before a pilot who handles payments and how minors get paid.']],
-  pl:[['Hi-fi demo: K1 to K4 in one route','DOEKOE','k','16/9','0','media/doekoe-hifi.webp','media/doekoe-hifi.mp4'],
-      ['K2 job list and K3 savings, hi-fi','DK','l','1000/1019','2','media/doekoe-hero.webp'],
-      ['Before and after: the job page from test round 1 to hi-fi','€','g','1240/1160','1','media/doekoe-voorna.webp'],
-      ['K2 · Voor jou: jobs near you, with your trust route on top','','','520/1126','','media/doekoe-k2-1.webp'],
-      ['K2 · The job page: pay, client, agreements and safety','','','520/1126','','media/doekoe-k2-2.webp'],
-      ['K2 · Third job done: the trial period starts','','','520/1126','','media/doekoe-k2-4.webp'],
-      ['K3 · First job done, and how much you save from it','','','520/1126','','media/doekoe-k3-1.webp'],
-      ['K3 · Savings pots','','','520/1126','','media/doekoe-k3-3.webp'],
-      ['K4 · Profile and work experience, no CV needed','','','520/1126','','media/doekoe-p1.webp'],
-      ['Employer side: overview and responses','','','520/1126','','media/doekoe-w1.webp'],
-      ['Employer side: who responded, and their route','','','520/1126','','media/doekoe-w7.webp'],
-      ['The case study site, seven tabs','','','1400/875','','media/doekoe-casestudy.webp'],
-      ['Poster ad for Doekoe','','','460/818','','media/doekoe-ad.webp'],
-      ['First phase: the prototype video I animated in After Effects','','','16/9','','media/doekoe-video-r1.webp','media/doekoe-video-r1.mp4'],
-      ['Research insight: trust and knowledge, not motivation','','','1000/439','','media/doekoe-inzicht-2.webp']]}
+/* =====================================================================
+   PROJECTS — add, remove or edit entries here. Order = order on the shelf.
+   "flavour" sets the colours of the project's panel: bg, hi (light edge),
+   lo (shade edge) and ink (text). Images and videos live in /media.
+   Set "placeholder": true on a project that isn't real yet.
+   ===================================================================== */
+const PROJECTS = [
+ {
+  "slug": "jouz-studio",
+  "title": "Jouz Studio",
+  "year": "2024–now",
+  "type": "Own label",
+  "tags": [
+   "Motion",
+   "Video",
+   "Shopify"
+  ],
+  "result": "An own label with drops, campaign films, a lookbook and its own Shopify store.",
+  "summary": "My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.",
+  "cover": {
+   "img": "jouz-film.webp",
+   "video": "jouz-film.mp4",
+   "ratio": "800/600"
+  },
+  "problem": [
+   "Jouz started as a way to put my own graphic work on fabric. Two years in, it is also where I test everything else I design.",
+   "A small label from Rotterdam with one line it keeps coming back to: “From a part, to the whole truth.” It is printed on the back of the first longsleeve."
+  ],
+  "role": "Founder. Wordmark, garment graphics, campaign film, product photography and the Shopify store.",
+  "process": [
+   [
+    "Drops",
+    "The batik jersey, made for Indonesian Independence Day, became the drop that defined the label. The latest capsule goes quieter: a green heavyweight hoodie with a tone-on-tone wordmark, a yellow tee with a red diamond label on the sleeve, and a canvas crossbody bag."
+   ],
+   [
+    "How it gets made",
+    "Campaigns are mostly shot and cut by me: short cinematic pieces for TikTok, static graphic posts for Instagram. The store, the product pages and the sign-up flow are mine too. The latest lookbook was shot by photographer Lee."
+   ]
+  ],
+  "outcome": [],
+  "links": [],
+  "visuals": [
+   {
+    "img": "jouz-film.webp",
+    "video": "jouz-film.mp4",
+    "ratio": "800/600",
+    "cap": "Campaign film, shot and cut by me"
+   },
+   {
+    "img": "jouz-gta.webp",
+    "video": "jouz-gta.mp4",
+    "ratio": "480/854",
+    "cap": "Campaign edit for TikTok, styled as a game menu"
+   },
+   {
+    "img": "jouz-shoot-46.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Lookbook, the striped longsleeve. Photo: Lee"
+   },
+   {
+    "img": "jouz-shoot-16.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Lookbook, tee and longsleeve. Photo: Lee"
+   },
+   {
+    "img": "jouz-running.webp",
+    "video": "jouz-running.mp4",
+    "ratio": "800/600",
+    "cap": "Running campaign film. Creative direction and edit: me. Creative producer: Godswill Ibrahim (TEGAH)"
+   },
+   {
+    "img": "jouz-flat-back.webp",
+    "video": null,
+    "ratio": "720/900",
+    "cap": "Longsleeve flat, back: “from a part”"
+   },
+   {
+    "img": "jouz-flat-front.webp",
+    "video": null,
+    "ratio": "720/900",
+    "cap": "Longsleeve flat, front with pocket patch"
+   },
+   {
+    "img": "jouz-shoot-34.webp",
+    "video": null,
+    "ratio": "733/1100",
+    "cap": "Bag with tone-on-tone wordmark. Photo: Lee"
+   },
+   {
+    "img": "jouz-shoot-63.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Neck label: “don’t spill”. Photo: Lee"
+   },
+   {
+    "img": "jouz-shoot-26.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Green heavyweight hoodie. Photo: Lee"
+   },
+   {
+    "img": "jouz-wash.webp",
+    "video": "jouz-wash.mp4",
+    "ratio": "720/540",
+    "cap": "Campaign clip, washing line"
+   },
+   {
+    "img": "jouz-shoot-72.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Lookbook, seated. Photo: Lee"
+   }
+  ],
+  "flavour": {
+   "bg": "#C8102E",
+   "hi": "#E2384F",
+   "lo": "#9C0C23",
+   "ink": "#FFFFFF"
+  }
+ },
+ {
+  "slug": "doekoe",
+  "title": "Doekoe",
+  "year": "2026",
+  "type": "CMD group project",
+  "tags": [
+   "UX/UI",
+   "Motion"
+  ],
+  "result": "A tested prototype, a hi-fi app and a published case study for Avres.",
+  "summary": "An app where young people find small paid jobs in their own neighbourhood, build work experience and save for a goal of their own.",
+  "cover": {
+   "img": "doekoe-hero.webp",
+   "video": null,
+   "ratio": "1000/1019"
+  },
+  "problem": [
+   "Doekoe came out of the GeldLab during Money Week: earn something on the side without a fixed job, and save while you do it. Over two design challenges we went from research to a tested prototype, a hi-fi app and a case study."
+  ],
+  "role": "Team #HEX, with Aya Achehboune, Tarun Yelagandula and Valeria Cantsheva. My part: research on the money side, the prototype, the motion video and, in the hi-fi, K2: choosing a job and responding. Client: Avres, with the municipalities of Gorinchem, Molenlanden and Vijfheerenlanden.",
+  "process": [
+   [
+    "Research",
+    "I took the money side: what stops young people from starting to earn or save? I compared GoHenry with Fiverr, worked through a gamification framework, read the literature and ran two focus groups. What came out: motivation is often already there. Trust and knowing what to expect at the first job are the real thresholds, and a concrete savings goal helps to keep going."
+   ],
+   [
+    "From guidelines to K2",
+    "The team set five guidelines, each with a measure: safety and support, transparency about who hires you, growth and matching, money overview and saving, inclusion and starter jobs. My part of the app, K2, is the moment it all comes together: pick a job, see what it pays and who the client is, respond, and know what happens next."
+   ],
+   [
+    "Test and iteration",
+    "In test round 1, the tester responded on their own and understood the job info, but still had questions about payment, cancelling and safety. So the hi-fi job page now says when you get paid, what the ID check means, how to cancel and where to find help, and you can ask a question before you respond. The hi-fi itself has not been tested yet, and the case study says so."
+   ]
+  ],
+  "outcome": [
+   [
+    "Case study",
+    "We published the project as a case study site in seven tabs, from brief to advice for Avres: test the hi-fi with more starters, and decide before a pilot who handles payments and how minors get paid."
+   ]
+  ],
+  "links": [
+   [
+    "Read the case study",
+    "https://doekoe.jhazmuhamad.com"
+   ],
+   [
+    "Open the clickable prototype",
+    "https://doekoe-prototype.netlify.app"
+   ]
+  ],
+  "visuals": [
+   {
+    "img": "doekoe-hifi.webp",
+    "video": "doekoe-hifi.mp4",
+    "ratio": "960/540",
+    "cap": "Hi-fi demo: K1 to K4 in one route"
+   },
+   {
+    "img": "doekoe-hero.webp",
+    "video": null,
+    "ratio": "1000/1019",
+    "cap": "K2 job list and K3 savings, hi-fi"
+   },
+   {
+    "img": "doekoe-voorna.webp",
+    "video": null,
+    "ratio": "1240/1160",
+    "cap": "Before and after: the job page from test round 1 to hi-fi"
+   },
+   {
+    "img": "doekoe-k2-1.webp",
+    "video": null,
+    "ratio": "520/1704",
+    "cap": "K2 · Voor jou: jobs near you, with your trust route on top"
+   },
+   {
+    "img": "doekoe-k2-2.webp",
+    "video": null,
+    "ratio": "520/2104",
+    "cap": "K2 · The job page: pay, client, agreements and safety"
+   },
+   {
+    "img": "doekoe-k2-4.webp",
+    "video": null,
+    "ratio": "520/1240",
+    "cap": "K2 · Third job done: the trial period starts"
+   },
+   {
+    "img": "doekoe-k3-1.webp",
+    "video": null,
+    "ratio": "520/1165",
+    "cap": "K3 · First job done, and how much you save from it"
+   },
+   {
+    "img": "doekoe-k3-3.webp",
+    "video": null,
+    "ratio": "520/1117",
+    "cap": "K3 · Savings pots"
+   },
+   {
+    "img": "doekoe-p1.webp",
+    "video": null,
+    "ratio": "520/1603",
+    "cap": "K4 · Profile and work experience, no CV needed"
+   },
+   {
+    "img": "doekoe-w1.webp",
+    "video": null,
+    "ratio": "520/1173",
+    "cap": "Employer side: overview and responses"
+   },
+   {
+    "img": "doekoe-w7.webp",
+    "video": null,
+    "ratio": "520/1309",
+    "cap": "Employer side: who responded, and their route"
+   },
+   {
+    "img": "doekoe-casestudy.webp",
+    "video": null,
+    "ratio": "1400/875",
+    "cap": "The case study site, seven tabs"
+   },
+   {
+    "img": "doekoe-ad.webp",
+    "video": null,
+    "ratio": "460/818",
+    "cap": "Poster ad for Doekoe"
+   },
+   {
+    "img": "doekoe-video-r1.webp",
+    "video": "doekoe-video-r1.mp4",
+    "ratio": "800/450",
+    "cap": "First phase: the prototype video I animated in After Effects"
+   },
+   {
+    "img": "doekoe-inzicht-2.webp",
+    "video": null,
+    "ratio": "1000/439",
+    "cap": "Research insight: trust and knowledge, not motivation"
+   }
+  ],
+  "flavour": {
+   "bg": "#D9D3FA",
+   "hi": "#F0EDFF",
+   "lo": "#AFA5E8",
+   "ink": "#2B1A6B"
+  }
+ },
+ {
+  "slug": "the-archivist",
+  "title": "The Archivist",
+  "year": "2026",
+  "type": "Self-initiated concept",
+  "tags": [
+   "UX/UI"
+  ],
+  "result": "A live concept site, kept out of search until it becomes a paid project.",
+  "summary": "A new website, identity and customer journey for an archive-services bureau in Rotterdam.",
+  "cover": {
+   "img": "archivist-14.webp",
+   "video": null,
+   "ratio": "1400/989"
+  },
+  "problem": [
+   "An unsolicited concept, made to pitch. The site starts from the situation a visitor is in, not from the list of services the bureau offers.",
+   "The existing site does not show the care that goes into the work. I rebuilt the journey from a visitor’s first question to the moment they get in touch."
+  ],
+  "role": "Research, concept, UX, UI, customer experience and visual identity.",
+  "process": [
+   [
+    "From situation to service",
+    "“Herkent u dit?” opens with three situations people actually recognise: unlabelled boxes in a cellar, fragile photos that are requested more and more, a move where not everything needs keeping. Each one leads straight to the right service. The services themselves are grouped as advice, execution and knowledge."
+   ],
+   [
+    "Trust before contact",
+    "Six steps from first conversation to aftercare, an Archiefscan of three questions, team profiles filed as tabs on folders, and a short FAQ about costs and confidentiality. The contact form asks what kind of archive it is, so the first reply can already be specific."
+   ]
+  ],
+  "outcome": [
+   [
+    "Status",
+    "Concept preview, kept out of search engines. Some copy and photos are still placeholders. If it goes online, it becomes a proper paid project."
+   ]
+  ],
+  "links": [
+   [
+    "Open the concept site",
+    "https://the-archivist-concept.netlify.app"
+   ]
+  ],
+  "visuals": [
+   {
+    "img": "archivist-14.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "Header and hero of the concept, from the pitch deck"
+   },
+   {
+    "img": "archivist-15.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "“Herkent u dit?”: situations first, then the cases"
+   },
+   {
+    "img": "archivist-17.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "Archiefscan: three questions before contact"
+   },
+   {
+    "img": "archivist-19.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "Nine pages, one whole: the full site map"
+   }
+  ],
+  "flavour": {
+   "bg": "#1F2B45",
+   "hi": "#2E3C5C",
+   "lo": "#141C2E",
+   "ink": "#F2EEE3"
+  }
+ },
+ {
+  "slug": "nour",
+  "title": "Nour",
+  "year": "2026",
+  "type": "Personal project",
+  "tags": [
+   "UX/UI"
+  ],
+  "result": "A live web app, installable on the phone. Indonesian and Turkish are next.",
+  "summary": "A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.",
+  "cover": {
+   "img": "nour-hero.webp",
+   "video": null,
+   "ratio": "1400/788"
+  },
+  "problem": [
+   "Most language apps teach isolated sentences. I wanted grammar and vocabulary in depth, like a real course, and someone to practise with."
+  ],
+  "role": "Concept, design and build. Shared as an installable app with friends and family.",
+  "process": [
+   [
+    "What it does",
+    "Lessons built from real course books, a level system, and a league so friends and family can compete. Nour, the AI conversation partner, answers in Arabic, corrects you and suggests replies when you’re stuck."
+   ]
+  ],
+  "outcome": [
+   [
+    "What’s next",
+    "Indonesian and Turkish, each with its own conversation partner. The app will get a name that isn’t tied to one language."
+   ]
+  ],
+  "links": [
+   [
+    "Open the live app",
+    "https://nour-arabisch.netlify.app"
+   ]
+  ],
+  "visuals": [
+   {
+    "img": "nour-hero.webp",
+    "video": null,
+    "ratio": "1400/788",
+    "cap": "Home, Praten and Woorden, screens from the live app"
+   },
+   {
+    "img": "nour-les1.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Chapter 1: letters first, then words, drills and a chat with Nour"
+   },
+   {
+    "img": "nour-liga.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Liga: learn together with family and friends"
+   },
+   {
+    "img": "nour-home.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Home: today’s lesson, a one-minute option and the daily task"
+   },
+   {
+    "img": "nour-praten.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Praten: pick a dialect, a level and a situation"
+   },
+   {
+    "img": "nour-lezen.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Lezen: short texts, a Quran route and a listening mode"
+   }
+  ],
+  "flavour": {
+   "bg": "#F2B5C9",
+   "hi": "#FFDBE7",
+   "lo": "#CF8AA3",
+   "ink": "#4B1D2D"
+  }
+ },
+ {
+  "slug": "motion",
+  "title": "Motion work",
+  "year": "2026",
+  "type": "Motion design",
+  "tags": [
+   "Motion",
+   "Video"
+  ],
+  "result": "Two explainers, a hand-animated UI piece and four frame-by-frame name animations.",
+  "summary": "Explainers, UI animation and hand-drawn type, mostly made in After Effects.",
+  "cover": {
+   "img": "motion-names.webp",
+   "video": "motion-names.mp4",
+   "ratio": "960/540"
+  },
+  "problem": [
+   "Most of what I design ends up moving. These are the pieces where the motion is the work."
+  ],
+  "role": "Concept, design, animation and edit.",
+  "process": [
+   [
+    "Explainers",
+    "Two 2D explainers: one about Figma, one that breaks laser hair removal down into something simple. Short sentences on screen, one idea per shot."
+   ],
+   [
+    "UI, reverse-engineered",
+    "Apple’s UI rebuilt in motion. Every bubble, tail and notification is built and animated by hand in After Effects."
+   ],
+   [
+    "Type",
+    "Name animations, drawn frame by frame in Adobe Animate."
+   ]
+  ],
+  "outcome": [],
+  "links": [],
+  "visuals": [
+   {
+    "img": "motion-figma.webp",
+    "video": "motion-figma.mp4",
+    "ratio": "800/600",
+    "cap": "Explainer about Figma, After Effects"
+   },
+   {
+    "img": "motion-ui.webp",
+    "video": "motion-ui.mp4",
+    "ratio": "720/720",
+    "cap": "Apple’s UI, animated by hand"
+   },
+   {
+    "img": "motion-laser.webp",
+    "video": "motion-laser.mp4",
+    "ratio": "800/600",
+    "cap": "Explainer about laser hair removal"
+   },
+   {
+    "img": "motion-names.webp",
+    "video": "motion-names.mp4",
+    "ratio": "960/540",
+    "cap": "Name animations, drawn frame by frame in Adobe Animate"
+   }
+  ],
+  "flavour": {
+   "bg": "#FFD23F",
+   "hi": "#FFE48A",
+   "lo": "#D9A900",
+   "ink": "#4B1D2D"
+  }
+ },
+ {
+  "slug": "blender",
+  "title": "3D in Blender",
+  "year": "2026",
+  "type": "3D and product renders",
+  "tags": [
+   "Photography",
+   "3D"
+  ],
+  "result": "Product renders for Bare Cosmetics and a wall of TVs for Lunchbreak.",
+  "summary": "Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.",
+  "cover": {
+   "img": "blender-bare.webp",
+   "video": null,
+   "ratio": "933/1200"
+  },
+  "problem": [
+   "When a photo shoot is too expensive or impossible, I build the scene in 3D instead."
+  ],
+  "role": "Modelling, materials, lighting and render.",
+  "process": [
+   [
+    "Lunchbreak",
+    "A wall of retro TVs built in Blender, with live footage composited into the scene."
+   ],
+   [
+    "Bare Cosmetics",
+    "A product photo for a shampoo brand, made entirely in Blender. The bottle base comes from a Sketchfab model; the labels, materials, lighting and set are mine."
+   ]
+  ],
+  "outcome": [],
+  "links": [],
+  "visuals": [
+   {
+    "img": "blender-tvwall.webp",
+    "video": "blender-tvwall.mp4",
+    "ratio": "800/600",
+    "cap": "Lunchbreak: a wall of retro TVs, built in Blender"
+   },
+   {
+    "img": "blender-bare.webp",
+    "video": null,
+    "ratio": "933/1200",
+    "cap": "Bare Cosmetics, shampoo and conditioner"
+   },
+   {
+    "img": "blender-bare-duo.webp",
+    "video": null,
+    "ratio": "710/1000",
+    "cap": "Bare Cosmetics, studio version"
+   }
+  ],
+  "flavour": {
+   "bg": "#3D4F3A",
+   "hi": "#4F6449",
+   "lo": "#2A3828",
+   "ink": "#F2EEE3"
+  }
+ },
+ {
+  "slug": "automatte",
+  "title": "AutoMatte",
+  "year": "2026",
+  "type": "Tool in progress",
+  "tags": [
+   "Motion",
+   "UX/UI"
+  ],
+  "result": "A working black-and-white matte, clean around the hair. Still in progress.",
+  "summary": "Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.",
+  "cover": {
+   "img": "automatte-matte.webp",
+   "video": "automatte-matte.mp4",
+   "ratio": "360/640"
+  },
+  "problem": [
+   "A matte is faster to work with than a transparent export, so the tool gives you exactly that and nothing else."
+  ],
+  "role": "Concept and interface design.",
+  "process": [
+   [
+    "Interface",
+    "Built in the same hardware family as huh.: light grey body, black screen, one big knob."
+   ]
+  ],
+  "outcome": [
+   [
+    "Next",
+    "Choosing the subject or the background before the matte is made."
+   ]
+  ],
+  "links": [],
+  "visuals": [
+   {
+    "img": "automatte-matte.webp",
+    "video": "automatte-matte.mp4",
+    "ratio": "360/640",
+    "cap": "Matte output: black and white, ready to use as a track matte"
+   }
+  ],
+  "flavour": {
+   "bg": "#E9E7E2",
+   "hi": "#FFFFFF",
+   "lo": "#C7C3BA",
+   "ink": "#0A0A0A"
+  }
+ },
+ {
+  "slug": "huh",
+  "title": "huh.",
+  "year": "2026",
+  "type": "Tool in progress",
+  "tags": [
+   "Motion",
+   "UX/UI"
+  ],
+  "result": "In development: glitch transitions work, more transition types are planned.",
+  "summary": "An After Effects panel for glitch transitions and text animation presets, made for my own motion work.",
+  "cover": {
+   "img": "huh-ae.webp",
+   "video": "huh-ae.mp4",
+   "ratio": "1000/690"
+  },
+  "problem": [
+   "I kept rebuilding the same glitch transitions by hand. So I started a plugin that does them, and turns text animations I like into presets."
+  ],
+  "role": "Concept, interface design, transition and preset design.",
+  "process": [
+   [
+    "Interface",
+    "The panel looks like a piece of hardware: a small screen, keycaps and one big knob. Soft, tactile, and quick to read while you’re deep in a timeline."
+   ]
+  ],
+  "outcome": [
+   [
+    "Status",
+    "In development. More transition types beyond glitch are planned."
+   ]
+  ],
+  "links": [],
+  "visuals": [
+   {
+    "img": "huh-ae.webp",
+    "video": "huh-ae.mp4",
+    "ratio": "1000/690",
+    "cap": "The panel docked in After Effects"
+   },
+   {
+    "img": "huh-panel.webp",
+    "video": "huh-panel.mp4",
+    "ratio": "330/590",
+    "cap": "Panel interface: screen, keycaps, one big knob"
+   },
+   {
+    "img": "huh-screen.webp",
+    "video": null,
+    "ratio": "330/590",
+    "cap": "The screen tells you what each key just did"
+   }
+  ],
+  "flavour": {
+   "bg": "#FF9F1C",
+   "hi": "#FFC14A",
+   "lo": "#D97E00",
+   "ink": "#4B1D2D"
+  }
+ }
 ];
-const CATS=['All','Branding','Graphic Design','UI/UX','Motion Design','3D','Art Direction'];
-const LAB=[
- {id:'toy',n:'EXP_00 pixel_type',st:'Live',d:'Built for this OS',t:'Pixel type',p:'A small type machine: write something, choose the resolution, and it gets rebuilt from pixels. A few of them come out pink. That part is not up to you.'},
- {id:'rectify',n:'rectify.jsx',st:'Tool',d:'After Effects panel',t:'Rectify',p:'A ScriptUI panel for After Effects that builds and animates rounded rectangles, because I got tired of doing it by hand.'},
- {id:'editor',n:'claude_editor.panel',st:'Prototype',d:'Premiere Pro panel',t:'Claude Editor',p:'A panel inside Premiere Pro where I can talk to an AI while editing: rough cuts, removing the “uhm”s, subtitles, cutting on the beat.'},
- {id:'server',n:'home_server.plan',st:'Plan',d:'Old laptop, new job',t:'Home server',p:'Turning an old spare laptop into a small server at home that runs my own AI chatbot locally.'},
- {id:'parking',n:'parking.idea',st:'Idea',d:'App idea',t:'Accessible parking',p:'An app idea for finding disabled and accessible parking spots in the city. Still at the stage of naming it and looking at what already exists.'}
-];
-const by=Object.fromEntries(P.map(p=>[p.s,p]));
-window.JHAZ={P,LAB};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile=()=>matchMedia('(max-width: 900px)').matches;
-/* desk size in CSS px, independent of screen zoom on large displays */
-const deskSize=()=>({width:desk.clientWidth,height:desk.clientHeight});
-const zoomF=()=>{const r=desk.getBoundingClientRect().width;return r&&desk.clientWidth?r/desk.clientWidth:1};
-/* a plate is one media slot: [caption, crop word, tone, ratio, variant, image src?, video src?]. Video uses the image as poster. */
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const plate=(a,thumb)=>a[6]&&!thumb?`<div class="plate img" style="--r:${a[3]}"><video src="${esc(a[6])}"${a[5]?` poster="${esc(a[5])}"`:''} muted loop playsinline ${RM?'controls preload="none"':'autoplay preload="metadata"'} aria-label="${esc(a[0])}"></video></div>`
- :a[5]?`<div class="plate img" style="--r:${a[3]}"><img src="${esc(a[5])}" alt="${esc(a[0])}" loading="lazy" decoding="async"></div>`
- :`<div class="plate" data-t="${a[2]}" data-v="${a[4]}" style="--r:${a[3]}"><b aria-hidden="true" data-w="${esc(a[1])}"></b><small>Placeholder: ${esc(a[0])}</small></div>`;
-/* a broken image or video becomes a labelled slot instead of a browser error icon */
-document.addEventListener('error',e=>{const m=e.target;if(!(m instanceof HTMLImageElement||m instanceof HTMLVideoElement))return;const box=m.closest('.plate');if(!box)return;
-  box.classList.remove('img');box.dataset.t='l';box.innerHTML=`<small>Couldn’t load: ${esc(m.getAttribute('alt')||m.getAttribute('aria-label')||'media')}</small>`},true);
-const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 
-/* ================= pixel art ================= */
-const pxSvg=(m,col,s=1)=>{const h=m.length,w=m[0].length;let r='';m.forEach((row,y)=>[...row].forEach((c,x)=>{if(col[c])r+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${col[c]}"/>`}));return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
-const IC={
- work:["............",".####.......","#....#......","#.....######","############","#..........#","#..........#","#..........#","#.......rr.#","#.......rr.#","#..........#","############"],
- about:["############","#..........#","#..##......#","#.####.###.#","#.####.....#","#..##..##..#","#.####.....#","#.####..rr.#","#..........#","############"],
- lab:["...######...","....#..#....","....#..#....","....#..#....","...#....#...","..#......#..",".#..rrrr..#.","#..rrrrrr..#","#.rrrrrrrr.#","############"],
- contact:["############","##........##","#.#......#.#","#..#....#..#","#...#..#...#","#....##....#","#..........#","#.......rr.#","#.......rr.#","############"],
- readme:["#########...","#.......##..","#.......#.#.","#.......####","#.#####....#","#..........#","#.#######..#","#..........#","#.####...rr#","############"],
- trash:["....####....","############",".#........#.",".#.#.#.#..#.",".#.#.#.#..#.",".#.#.#.#..#.",".#.#.#.#..#.",".#......rr#.",".#......rr#.","..########.."]
+/* How wide each project sits on the shelf (12 columns on desktop).
+   span = columns, start = first column (optional), cw = width of the cover inside the panel. */
+const SHELF = {
+  'jouz-studio':   {span:12, cw:'78%'},
+  'doekoe':        {span:5,  cw:'88%'},
+  'the-archivist': {span:7},
+  'nour':          {span:7},
+  'motion':        {span:5},
+  'blender':       {span:4,  cw:'78%'},
+  'automatte':     {span:3,  cw:'72%'},
+  'huh':           {span:5, m:2}
 };
-const icon=(k,c='#E9E2D2')=>pxSvg(IC[k],{'#':c,'r':'#B65C3D'});
-const APPS=[
- {id:'work',n:'WORK.EXE',d:'Selected projects, eight files',w:980,h:620},
- {id:'about',n:'ABOUT.EXE',d:'System profile of the owner',w:760,h:620},
- {id:'lab',n:'LAB.EXE',d:'Experiments and loose ends',w:840,h:580},
- {id:'contact',n:'CONTACT.EXE',d:'Open a channel',w:560,h:640},
- {id:'readme',n:'README.TXT',d:'What this is and how it works',w:460,h:440},
- {id:'trash',n:'TRASH',d:'Probably nothing',w:380,h:300}
-];
-const appBy=Object.fromEntries(APPS.map(a=>[a.id,a]));
+</script>
+<script>
+(function(){
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function m(n){ return (window.MEDIA && MEDIA[n]) || ('media/' + n) }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
+  function ratio(r){ var a = r.split('/'); return a[0] / a[1] }
+  function and(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] }
+  function vars(f){ return '--b:' + f.bg + ';--h:' + f.hi + ';--l:' + f.lo + ';--k:' + f.ink }
 
-/* custom cursors (fine pointers only) */
-if(matchMedia('(hover: hover) and (pointer: fine)').matches){
-  const arrow=["#..........","##.........","#w#........","#ww#.......","#www#......","#wwww#.....","#wwwww#....","#wwwwww#...","#wwwwwww#..","#wwwwwwww#.","#wwwww####.","#ww#ww#....","#w#.#ww#...","##..#ww#...","#....#ww#..",".....###..."];
-  const move=["....#....","...###...","....#....","....#....","#..###..#","#########","#..###..#","....#....","....#....","...###...","....#...."];
-  const u=(svg,x,y)=>`url("data:image/svg+xml,${encodeURIComponent(svg)}") ${x} ${y}, auto`;
-  const st=document.documentElement.style;
-  st.setProperty('--c-def',u(pxSvg(arrow,{'#':'#1D211B','w':'#E9E2D2'},2),0,0));
-  st.setProperty('--c-ptr',u(pxSvg(arrow,{'#':'#1D211B','w':'#B65C3D'},2),0,0));
-  st.setProperty('--c-move',u(pxSvg(move,{'#':'#1D211B'},3),13,13));
-  const s=document.createElement('style');
-  s.textContent='body{cursor:var(--c-def)}button,a,.file,label{cursor:var(--c-ptr)}.tb{cursor:var(--c-move)}.tb button{cursor:var(--c-ptr)}input[type=text],input[type=email],textarea{cursor:text}';
-  document.head.appendChild(s);
-}
+  /* ---------- the shelf ---------- */
+  var shelf = document.getElementById('shelf');
+  shelf.innerHTML = PROJECTS.map(function(p, i){
+    var s = SHELF[p.slug] || {span: 6};
+    var st = '--span:' + s.span + (s.start ? ';--start:' + s.start : '') + (s.m || s.span === 12 ? ';--span-m:2' : '');
+    return '<li style="' + st + '"><a class="flav rv" href="#work/' + p.slug + '" data-open="' + p.slug + '" style="' + vars(p.flavour) + ';--i:' + (i % 2) + '"' + (p.cover.video ? ' data-clip="' + m(p.cover.video) + '"' : '') + '>' +
+      '<span class="pic"><span class="cover" style="--r:' + p.cover.ratio + (s.cw ? ';--cw:' + s.cw : '') + '"><img src="' + m(p.cover.img) + '" alt="" loading="' + (i < 1 ? 'eager' : 'lazy') + '" decoding="async"></span></span>' +
+      '<span class="txt"><h3>' + esc(p.title) + '</h3><span class="res">' + esc(p.result) + '</span>' +
+      '<span class="meta">' + (p.placeholder ? 'Placeholder project. ' : '') + esc(and(p.tags)) + ', ' + esc(p.year) + '</span></span></a></li>';
+  }).join('');
 
-/* ================= system voice ================= */
-const said=new Set();let lastSay=0,queue=[];
-const say=(msg,key)=>{if(key){if(said.has(key))return;said.add(key)}queue.push(msg);pump()};
-function pump(){if(!queue.length)return;const gap=Date.now()-lastSay;if(gap<5000){setTimeout(pump,5000-gap);return}
-  lastSay=Date.now();const el=document.createElement('div');el.className='toast';el.textContent=queue.shift();$('#toasts').appendChild(el);
-  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),300)},4200)}
+  /* hover plays the cover clip (mouse only, never with reduced motion) */
+  if(FINE && !RM){
+    [].forEach.call(document.querySelectorAll('.flav[data-clip]'), function(b){
+      var v;
+      b.addEventListener('mouseenter', function(){
+        if(!v){ v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.src = b.dataset.clip; v.setAttribute('aria-hidden','true'); b.querySelector('.cover').appendChild(v) }
+        var pr = v.play(); if(pr && pr.then) pr.then(function(){ b.classList.add('playing') }).catch(function(){});
+      });
+      b.addEventListener('mouseleave', function(){ if(v){ v.pause(); b.classList.remove('playing') } });
+    });
+  }
 
-/* ================= window manager ================= */
-const wins={};let z=10,cascade=0;const opened=new Set();
-const desk=$('#desk'),layer=$('#wins');
-function bodyFor(id){
-  if(id==='work')return workBody();
-  if(id==='about')return aboutBody();
-  if(id==='lab')return labBody();
-  if(id==='contact')return contactBody();
-  if(id==='readme')return `<div class="txt"><h2>Hello. This is my computer.</h2><p>JHAZ OS is my portfolio. The OS is just the frame. The work lives in WORK.EXE: open a file and it reads like a magazine page.</p><p>Click an icon to open it. Drag a window by its top bar, or focus the bar and use the arrow keys. <kbd>Esc</kbd> closes the window in front.</p><p>A few things in here are hidden. They don't do much. They do something.</p><button class="btn red" type="button" data-open="work">Open WORK.EXE</button></div>`;
-  if(id==='trash')return `<div class="txt"><h2>0 items</h2><p>Nothing gets deleted on this machine. Old ideas go to the lab.</p><button class="btn" type="button" data-open="lab">Open LAB.EXE</button></div>`;
-  if(id==='case')return '<div class="case" id="caseBody"></div>';
-}
-function open(id,opt={}){
-  if(wins[id]){const w=wins[id];w.el.hidden=false;front(id);if(opt.after)opt.after(w.el);return w.el}
-  const a=appBy[id]||{n:opt.title||id,w:1100,h:760};
-  const el=document.createElement('section');
-  el.className='win opening';el.id='w-'+id;el.tabIndex=-1;
-  el.setAttribute('role','dialog');el.setAttribute('aria-label',a.n);
-  el.innerHTML=`<header class="tb" tabindex="0" aria-label="${esc(a.n)}: drag or use arrow keys to move"><span class="tab">${esc(a.n)}</span><span class="sub">${esc(opt.sub||a.d||'')}</span><div class="ctl"><button type="button" data-a="min" aria-label="Minimise">_</button><button type="button" data-a="max" aria-label="Maximise">□</button><button type="button" data-a="close" aria-label="Close ${esc(a.n)}">×</button></div></header><div class="wb">${bodyFor(id)}</div>`;
-  const R=deskSize();
-  const w=Math.min(a.w,R.width-176),h=Math.min(a.h,R.height-32);
-  const n=cascade++%6;
-  el.style.width=w+'px';el.style.height=h+'px';
-  el.style.left=Math.max(16,Math.min(152+n*32,R.width-w-16))+'px';
-  el.style.top=Math.max(12,Math.min(16+n*28,R.height-h-12))+'px';
-  if(opt.max)el.classList.add('max');
-  layer.appendChild(el);
-  wins[id]={el,n:a.n};
-  el.addEventListener('animationend',()=>el.classList.remove('opening'),{once:true});
-  el.addEventListener('pointerdown',()=>front(id));
-  el.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.a==='close')close(id);if(b.dataset.a==='min')minimise(id);if(b.dataset.a==='max')el.classList.toggle('max')});
-  drag(el,id);
-  if(id==='work')initWork(el);if(id==='lab')initLab(el);if(id==='contact')initContact(el);
-  front(id);
-  opened.add(id);if(id==='work'||id==='about'||id==='contact')mark(id);renderRoute();
-  if(['work','about','lab','contact'].every(x=>opened.has(x)))say('That’s every app. Well, almost.','all');
-  if(id==='trash')say('This wasn’t supposed to be public.','trash');
-  if(opt.after)opt.after(el);
-  syncHash();
-  return el;
-}
-function front(id){const w=wins[id];if(!w)return;w.el.style.zIndex=++z;$$('.win').forEach(x=>x.classList.toggle('top',x===w.el));
-  if(!w.el.contains(document.activeElement))w.el.focus({preventScroll:true});renderProcs();syncHash()}
-function minimise(id){const w=wins[id];if(!w)return;w.el.hidden=true;const t=topVisible();if(t)front(t);else{renderProcs();syncHash()}}
-function close(id){const w=wins[id];if(!w)return;delete wins[id];
-  const done=()=>{w.el.remove();renderRoute();const t=topVisible();if(t)front(t);else{renderProcs();(mobile()?$('#launch'):$('#icons'))?.querySelector('button')?.focus()}};
-  if(reduce){done()}else{w.el.classList.add('closing');setTimeout(done,200)}
-  syncHash()}
-const topVisible=()=>Object.keys(wins).filter(k=>!wins[k].el.hidden).sort((a,b)=>wins[b].el.style.zIndex-wins[a].el.style.zIndex)[0];
-function renderProcs(){const t=topVisible();
-  $('#procs').innerHTML=Object.keys(wins).map(k=>`<button type="button" data-p="${k}" aria-pressed="${!wins[k].el.hidden}" class="${k===t?'top':''}">${esc(wins[k].n)}</button>`).join('');
-  const c=Object.keys(wins).length;$('#cnt').textContent=c+' open'}
-$('#procs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.p,w=wins[id];
-  if(w.el.hidden){w.el.hidden=false;front(id)}else if(id===topVisible())minimise(id);else front(id)});
-function drag(el,id){const tb=el.querySelector('.tb');let sx,sy,ox,oy,on=false;
-  tb.addEventListener('pointerdown',e=>{if(mobile()||e.target.closest('button')||el.classList.contains('max'))return;on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;tb.setPointerCapture(e.pointerId)});
-  tb.addEventListener('pointermove',e=>{if(!on)return;{const z=zoomF();place(el,ox+(e.clientX-sx)/z,oy+(e.clientY-sy)/z)}});
-  const end=()=>on=false;tb.addEventListener('pointerup',end);tb.addEventListener('pointercancel',end);
-  tb.addEventListener('dblclick',e=>{if(!e.target.closest('button')&&!mobile())el.classList.toggle('max')});
-  tb.addEventListener('keydown',e=>{const d={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(!d||mobile())return;e.preventDefault();el.classList.remove('max');place(el,el.offsetLeft+d[0],el.offsetTop+d[1])})}
-function place(el,x,y){const R=deskSize();el.style.left=Math.max(-el.offsetWidth+120,Math.min(x,R.width-120))+'px';el.style.top=Math.max(0,Math.min(y,R.height-36))+'px'}
-addEventListener('keydown',e=>{if(e.key!=='Escape'||!$('#os').classList.contains('on'))return;const f=e.target.closest&&e.target.closest('input,textarea');if(f&&f.value.trim()){f.blur();return}const t=topVisible();if(t){e.preventDefault();close(t)}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();go(b.dataset.open)}});
+  /* ---------- the juice box: fills as you scroll, squashes when you tap it ---------- */
+  var heroBox = document.getElementById('heroBox'), sipBox = document.getElementById('sipBox'), hero = document.getElementById('hero'),
+      tilt = document.getElementById('tilt'), stage = document.getElementById('stage'), tap = 0, shown = -1, intro = RM ? 12 : 0;
+  function setFill(){
+    var p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .7)));
+    var f = RM ? 12 : Math.max(intro, tap, Math.round(p * 12));
+    if(f !== shown){ shown = f; heroBox.style.setProperty('--f', f); hero.style.setProperty('--f', f) }
+    var d = document.documentElement.scrollHeight - innerHeight;
+    sipBox.style.setProperty('--f', d > 0 ? Math.round(Math.min(1, scrollY / d) * 12) : 0);
+  }
+  if(!RM){ var iv = setInterval(function(){ intro++; setFill(); if(intro >= 3) clearInterval(iv) }, 140) }
+  function squash(el){ el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit') }
+  tilt.addEventListener('click', function(){
+    if(RM) return;
+    tap = tap >= 12 ? 0 : Math.min(12, Math.max(tap, shown) + 3); intro = 0;
+    squash(heroBox); setFill();
+  });
+  /* pointer tilt with a little lag, so it feels like an object, not a cursor */
+  if(FINE && !RM){
+    var tx = 0, ty = 0, cx = 0, cy = 0, run = false;
+    function loop(){
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      tilt.style.setProperty('--ry', (cx * 12).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-cy * 9).toFixed(2) + 'deg');
+      stage.style.setProperty('--px', (-cx * 10).toFixed(1) + 'px'); stage.style.setProperty('--py', (-cy * 10).toFixed(1) + 'px');
+      if(Math.abs(tx - cx) + Math.abs(ty - cy) > .002) requestAnimationFrame(loop); else run = false;
+    }
+    hero.addEventListener('pointermove', function(e){
+      var r = stage.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 1.2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 1.2)));
+      if(!run){ run = true; requestAnimationFrame(loop) }
+    });
+    hero.addEventListener('pointerleave', function(){ tx = ty = 0; if(!run){ run = true; requestAnimationFrame(loop) } });
+  }
+  document.getElementById('sip').addEventListener('click', function(){ squash(sipBox); scrollTo({top: 0, behavior: RM ? 'auto' : 'smooth'}) });
 
-/* ---------- history: every app and file has its own URL; Back / Forward walk through them ---------- */
-const hashOf=id=>id==='case'?(wins.case&&wins.case.slug?'p-'+wins.case.slug:''):id;
-/* user navigation: adds a history entry, the hashchange handler does the opening */
-function go(id){if(location.hash==='#'+id)route();else location.hash=id}
-const goCase=s=>go('p-'+s);
-/* keep the address in step with the window in front, without adding history */
-function syncHash(){const t=topVisible(),h=t?hashOf(t):'';
-  if(location.hash.slice(1)!==h)history.replaceState(null,'',h?'#'+h:location.pathname+location.search);
-  syncTitle(t)}
-const BASE_TITLE='JHAZ OS — Portfolio of Jhaz, graphic designer from Rotterdam';
-const metaD=document.querySelector('meta[name=description]'),BASE_DESC=metaD.content;
-function syncTitle(t){const p=t==='case'&&wins.case?by[wins.case.slug]:null;
-  document.title=p?p.t+' — '+p.k+' — JHAZ OS':(t&&appBy[t]?appBy[t].n+' — JHAZ OS':BASE_TITLE);
-  metaD.content=p?p.short:BASE_DESC}
-function route(){const h=location.hash.slice(1);
-  if(h.startsWith('p-')&&by[h.slice(2)])openCase(h.slice(2));
-  else if(appBy[h]){if(topVisible()==='case')close('case');open(h)}
-  else if(!h&&wins.case)close('case');
-  else if(h&&!appBy[h]&&!h.startsWith('p-')){history.replaceState(null,'',location.pathname+location.search);if(!topVisible()&&!mobile())open('work')}
-  else if(h.startsWith('p-')){history.replaceState(null,'',location.pathname+location.search);say('That file doesn’t exist (anymore). Here is everything that does.');open('work')}}
-addEventListener('hashchange',route);
+  /* header: mark the section you are in */
+  var links = [].slice.call(document.querySelectorAll('.top nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')) });
+  function current(){
+    var y = innerHeight * .4, on = -1;
+    secs.forEach(function(s, i){ var r = s.getBoundingClientRect(); if(r.top < y && r.bottom > y) on = i });
+    links.forEach(function(a, i){ if(i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') });
+  }
+  var ticking = false;
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ setFill(); current(); ticking = false }) } }, {passive: true});
+  addEventListener('resize', setFill); setFill(); current();
 
-/* ================= WORK.EXE ================= */
-function workBody(){return `<div class="ex">
-<nav class="ex-side" aria-label="Categories">${CATS.map((c,i)=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${i===0}"><span>${esc(c)}</span><span>${c==='All'?P.length:P.filter(p=>p.c.includes(c)).length}</span></button>`).join('')}</nav>
-<div class="ex-main"><p class="ex-path" id="path">C:/JHAZ/WORK/ALL</p><ul class="ex-grid" id="grid" aria-label="Project files"></ul></div>
-<aside class="ex-det" id="det" aria-live="polite"></aside></div>`}
-function initWork(el){let cat='All',sel=P[0].s;
-  const grid=$('#grid',el),det=$('#det',el);
-  const draw=()=>{const list=P.filter(p=>cat==='All'||p.c.includes(cat));
-    if(!list.find(p=>p.s===sel))sel=list[0]?.s;
-    $('#path',el).textContent='C:/JHAZ/WORK/'+cat.toUpperCase().replace(/\s|\//g,'_')+'  '+list.length+' file'+(list.length===1?'':'s')+'.';
-    grid.innerHTML=list.length?list.map(p=>`<li><button type="button" class="file" data-s="${p.s}" aria-current="${p.s===sel}">${plate(Object.assign([...p.pl[0]],{3:'4/3'}),1)}<span class="fn">${esc(p.f)}</span><span class="ty">${esc(p.k)}, ${esc(p.y)}</span></button></li>`).join(''):`<li class="ex-path">Nothing filed here yet.</li>`;
-    drawDet()};
-  const drawDet=()=>{const p=by[sel];
-    det.innerHTML=p?`${plate(p.pl[1],1)}<h2>${esc(p.t)}</h2><p>${esc(p.short)}</p><dl><dt>Type</dt><dd>${esc(p.k)}</dd><dt>Year</dt><dd>${esc(p.y)}</dd><dt>Filed under</dt><dd>${esc(p.c.join(', '))}</dd></dl><button type="button" class="btn red" data-case="${p.s}">Open file</button>${acts(p,1)}<span class="tip">Point at a file to preview it. Click to open.</span>`:''};
-  draw();
-  el.querySelector('.ex-side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$$('.ex-side button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-  grid.addEventListener('click',e=>{const b=e.target.closest('.file');if(b)goCase(b.dataset.s)});
-  const pre=e=>{const b=e.target.closest('.file');if(!b||b.dataset.s===sel)return;sel=b.dataset.s;$$('.file',grid).forEach(f=>f.setAttribute('aria-current',f===b));drawDet()};
-  grid.addEventListener('pointerover',pre);grid.addEventListener('focusin',pre);
-  det.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)goCase(b.dataset.case)});
-}
-/* case viewer */
-function openCase(s){const p=by[s];if(!p)return;mark('case');
-  const el=open('case',{title:p.f,sub:p.t,max:true});
-  wins.case.slug=s;wins.case.n=p.f;
-  el.querySelector('.tab').textContent=p.f;el.querySelector('.sub').textContent=p.t+', '+p.k;el.setAttribute('aria-label',p.t);
-  const i=P.indexOf(p),nx=P[(i+1)%P.length],pv=P[(i-1+P.length)%P.length],[a,b,c]=p.pl;
-  $('#caseBody').innerHTML=`<article class="cin" aria-labelledby="ct-h">
-<header class="cg"><h2 id="ct-h">${esc(p.t)}</h2>
-<dl><dt>Type</dt><dd>${esc(p.k)}</dd><dt>Year</dt><dd>${esc(p.y)}</dd><dt>Role</dt><dd>${esc(p.role)}</dd><dt>Fields</dt><dd>${esc(p.c.join(', '))}</dd></dl>
-<p class="lede">${esc(p.lede)}</p>${acts(p)}</header>
-<div class="full">${plate(a)}</div>
-<section class="blk cg"><h3>${esc(p.sec[0][0])}</h3><p>${esc(p.sec[0][1])}</p></section>
-<div class="pair cg"><figure class="a">${plate(b)}<figcaption>${esc(b[0])}</figcaption></figure><figure class="b">${plate(c)}<figcaption>${esc(c[0])}</figcaption></figure></div>
-${p.sec.slice(1).map(x=>`<section class="blk cg"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></section>`).join('')}
-${p.pl.length>3?`<div class="gal">${p.pl.slice(3).map(g=>`<figure>${plate(g)}<figcaption>${esc(g[0])}</figcaption></figure>`).join('')}</div>`:''}
-</article>
-${nextBlock()}<nav class="cnav" aria-label="More files"><button type="button" data-case="${pv.s}"><span>Previous file</span><b>${esc(pv.t)}</b></button><button type="button" data-case="${nx.s}"><span>Next file</span><b>${esc(nx.t)}</b></button></nav>`;
-  el.querySelector('.wb').scrollTop=0;
-  if(!el.dataset.bound){el.dataset.bound=1;el.addEventListener('click',e=>{const b=e.target.closest('.cnav [data-case]');if(b)goCase(b.dataset.case)})}
-  syncHash();renderProcs();
-  say('Someone is reading my files.','case');
-}
+  /* ---------- case study ---------- */
+  var dlg = document.getElementById('case'), lastFocus = null, vio = null;
+  function fig(v){
+    var r = ratio(v.ratio), cls = r >= 1.7 ? 'w' : r > .85 ? '' : r > .5 ? 'p' : 'ph';
+    var el = v.video
+      ? '<video src="' + m(v.video) + '" poster="' + m(v.img) + '" muted loop playsinline preload="none" ' + (RM ? 'controls' : 'data-auto') + ' aria-label="' + esc(v.cap) + '"></video>'
+      : '<img src="' + m(v.img) + '" alt="' + esc(v.cap) + '" loading="lazy" decoding="async">';
+    return '<figure class="' + cls + '"><div class="v" style="--r:' + v.ratio + '">' + el + '</div><figcaption>' + esc(v.cap) + '</figcaption></figure>';
+  }
+  function open(slug, push, from){
+    var i = PROJECTS.findIndex(function(p){ return p.slug === slug }); if(i < 0) return;
+    var p = PROJECTS[i], n = PROJECTS[(i + 1) % PROJECTS.length], hv = p.visuals[0], rest = p.visuals.slice(1), hr = ratio(hv.ratio);
+    var hw = hr < .8 ? '420px' : hr < 1.2 ? '760px' : '1100px';
+    dlg.setAttribute('style', vars(p.flavour));
+    dlg.innerHTML =
+      '<div class="cbar"><button class="close" type="button"><b aria-hidden="true"></b>Close</button></div>' +
+      '<header class="head"><div class="w">' +
+        '<h2 id="case-t" class="st">' + esc(p.title) + '</h2>' +
+        '<p class="sum st" style="--i:1">' + esc(p.summary) + '</p>' +
+        '<p class="facts st" style="--i:2">' + (p.placeholder ? 'Placeholder project. ' : '') + esc(p.type) + ', ' + esc(p.year) + '. ' + esc(and(p.tags)) + '.</p>' +
+        '<div class="heroimg st" style="--i:3"><div class="v" style="--r:' + hv.ratio + ';--hw:' + hw + '">' +
+          (hv.video ? '<video src="' + m(hv.video) + '" poster="' + m(hv.img) + '" muted loop playsinline ' + (RM ? 'controls' : 'autoplay data-auto') + ' aria-label="' + esc(hv.cap) + '"></video>' : '<img src="' + m(hv.img) + '" alt="' + esc(hv.cap) + '">') +
+        '</div></div></div></header>' +
+      '<div class="body"><div class="cols">' +
+        '<section class="st" style="--i:4"><h3>Problem</h3>' + p.problem.map(function(t){ return '<p>' + esc(t) + '</p>' }).join('') + '</section>' +
+        '<section class="st" style="--i:5"><h3>Process</h3>' + p.process.map(function(x){ return '<h4>' + esc(x[0]) + '</h4><p>' + esc(x[1]) + '</p>' }).join('') + '<p class="role">My role: ' + esc(p.role) + '</p></section>' +
+        '<section class="st" style="--i:6"><h3>Outcome</h3><p>' + esc(p.result) + '</p>' + p.outcome.map(function(x){ return '<h4>' + esc(x[0]) + '</h4><p>' + esc(x[1]) + '</p>' }).join('') +
+          p.links.map(function(l){ return '<a class="go" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '<span class="sr"> (opens in a new tab)</span></a>' }).join('') + '</section>' +
+      '</div>' + (rest.length ? '<div class="vis">' + rest.map(fig).join('') + '</div>' : '') + '</div>' +
+      '<button class="go back" type="button" data-close>All work</button>' +
+      '<button class="nextp" type="button" data-open="' + n.slug + '" style="' + vars(n.flavour) + '"><span>Next</span><b>' + esc(n.title) + '</b></button>';
+    if(from){ var r = from.getBoundingClientRect(); dlg.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); dlg.style.setProperty('--oy', (r.top + r.height / 2) + 'px') }
+    if(!dlg.open){ lastFocus = from || document.activeElement; dlg.showModal(); document.body.style.overflow = 'hidden' }
+    else if(!RM){ dlg.style.animation = 'none'; void dlg.offsetWidth; dlg.style.animation = '' }
+    dlg.scrollTop = 0; dlg.querySelector('.close').focus({preventScroll: true});
+    if(push !== false) history.pushState({c: slug}, '', '#work/' + slug);
+    autoplay(dlg);
+  }
+  function close(push){
+    if(!dlg.open) return;
+    function done(){ dlg.classList.remove('out'); dlg.close(); document.body.style.overflow = ''; dlg.innerHTML = ''; if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll: true}) }
+    if(push !== false && location.hash.indexOf('#work/') === 0) history.pushState({}, '', '#work');
+    if(RM) done(); else { dlg.classList.add('out'); setTimeout(done, 260) }
+  }
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('[data-open]'); if(o){ e.preventDefault(); open(o.dataset.open, true, o.closest('.flav')); return }
+    if(e.target.closest('.close,[data-close]')) close();
+  });
+  dlg.addEventListener('cancel', function(e){ e.preventDefault(); close() });
+  function fromHash(){ var h = location.hash.match(/^#work\/([\w-]+)/); if(h) open(h[1], false, document.querySelector('.flav[data-open="' + h[1] + '"]')); else close(false) }
+  addEventListener('popstate', fromHash);
+  if(/^#work\//.test(location.hash)) fromHash();
 
-/* ================= ABOUT.EXE ================= */
-function aboutBody(){const mods=[['Graphic Design','Garment graphics, campaign posts, a research poster.',['jouz-studio','doekoe']],['Branding & Art Direction','A label’s identity and its campaigns, an identity for a pitch, 3D product renders.',['jouz-studio','the-archivist','blender']],['UI/UX Design','Websites, apps and tool interfaces, from research to screens.',['the-archivist','nour','doekoe','huh','automatte']],['Motion Design','Campaign films, explainers, UI animation, and tools that speed up my own motion work.',['motion','jouz-studio','doekoe','huh','automatte']],['Digital Experiences','Things people use: a language app, a site built around a quiz.',['nour','the-archivist']]];
- return `<div class="ab"><div>${plate(['Portrait of Jhaz Muhamad','JH','g','3/4','2','media/jhaz-portrait.webp'])}
-<dl class="spec"><dt>User</dt><dd>Jhaz</dd><dt>Base</dt><dd>Rotterdam, NL</dd><dt>Study</dt><dd>Communication &amp; Multimedia Design</dd><dt>Runs</dt><dd>Jouz Studio, since about 2024</dd><dt>Open to</dt><dd><b class="avail-i">Jobs, internships, freelance</b></dd></dl></div>
-<div><h2>I learned design by having to ship it.</h2>
-<p>A drop needs a wordmark, the wordmark needs a campaign, the campaign needs film, and the film sometimes needs a tool that doesn't exist yet. So I make that too.</p>
-<p>I like work with one clear idea and a lot of care in the details. Type first, then image, and motion only where it means something.</p>
-<h3>Core modules</h3><ul class="mods">${mods.map(([n,d,ps])=>`<li><b>${esc(n)}</b><em>${esc(d)}</em><span>${ps.map(s=>`<a class="lk" href="#p-${s}" data-case="${s}">${esc(by[s].t)}</a>`).join('')}</span></li>`).join('')}</ul>
-<h3>Installed</h3><ul class="chips">${['Figma','After Effects','Illustrator','Premiere Pro','Shopify','Code'].map(t=>`<li>${t}</li>`).join('')}</ul>
-<h3>Running now</h3><p>Studying CMD. Preparing the next Jouz drop. Building huh. and AutoMatte.</p><div class="ab-next"><button class="btn red" type="button" data-open="contact">Open a channel</button><button class="btn" type="button" data-open="work">Back to the work</button></div></div></div>`}
-document.addEventListener('click',e=>{const a=e.target.closest('.lk[data-case]');if(a){e.preventDefault();goCase(a.dataset.case)}});
+  function autoplay(root){
+    if(RM || !('IntersectionObserver' in window)) return;
+    if(vio) vio.disconnect();
+    vio = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if(x.isIntersecting){ if(v.preload === 'none') v.preload = 'auto'; var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}) } else v.pause() }) }, {root: root, threshold: .25});
+    [].forEach.call(root.querySelectorAll('video[data-auto]'), function(v){ vio.observe(v) });
+  }
 
-/* ================= LAB.EXE ================= */
-function labBody(){return `<div class="lab"><ul class="lab-list" aria-label="Experiments">${LAB.map((x,i)=>`<li><button type="button" data-l="${x.id}" aria-pressed="${i===0}"><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button></li>`).join('')}</ul><div class="stage" id="stage"></div></div>`}
-function initLab(el){const stage=$('#stage',el);let stop=null;
-  const show=id=>{if(stop){stop();stop=null}const x=LAB.find(l=>l.id===id);
-    stage.innerHTML=`<span class="st">${esc(x.st)}</span><h2>${esc(x.t)}</h2><p>${esc(x.p)}</p>`+(id==='toy'?`<div class="toy"><canvas id="toy" width="960" height="420" aria-label="Pixel type output"></canvas><div class="tc"><label class="fld"><span>Text</span><input type="text" id="toyT" value="JHAZ" maxlength="14" autocomplete="off"></label><label class="fld"><span>Resolution</span><input type="range" id="toyR" min="6" max="28" value="12"></label><button class="btn" type="button" id="toyS">Shuffle pink</button></div></div>`:plate([x.d+' screenshots',x.t.split(' ')[0].toUpperCase(),'k','16/9','0']));
-    if(id==='toy')stop=toy(stage)};
-  show('toy');
-  el.querySelector('.lab-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('.lab-list button',el).forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.l)});
-}
-function toy(root){const cv=$('#toy',root),ctx=cv.getContext('2d'),ti=$('#toyT',root),ri=$('#toyR',root);let seed=7;
-  const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-  const draw=()=>{const r=+ri.value,W=cv.width,H=cv.height,cw=Math.ceil(W/r),ch=Math.ceil(H/r);
-    const o=document.createElement('canvas');o.width=cw;o.height=ch;const c=o.getContext('2d');
-    c.fillStyle='#F6F2EA';c.textBaseline='middle';c.textAlign='center';
-    const txt=(ti.value||' ').toUpperCase();let fs=ch*.8;c.font=`700 ${fs}px Silkscreen,monospace`;
-    const mw=c.measureText(txt).width;if(mw>cw*.92){fs*=cw*.92/mw;c.font=`700 ${fs}px Silkscreen,monospace`}
-    c.fillText(txt,cw/2,ch/2+fs*.04);
-    const d=c.getImageData(0,0,cw,ch).data;ctx.fillStyle='#1D211B';ctx.fillRect(0,0,W,H);
-    const s0=seed;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const a=d[(y*cw+x)*4+3];if(a>110){ctx.fillStyle=rnd()<.03?'#B65C3D':(rnd()<.05?'#C5A66B':'#E9E2D2');ctx.fillRect(x*r,y*r,r-1,r-1)}}seed=s0};
-  draw();document.fonts?.load('700 40px Silkscreen').then(draw).catch(()=>{});ti.addEventListener('input',()=>{draw();if(ti.value.trim().toLowerCase()==='hello')say('Hello back. Nobody usually types here.','hello')});ri.addEventListener('input',draw);
-  $('#toyS',root).addEventListener('click',()=>{seed=1+Math.floor(Math.random()*1e6);draw()});
-  return ()=>{}}
-
-/* ================= CONTACT.EXE ================= */
-const MAIL='jhazmuhamad@gmail.com';
-function contactBody(){return `<div class="ct"><div><h2>Open a channel<i>.</i></h2><p class="avail-c">Available for jobs, internships and freelance projects. Mail me with what you’re working on.</p></div>
-<div><div class="mail"><a id="mailA" href="mailto:${MAIL}">${MAIL.replace('@','@<wbr>')}</a><button class="btn" type="button" id="copyM">Copy</button></div></div>
-<ul class="soc">${[["https://www.instagram.com/jhzmhd/","Instagram","@jhzmhd"],["https://www.linkedin.com/in/jhaz-muhamad","LinkedIn","Jhaz Muhamad"],["https://www.instagram.com/jouz.studio/","Jouz Studio","@jouz.studio"],["https://www.tiktok.com/@behind.jouz","TikTok","@behind.jouz"]].map(([h,l,u])=>`<li>${ext(h,l)}<span>${u}</span></li>`).join("")}</ul>
-<form class="cf" id="cf" novalidate><label class="fld"><span>Your name</span><input type="text" id="cfN" autocomplete="name"></label><label class="fld"><span>Message</span><textarea id="cfM" placeholder="What are you working on?"></textarea></label>
-<div class="row"><a class="btn red" id="cfGo" href="mailto:${MAIL}">Open in mail app</a><button class="btn" type="button" id="cfC">Copy message</button></div><p class="note" id="cfS">Nothing is sent from this window. Your mail app does that.</p></form></div>`}
-function initContact(el){const n=$('#cfN',el),m=$('#cfM',el),go=$('#cfGo',el),st=$('#cfS',el);
-  const upd=()=>{go.href=`mailto:${MAIL}?subject=${encodeURIComponent('Hello from '+(n.value||'someone'))}&body=${encodeURIComponent(m.value)}`};
-  n.addEventListener('input',upd);m.addEventListener('input',upd);
-  $('#cf',el).addEventListener('submit',e=>e.preventDefault());
-  const copy=async(txt,btn,ok)=>{const o=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent=ok}catch(e){btn.textContent='Select it manually'}setTimeout(()=>btn.textContent=o,1800)};
-  $('#copyM',el).addEventListener('click',e=>copy(MAIL,e.currentTarget,'Copied'));
-  $('#cfC',el).addEventListener('click',e=>{if(!m.value.trim()){st.textContent='Write something first.';m.focus();return}copy(`To: ${MAIL}\nFrom: ${n.value}\n\n${m.value}`,e.currentTarget,'Copied');st.textContent='Copied. Paste it into any mail app.'});
-}
-
-
-
-/* ================= live work: prototypes + live links ================= */
-const ext=(href,label,cls='')=>`<a${cls?` class="${cls}"`:''} href="${esc(href)}" target="_blank" rel="noopener">${label}<span class="sr"> (opens in a new tab)</span></a>`;
-const acts=(p,small)=>p.live?`<div class="acts">${ext(p.live,esc(p.liveLabel||'Open the live site'),'btn '+(small?'':'red'))}${p.live2&&!small?ext(p.live2,esc(p.liveLabel2),'btn'):''}</div>`:'';
-/* ================= nudging: the route ================= */
-const ROUTE=[['work','Work','WORK.EXE'],['case','Case','a project'],['about','About','ABOUT.EXE'],['contact','Contact','CONTACT.EXE']];
-const done=new Set((store.get('jz-route')||'').split(',').filter(Boolean));
-const nextStep=()=>ROUTE.find(r=>!done.has(r[0]));
-function mark(k){if(done.has(k))return;done.add(k);store.set('jz-route',[...done].join(','));renderRoute();
-  if(!nextStep())say('You walked the whole route. Thanks for staying this long.','route')}
-function goStep(k){if(k==='case'){if(mobile()||matchMedia('(hover: none)').matches){go('work');return}goCase(P[0].s);return}go(k)}
-function renderRoute(){const n=nextStep();
-  $('#route').innerHTML=ROUTE.map((r,i)=>`${i?'<i aria-hidden="true">/</i>':''}<button type="button" data-step="${r[0]}" class="${done.has(r[0])?'done':''} ${n&&n[0]===r[0]?'nx':''}" ${n&&n[0]===r[0]?'aria-current="step"':''} title="${done.has(r[0])?'Seen':'Not seen yet'}: ${r[2]}">${n&&n[0]===r[0]?'Next: ':''}${r[1]}</button>`).join('')+(n?'':'<i>&nbsp;route complete</i>');
-  const target=n?(n[0]==='case'?'work':n[0]):null;
-  $$('.ic,.apps button').forEach(b=>b.classList.toggle('nudge',!!target&&b.dataset.open===target&&!(n[0]==='case'&&wins.work)));
-  $$('.file').forEach((f,i)=>f.classList.toggle('nudge',!!n&&n[0]==='case'&&i===0));}
-$('#route').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)goStep(b.dataset.step)});
-function nextBlock(){
-  if(!done.has('about'))return `<div class="cnext"><div><span>Next step</span><b>Who made this?</b></div><button class="btn" type="button" data-open="about">Open ABOUT.EXE</button></div>`;
-  return `<div class="cnext"><div><span>Next step</span><b>Like what you see? Let's talk.</b></div><button class="btn" type="button" data-open="contact">Open CONTACT.EXE</button></div>`}
-
-/* ================= desktop + launcher ================= */
-$('#icons').innerHTML=APPS.map(a=>`<li><button type="button" class="ic" data-open="${a.id}" data-hint="${esc(a.d)}">${icon(a.id)}<span>${a.n}</span></button></li>`).join('');
-$('#icons').addEventListener('pointerover',e=>{const b=e.target.closest('.ic');$('#hint').textContent=b?b.querySelector('span').textContent+': '+b.dataset.hint:'Click an icon to open it.'});
-$('#icons').addEventListener('focusin',e=>{const b=e.target.closest('.ic');if(b)$('#hint').textContent=b.querySelector('span').textContent+': '+b.dataset.hint});
-const L=document.createElement('div');L.className='launcher';L.id='launch';
-L.innerHTML=`<span class="wm" aria-hidden="true">JHAZ<i style="font-style:normal;color:var(--red)">.</i></span><p>Graphic designer, art director and motion maker from Rotterdam. Everything I make is filed in here.</p><p class="avail">Available for jobs, internships and freelance.</p>
-<ul class="apps">${APPS.map(a=>`<li><button type="button" data-open="${a.id}">${icon(a.id,'#1D211B')}<span><b>${a.n}</b><small>${esc(a.d)}</small></span></button></li>`).join('')}</ul>
-<p class="feat-h">Last opened file</p><button type="button" class="feat" data-case-l="${P[0].s}">${plate(P[0].pl[0],1)}<span class="px"><span>${esc(P[0].f)}</span><span>Open</span></span></button>`;
-desk.insertBefore(L,layer);
-L.addEventListener('click',e=>{const b=e.target.closest('[data-case-l]');if(b)goCase(b.dataset.caseL)});
-
-renderRoute();
-/* easter eggs */
-let dots=0;$('#dot').addEventListener('click',e=>{const d=e.currentTarget;d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');
-  if(++dots===3)say('Okay. You can stop poking the dot now.','dot');if(dots===6)say('It’s the only red thing I didn’t plan.','dot2')});
-const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let ki=0,typed='';
-addEventListener('keydown',e=>{
-  ki=(e.key===K[ki]||e.key.toLowerCase()===K[ki])?ki+1:(e.key===K[0]?1:0);
-  if(ki===K.length){ki=0;const on=document.body.classList.toggle('signal');say(on?'You found something. Signal mode on.':'Signal mode off. Back to normal.')}
-  if(e.target.closest('input,textarea'))return;
-  typed=(typed+e.key).slice(-4).toLowerCase();if(typed==='jouz'){say('You know the label. Opening its file.');goCase('jouz-studio')}
-});
-
-/* status: clock + session */
-const t0=Date.now();
-const tick=()=>{try{$('#clock').textContent='Rotterdam '+new Intl.DateTimeFormat('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'}).format(new Date())}catch(e){}
-  const s=Math.floor((Date.now()-t0)/1000);$('#ses').textContent='Session '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-tick();setInterval(tick,1000);
-let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>say('Still looking around? Take your time.','idle'),60000)};
-['pointermove','keydown','pointerdown'].forEach(ev=>addEventListener(ev,poke,{passive:true}));
-let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>15000&&$('#os').classList.contains('on'))say('You came back. I kept your windows where you left them.','back')});
-
-/* ================= boot ================= */
-const boot=$('#boot'),logEl=$('#log'),logo=$('#logo');let entered=false;
-const touch=matchMedia('(hover: none)').matches;$('#enterTxt').textContent=touch?'Tap to enter':'Press enter';
-const LINES=['<b>JHAZ OS 1.0</b>  built in Rotterdam','checking memory ............ ok','mounting /work ............. '+P.length+' files','mounting /lab .............. '+LAB.length+' experiments','loading typefaces .......... ok','user detected .............. <i>you</i>'];
-function enter(){if(entered)return;entered=true;store.set('jz-booted','1');
-  const go=()=>{boot.remove();const os=$('#os');os.classList.add('on');
-    syncTitle();if(location.hash.length>1)route();else if(!mobile())open('work');
-    setTimeout(()=>say('Oh. You’re here.','hi'),reduce?200:900);poke()};
-  if(reduce){go()}else{boot.classList.add('off');setTimeout(go,380)}}
-function runBoot(){if(reduce){logEl.innerHTML=LINES.join('\n');logo.classList.add('on');$('#enter').focus();return}
-  let i=0;const step=()=>{if(entered)return;if(i<LINES.length){logEl.innerHTML=LINES.slice(0,++i).join('\n');setTimeout(step,140)}else{logo.classList.add('on');logo.querySelector('.wm').classList.add('glitch');$('#enter').focus({preventScroll:true})}};setTimeout(step,500)}
-$('#enter').addEventListener('click',enter);$('#skip').addEventListener('click',enter);
-boot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
-boot.addEventListener('click',e=>{if(!e.target.closest('button')&&logo.classList.contains('on'))enter()});
-if(store.get('jz-booted')||location.hash.length>1)enter();else{runBoot();$('#skip').focus({preventScroll:true})}
-}
+  /* pop things in as they scroll into view */
+  var els = [].slice.call(document.querySelectorAll('.rv'));
+  if(RM || !('IntersectionObserver' in window)) els.forEach(function(e){ e.classList.add('shown') });
+  else { var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('shown'); io.unobserve(x.target) } }) }, {rootMargin: '0px 0px -8% 0px'}); els.forEach(function(e){ io.observe(e) }) }
+})();
 </script>
 </body>
 </html>
