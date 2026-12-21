@@ -35,7 +35,6 @@
   --star:polygon(50% 0%,60.6% 10.4%,75% 6.7%,79% 21%,93.3% 25%,89.6% 39.4%,100% 50%,89.6% 60.6%,93.3% 75%,79% 79%,75% 93.3%,60.6% 89.6%,50% 100%,39.4% 89.6%,25% 93.3%,21% 79%,6.7% 75%,10.4% 60.6%,0% 50%,10.4% 39.4%,6.7% 25%,21% 21%,25% 6.7%,39.4% 10.4%);
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 36'%3E%3Cpath fill='%23ff9f1c' d='M0 18Q45-4 90 18T180 18 270 18 360 18V36H0z'/%3E%3C/svg%3E");
   --box:url("media/jz-juicebox.webp");      /* the Jouz juice box: 13 frames, empty to full */
-  --logo:url("media/jhaz-logo.png");        /* Jhaz wordmark, used as a mask so it takes any colour */
   --foil-p:url("jouz/jz-foil-phone.webp"); --foil:var(--foil-p);
 }
 @media(min-aspect-ratio:1/1){:root{--foil:url("jouz/jz-foil-wide.webp")}}
@@ -59,7 +58,7 @@ p{margin:0}
 .skip{position:fixed;left:24px;top:-90px;z-index:300;background:var(--plum);color:#fff;padding:14px 18px;border-radius:16px;font:700 16px/1 var(--display);text-decoration:none}
 .skip:focus{top:24px}
 .under{text-decoration:underline;text-underline-offset:4px}
-.logo{display:block;aspect-ratio:900/362;background:var(--plum);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.logo{display:block;width:100%;height:auto}
 
 /* the shop button: a colour with a hard bottom edge you press down */
 .cta{display:grid;place-items:center;width:100%;min-height:58px;padding:8px 14px;border-radius:22px;background:var(--jzi-ink);color:#fff;font:700 17px/1.15 var(--display);text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--jzi-ink),#000 45%),inset 0 3px 3px #ffffff3d;transition:translate .1s,box-shadow .1s,background .6s}
@@ -82,7 +81,7 @@ p{margin:0}
 @keyframes wv{to{transform:translateX(-360px)}}
 /* loading screen, once per visit */
 #door{position:fixed;inset:0;z-index:999;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--paper);transition:opacity .22s}
-#door .logo{width:170px;background:#000}#door i{width:170px;height:10px;border-radius:5px;background:#1d14101f;overflow:hidden}
+#door .logo{width:170px}#door i{width:170px;height:10px;border-radius:5px;background:#1d14101f;overflow:hidden}
 #door b{display:block;height:100%;border-radius:5px;background:#ff9414;transform-origin:0 0;animation:load .9s cubic-bezier(.2,.7,.3,1) both}@keyframes load{from{transform:scaleX(.04)}to{transform:scaleX(.88)}}
 #door.ok b{animation:none}#door.go{opacity:0;pointer-events:none}
 
@@ -193,18 +192,19 @@ p{margin:0}
 .tt em{font:400 clamp(13px,1.5vw,16px)/1.5 var(--mono);align-self:end}
 @media(min-width:900px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles li{grid-column:span 2}.tiles li.half{grid-column:span 3}.tiles li.half .ring{aspect-ratio:3/2.03}.tiles li.full{grid-column:span 6}.tiles li.full .ring{aspect-ratio:3/1.03}}
 
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start;max-width:1280px;margin:0 auto;padding:clamp(80px,9vw,120px) 0 0}
-.photo{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border:8px solid var(--paper);border-radius:18px;box-shadow:var(--lift)}
-@media(min-width:801px){.photo{position:sticky;top:calc(var(--rim) + 100px);max-height:calc(100svh - 160px)}}
-.about h2{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin-bottom:20px}
-.about p{margin-bottom:16px;max-width:60ch}
-.about .label{margin-top:32px}
+/* about: a small square photo, the text to the right of it */
+.about{max-width:1280px;margin:0 auto;padding:clamp(80px,9vw,120px) 0 0}
+.photo{float:left;width:clamp(116px,18vw,240px);height:auto;aspect-ratio:1;margin:6px clamp(16px,3.5vw,48px) 10px 0;object-fit:cover;object-position:50% 22%;border:8px solid var(--paper);border-radius:18px;box-shadow:var(--lift)}
+.about h2{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin-bottom:16px}
+.about .me p{margin-bottom:16px}
+.about .label{clear:both;margin-top:40px}
+@media(min-width:760px){.me{display:grid;grid-template-columns:auto minmax(0,66ch);justify-content:start;align-items:start}.photo{float:none}}
+@media(min-width:960px){.about .label{padding:40px 44px}.parts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}.about .facts th{width:9em}}
+@media(max-width:759px){.me::after{content:"";display:block;clear:both}}
 .parts{display:grid}.parts>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
 .parts i{width:84px;height:84px;border-radius:50%;background:#fff center/cover no-repeat;box-shadow:0 0 0 3px var(--print);display:grid;place-items:center;overflow:hidden}.parts .box{height:70px;filter:none}
 .parts p{margin:0;font-size:15px;line-height:1.45}.parts b{display:block;font:700 19px/1.25 var(--display)}
 .facts{width:100%;margin:14px 0 0;border-collapse:collapse;font-size:15px;line-height:1.45}.facts :is(th,td){padding:5px 0;text-align:left;vertical-align:top;font-weight:400}.facts th{width:7.5em;padding-right:14px;font:700 16px/1.4 var(--display)}
-.about .avail{margin:18px 0 0;font-size:14px}
-@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr);gap:32px}}
 
 /* ---------- case study: the shop's product page ---------- */
 .info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start;max-width:1280px;margin:0 auto;padding:100px 0 0}
@@ -236,18 +236,35 @@ p{margin:0}
 #bar button{flex:none;min-height:52px;margin-bottom:4px;padding:6px 14px;border-radius:14px;font:700 16px/1.15 var(--display);background:var(--jzi-ink);color:#fff;box-shadow:0 4px #0006,inset 0 3px 3px #fff3}#bar button:active{translate:0 3px}
 #bar button+button{background:var(--star-c);color:var(--print);box-shadow:0 4px #c98d00,inset 0 3px 3px #fff9}
 
-/* ---------- footer: contact ---------- */
+/* ---------- contact page: the shop's "Get in touch" ---------- */
+#talk{padding-top:calc(var(--rim) + 100px)}
+.touch{--jzi-bg:#f2b5c9;--jzi-ink:#4b1d2d;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:30px;background:var(--jzi-bg);color:var(--jzi-ink)}
+.touch>div{padding:clamp(32px,5vw,72px) clamp(22px,4vw,56px)}
+.touch h1{font-size:clamp(38px,6vw,72px);line-height:1;outline:0}
+.touch .intro{margin:clamp(18px,3vw,36px) 0;max-width:40ch}
+.touch dl{margin:0}.touch dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:8px 0}.touch dt,.touch dd{margin:0;padding:6px 0}.touch dd a{display:inline-block;padding:6px 0;margin:-6px 0;overflow-wrap:anywhere;text-underline-offset:4px}
+.form{display:grid;gap:22px;max-width:600px}.form fieldset{border:0;margin:0;padding:0;min-width:0}.form legend,.form .field label{display:block;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chips span{display:grid;place-items:center;min-height:48px;padding:0 16px;border:2px solid var(--jzi-ink);border-radius:14px;background:#fff;color:var(--jzi-ink)}.chips input:checked+span{background:var(--jzi-ink);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--print);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field :is(input,textarea){display:block;width:100%;min-height:54px;padding:13px 16px;border:2px solid var(--jzi-ink);border-radius:16px;background:#fff;color:var(--jzi-ink);font:400 16px/1.5 var(--mono);-webkit-appearance:none;appearance:none}.field textarea{min-height:180px;resize:vertical}.field ::placeholder{color:#7d6870;opacity:1}
+.form .cta{width:auto;justify-self:start;padding-inline:30px}.form .cta[aria-busy=true]{opacity:.7}.form small{font-size:14px;line-height:1.5}
+#formErr{padding:14px 16px;border-radius:16px;background:var(--paper);color:#a3122b}#formErr a{color:var(--print);display:inline-block;padding:6px 0}
+.pot{position:absolute!important;left:-9999px}
+.sent{display:grid;justify-items:start;gap:14px}.sent .box{height:210px}.sent h2{font-size:clamp(32px,4.4vw,52px);outline:0}.sent .cta{width:auto;padding-inline:30px;margin-top:10px}
+@media(max-width:860px){.touch{grid-template-columns:minmax(0,1fr)}.touch>div+div{padding-top:0}.form .cta{width:100%}}
+@media(max-width:520px){.pair{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
 .foot{margin:clamp(72px,9vw,110px) calc(var(--rim) + var(--g)) 0;padding:clamp(28px,5vw,64px) max(20px,4vw) 28px;border-radius:22px;background:var(--foot);color:#fff;box-shadow:inset 0 3px #ee5a61}
 .after{height:calc(var(--rim) + var(--g))}.case-open .after{height:120px}
 .foot .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,6vw,90px)}
 .foot h2{margin-bottom:18px;font-size:clamp(28px,4.4vw,48px);line-height:1.02}
-.foot .lab{display:block;margin-bottom:6px}
-.mail{display:flex;gap:8px}.mail a{flex:1;min-width:0;display:flex;align-items:center;min-height:54px;padding:8px 12px;border-radius:18px;background:#fff;color:var(--plum);font:700 clamp(13.5px,3.9vw,19px)/1.2 var(--display);text-decoration:none;overflow-wrap:anywhere}
-.mail button{flex:none;min-height:54px;padding:0 16px;border-radius:18px;background:var(--star-c);color:var(--print);font:700 16px/1 var(--display)}
-.foot .av{margin-top:18px;max-width:44ch}
+.foot .cta{display:inline-grid;width:auto;padding-inline:26px}.foot .cta+a{display:block;width:fit-content;margin-top:22px;padding:6px 0;overflow-wrap:anywhere}
+body.talk .foot .two>div{display:none}body.talk .foot .two{grid-template-columns:1fr}
 .foot ul{columns:2;margin:0;padding:0;list-style:none}.foot li{break-inside:avoid}.foot li a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}.foot li a:hover{text-decoration:underline;text-underline-offset:4px}
 .foot :focus-visible{outline-color:#fff}
-.foot .logo{width:150px;margin:36px 0 14px;background:#fff}.foot small{font-size:14px}
+.foot .logo{width:150px;margin:36px 0 14px}.foot small{font-size:14px}
 @media(max-width:700px){.foot .two{grid-template-columns:minmax(0,1fr)}}
 
 /* the shop's page transition */
@@ -260,7 +277,7 @@ p{margin:0}
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 <canvas id="jzBub" aria-hidden="true"></canvas><div id="jzRim" aria-hidden="true"></div><canvas id="jzSurge" aria-hidden="true"></canvas>
-<div id="door" hidden aria-hidden="true"><span class="logo"></span><i><b></b></i></div>
+<div id="door" hidden aria-hidden="true"><img class="logo" src="media/jhaz-logo.png" alt="" width="437" height="165"><i><b></b></i></div>
 <script>
 /* loading screen from the shop: once per visit, one second at most */
 (function(){var e=document.getElementById('door'),seen=1;try{seen=sessionStorage.jhzIn;sessionStorage.jhzIn=1}catch(_){}
@@ -270,7 +287,7 @@ window.doorOpen=function(){if(done)return;done=1;setTimeout(function(){e.classLi
 
 <header class="top">
   <button type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-  <a class="home" href="#" data-home><span class="logo" aria-hidden="true"></span><span class="sr">Jhaz Muhamad, home</span></a>
+  <a class="home" href="#" data-home><img class="logo" src="media/jhaz-logo.png" alt="Jhaz Muhamad, home" width="437" height="165"></a>
   <button type="button" id="cart" aria-expanded="false" aria-controls="bag"><span class="sr">Your box, projects you have opened: </span><span class="box" data-fill aria-hidden="true"></span><span id="count" data-n="0">0</span></button>
 </header>
 
@@ -280,7 +297,7 @@ window.doorOpen=function(){if(done)return;done=1;setTimeout(function(){e.classLi
   <header><h2 id="bagT">Your box</h2><button type="button" class="x" data-close aria-label="Close your box"></button></header>
   <div class="goal"><span class="box" data-fill aria-hidden="true"></span><p><b id="goalB"></b><span id="goalP"></span></p></div>
   <div id="bagItems"></div>
-  <footer><p>Open to freelance motion and UX/UI work, jobs and internships.</p><a class="cta" href="mailto:jhazmuhamad@gmail.com">Say hi</a></footer>
+  <footer><p>Open to freelance motion and UX/UI work, jobs and internships.</p><a class="cta" href="#contact">Say hi</a></footer>
 </div>
 <div class="veil"></div>
 
@@ -305,13 +322,16 @@ window.doorOpen=function(){if(done)return;done=1;setTimeout(function(){e.classLi
   </section>
 
   <section class="about" id="about" aria-labelledby="about-t">
-    <img class="photo" src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="1200" loading="lazy" decoding="async">
-    <div>
+    <div class="me">
+      <img class="photo" src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="900" loading="lazy" decoding="async">
+      <div>
       <h2 id="about-t">Hi, I’m Jhaz</h2>
       <p>I learned design by having to ship it. A drop needs a wordmark, the wordmark needs a campaign, the campaign needs a film, and sometimes the film needs a tool that doesn’t exist yet. So I make that too.</p>
       <p>I study Communication &amp; Multimedia Design in Rotterdam and take on freelance motion and UX/UI work next to it. About two years ago I started Jouz Studio, a streetwear label where I test everything I learn. I grew up Dutch-speaking with an Indonesian background, which is why the drop that defined Jouz was a batik jersey for Indonesian Independence Day.</p>
       <!-- Waiting for Jhaz's approval before it goes back on the page:
       <p>Outside the screen: kickboxing and drawing.</p> -->
+      </div>
+    </div>
       <div class="label">
         <h3>Ingredients</h3>
         <div class="parts">
@@ -329,33 +349,67 @@ window.doorOpen=function(){if(done)return;done=1;setTimeout(function(){e.classLi
           <tr><th scope="row">Tools</th><td>Figma, After Effects, Premiere Pro, Illustrator, Blender, Shopify</td></tr>
         </table>
       </div>
-    </div>
   </section>
 </div>
 
 <!-- CASE STUDY, filled by the script -->
 <div class="page" id="case" hidden></div>
+
+<!-- CONTACT PAGE. Messages go to FORM_TO (see the script) -->
+<div class="page" id="talk" hidden>
+  <section class="touch" aria-labelledby="talk-t">
+    <div>
+      <h1 id="talk-t" tabindex="-1">Get in touch</h1>
+      <p class="intro">Open to freelance motion and UX/UI work, jobs and internships. Tell me what you have in mind.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:jhazmuhamad@gmail.com">jhazmuhamad@gmail.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jhzmhd/" target="_blank" rel="noopener">@jhzmhd<span class="sr"> (opens in a new tab)</span></a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jhaz-muhamad" target="_blank" rel="noopener">jhaz-muhamad<span class="sr"> (opens in a new tab)</span></a></dd></div>
+        <div><dt>Based in</dt><dd>Rotterdam, NL</dd></div>
+      </dl>
+    </div>
+    <div>
+      <form class="form" id="form">
+        <fieldset><legend>What’s it about?</legend><div class="chips">
+          <label><input type="radio" name="topic" value="Freelance work" checked><span>Freelance work</span></label>
+          <label><input type="radio" name="topic" value="Job or internship"><span>Job or internship</span></label>
+          <label><input type="radio" name="topic" value="Collab"><span>Collab</span></label>
+          <label><input type="radio" name="topic" value="Other"><span>Other</span></label>
+        </div></fieldset>
+        <div class="pair">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+          <div class="field"><label for="f-mail">Your email</label><input id="f-mail" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="you@email.com" required></div>
+        </div>
+        <div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="6" maxlength="5000" required></textarea></div>
+        <label class="pot" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+        <p id="formErr" role="alert" hidden></p>
+        <button class="cta" type="submit">Send message</button>
+        <small>Your message goes to my inbox through FormSubmit. I only use your email to reply.</small>
+      </form>
+      <div class="sent" id="sent" hidden><span class="box" aria-hidden="true"></span><h2 tabindex="-1">Message sent</h2><p>Thanks, it landed in my inbox. I’ll reply to the email address you left.</p><a class="cta" href="#work">Back to the work</a></div>
+    </div>
+  </section>
+</div>
 </main>
 
-<footer class="foot" id="contact" aria-labelledby="contact-t">
+<footer class="foot" id="foot">
   <div class="two">
     <div>
-      <h2 id="contact-t">Say hi</h2>
-      <span class="lab">My email</span>
-      <div class="mail"><a href="mailto:jhazmuhamad@gmail.com">jhazmuhamad@gmail.com</a><button type="button" id="copy">Copy</button></div>
-      <span class="sr" id="copied" role="status"></span>
-      <p class="av">Open to freelance motion and UX/UI work, jobs and internships.</p>
+      <h2>Say hi</h2>
+      <a class="cta y" href="#contact">Write me a message</a>
+      <a class="under" href="mailto:jhazmuhamad@gmail.com">jhazmuhamad@gmail.com</a>
     </div>
     <nav aria-label="Footer"><ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li><a href="https://www.instagram.com/jhzmhd/" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
       <li><a href="https://www.linkedin.com/in/jhaz-muhamad" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
       <li><a href="https://jouzstudio.com" target="_blank" rel="noopener">Jouz Studio<span class="sr"> (opens in a new tab)</span></a></li>
       <li><a href="#" data-home>Back to the top</a></li>
     </ul></nav>
   </div>
-  <span class="logo" aria-hidden="true"></span>
+  <img class="logo" src="media/jhaz-logo.png" alt="" width="437" height="165" loading="lazy">
   <small>© 2026 Jhaz Muhamad, Rotterdam</small>
 </footer>
 <div class="after"></div>
@@ -1074,7 +1128,7 @@ const PROJECTS = [
   function shot(p){ return m('shot-' + p.slug + '.webp') }
   function index(slug){ return PROJECTS.findIndex(function(p){ return p.slug === slug }) }
   var ARROW = '<b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></b>';
-  var cur = 0, view = null, homeY = 0;      // project on stage, open case (slug or null), where you were on the home page
+  var cur = 0, view = null, talk = false, homeY = 0;      // project on stage, open case (slug or null), where you were on the home page
 
   /* ---------- juice: the shop's renderer (jouz/jz-juice.js) draws every pool ---------- */
   var surge = function(){};
@@ -1217,20 +1271,21 @@ const PROJECTS = [
   function bar(){ var on = !!view && cardOut && !nextIn && !pop; $('bar').classList.toggle('on', on); $('bar').inert = !on }
   function watch(){
     if(bio) bio.disconnect(); cardOut = nextIn = false; bar(); if(!view) return;
-    bio = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.target === buy) cardOut = !x.isIntersecting; else { x.target._in = x.isIntersecting; nextIn = $('next') && $('next')._in || $('contact')._in } }); bar() });
-    bio.observe(buy); if($('next')) bio.observe($('next')); bio.observe($('contact'));
+    bio = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.target === buy) cardOut = !x.isIntersecting; else { x.target._in = x.isIntersecting; nextIn = $('next') && $('next')._in || $('foot')._in } }); bar() });
+    bio.observe(buy); if($('next')) bio.observe($('next')); bio.observe($('foot'));
   }
   $('barNext').onclick = function(){ location.hash = '#work/' + PROJECTS[(cur + 1) % N].slug };
 
-  /* ---------- routes: #work/slug is a case, everything else is the home page ---------- */
+  /* ---------- routes: #work/slug is a case, #contact the contact page, everything else is the home page ---------- */
+  function only(id){ ['home', 'case', 'talk'].forEach(function(x){ $(x).hidden = x !== id }); $('shop').hidden = id === 'talk'; talk = id === 'talk'; d.body.className = id === 'home' ? '' : id; de.classList.toggle('case-open', id === 'case') }
   var title = d.title;
   function swap(fn){ if(!RM && d.startViewTransition) return d.startViewTransition(fn).updateCallbackDone; fn(); return Promise.resolve() }
   function jump(id){ var el = id && $(id); if(el) el.scrollIntoView({behavior:'instant'}); else scrollTo({top:0, behavior:'instant'}) }
   function enter(slug, first){
     var i = index(slug); if(i < 0) return leave('', first);
     function go(){
-      if(!view) homeY = first ? 0 : scrollY; view = slug; cur = i; plan = '';
-      d.body.className = 'case'; de.classList.add('case-open'); $('home').hidden = true; $('case').hidden = false; $('case').innerHTML = caseHTML(PROJECTS[i]);
+      if(!view && !talk) homeY = first ? 0 : scrollY; view = slug; cur = i; plan = '';
+      only('case'); $('case').innerHTML = caseHTML(PROJECTS[i]);
       card(); lay(); $('bar').querySelector('img').src = shot(PROJECTS[i]); $('bar').querySelector('b').textContent = PROJECTS[i].title;
       d.title = PROJECTS[i].title + ' — Jhaz Muhamad'; jump(); if(G){ G.fit(); G.show(i) }
     }
@@ -1238,15 +1293,20 @@ const PROJECTS = [
     swap(go).then(function(){ $('name').focus({preventScroll:true}); setTimeout(function(){ drop(slug) }, RM ? 0 : 260) });
   }
   function leave(id, first, back){
-    if(!view){ if(id && !first) $(id).scrollIntoView({behavior:RM ? 'auto' : 'smooth'}); else if(!id && !first && !back) scrollTo({top:0, behavior:RM ? 'auto' : 'smooth'}); return }
+    if(!view && !talk){ if(id && !first) $(id).scrollIntoView({behavior:RM ? 'auto' : 'smooth'}); else if(!id && !first && !back) scrollTo({top:0, behavior:RM ? 'auto' : 'smooth'}); return }
     var was = view;
-    swap(function(){ view = null; d.body.className = ''; de.classList.remove('case-open'); $('case').hidden = true; $('case').innerHTML = ''; $('home').hidden = false; d.title = title; card();
+    swap(function(){ view = null; only('home'); $('case').innerHTML = ''; d.title = title; card();
       if(back) scrollTo({top:homeY, behavior:'instant'}); else jump(id); if(G){ G.fit(); G.show(cur) }
     }).then(function(){ var a = back && d.querySelector('.tiles a[href="#work/' + was + '"]'); if(a && homeY > innerHeight * .5) a.focus({preventScroll:true}) });
   }
+  function contact(first){
+    if(talk) return scrollTo({top:0, behavior:RM ? 'auto' : 'smooth'});
+    function go(){ if(!view && !first) homeY = scrollY; view = null; only('talk'); $('case').innerHTML = ''; $('form').hidden = false; $('sent').hidden = true; d.title = 'Contact — Jhaz Muhamad'; watch(); jump() }
+    if(first) go(); else swap(go).then(function(){ $('talk-t').focus({preventScroll:true}) });
+  }
   function route(e){
     var h = location.hash, c = h.match(/^#work\/([\w-]+)/), first = !e;
-    if(c){ if(c[1] !== view) enter(c[1], first) } else leave(/^#(work|about|contact)$/.test(h) ? h.slice(1) : '', first, e === 'back');
+    if(c){ if(c[1] !== view) enter(c[1], first) } else if(h === '#contact') contact(first); else leave(/^#(work|about)$/.test(h) ? h.slice(1) : '', first, e === 'back');
   }
   d.addEventListener('click', function(e){
     if(e.target.closest('[data-close]')) return toggle();
@@ -1257,10 +1317,25 @@ const PROJECTS = [
     if(h === '#work/' + view) return scrollTo({top:0, behavior:RM ? 'auto' : 'smooth'});
     route('click');
   });
-  d.addEventListener('keydown', function(e){ if(e.key !== 'Escape' || $('zoom').open) return; if(pop) toggle(); else if(view){ history.pushState(null, '', '#work'); route('back') } });
+  d.addEventListener('keydown', function(e){ if(e.key !== 'Escape' || $('zoom').open) return; if(pop) toggle(); else if(view || talk){ history.pushState(null, '', '#work'); route('back') } });
   addEventListener('popstate', function(){ if(pop) toggle(null, null); route('back') });
 
-  $('copy').onclick = function(){ var b = this; (navigator.clipboard ? navigator.clipboard.writeText('jhazmuhamad@gmail.com') : Promise.reject()).then(function(){ b.textContent = 'Copied'; $('copied').textContent = 'Email address copied' }, function(){ location.href = 'mailto:jhazmuhamad@gmail.com' }); setTimeout(function(){ b.textContent = 'Copy' }, 2200) };
+  /* ---------- contact form: sent by FormSubmit to this address, no server of our own ---------- */
+  var FORM_TO = 'jhazmuhamad@gmail.com', form = $('form');
+  form.onsubmit = function(e){
+    e.preventDefault(); var b = form.querySelector('.cta'), err = $('formErr'); if(b.getAttribute('aria-busy')) return;
+    var f = {}; new FormData(form).forEach(function(v, k){ f[k] = String(v).trim() });
+    if(!f.name || !f.message){ var q = form.elements[f.name ? 'message' : 'name']; q.value = ''; return q.reportValidity() }
+    b.setAttribute('aria-busy', 'true'); b.textContent = 'Sending'; err.hidden = true;
+    f._subject = 'Portfolio: ' + f.topic + ', from ' + f.name; f._template = 'table';
+    var stop = new AbortController(), t = setTimeout(function(){ stop.abort() }, 20000);
+    fetch('https://formsubmit.co/ajax/' + FORM_TO, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(f), signal:stop.signal})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status) }) })
+      .then(function(){ form.reset(); form.hidden = true; var s = $('sent'), x = s.querySelector('.box'); s.hidden = false; s.querySelector('h2').focus({preventScroll:true}); s.scrollIntoView({block:'center', behavior:RM ? 'auto' : 'smooth'}); x._f = 0; pour(s, true); surge() })
+      .catch(function(x){ console.warn('Contact form:', x.message);
+        err.innerHTML = 'That did not send. Your text is still here. <a href="mailto:' + FORM_TO + '?subject=' + encodeURIComponent(f._subject) + '&body=' + encodeURIComponent(f.message + '\n\n' + f.name) + '">Send it from your own mail app</a>'; err.hidden = false })
+      .then(function(){ clearTimeout(t); b.removeAttribute('aria-busy'); b.textContent = 'Send message' });
+  };
 
   tiles('All'); paintBox(); card(); route();
   var rz; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(lay, 150) });

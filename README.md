@@ -16,7 +16,8 @@ The portfolio is another storefront of jouzstudio.com. Same carton rim, foil roo
 | "Pick the next flavour" vote | The next two projects |
 | Sticky buy bar | Sticky project bar in a case |
 | Ingredients label | About |
-| Footer with email sign-up | Contact |
+| "Get in touch" page | Contact page: `#contact` |
+| Footer | Footer, with a button to the contact page |
 
 ## Files from the shop (`jouz/`)
 - `jz-juice.js`: the 3D juice, unchanged.
@@ -43,4 +44,7 @@ Search `index.html` for **PROJECTS**. One object per project: texts, `links`, `v
 The tiles, menu and box use `media/shot-<slug>.webp`. After changing an `object`, open `/jouz/shots.html` on the site, click the project to download its shot, and put it in `media/`.
 
 ## Images
-`.webp` for images (around 1200px wide), short muted `.mp4` loops for video. `jz-juicebox.webp` is the Jouz box sprite (13 frames) and `jhaz-logo.png` is the wordmark, used as a mask so it can take any colour.
+`.webp` for images (around 1200px wide), short muted `.mp4` loops for video. `jz-juicebox.webp` is the Jouz box sprite (13 frames) and `jhaz-logo.png` is the Jhaz logo.
+
+## Contact form
+`#contact` sends messages to the address in `FORM_TO` (in the script of `index.html`) through [FormSubmit](https://formsubmit.co), so the site needs no server. The first message from a new address or domain triggers an activation email: click the link in it once, after that messages come through. When sending fails, visitors keep their text and get a link that opens it in their own mail app.
