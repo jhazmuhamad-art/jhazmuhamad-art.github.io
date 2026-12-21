@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jhaz Muhamad — motion, UX/UI, video and Shopify from Rotterdam</title>
 <meta name="description" content="Jhaz Muhamad, designer from Rotterdam. Motion graphics, UX/UI, video editing, product photography and Shopify development. Founder of Jouz Studio.">
-<meta name="theme-color" content="#F2B5C9">
+<meta name="theme-color" content="#C9CBCF">
 <meta property="og:title" content="Jhaz Muhamad — portfolio">
 <meta property="og:description" content="Motion, UX/UI, video and Shopify from Rotterdam. Founder of Jouz Studio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='7' width='20' height='23' rx='4' fill='%23C8102E'/%3E%3Crect x='10' y='14' width='12' height='12' rx='2' fill='%23FF9F1C'/%3E%3Cpath d='M19 8 L21 1 L26 1' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -49,14 +49,24 @@
   /* assets */
   --box:url("media/jz-juicebox.webp");   /* the Jouz juice box: 13 frames, empty to full */
   --logo:url("media/jhaz-logo.png");     /* Jhaz wordmark, used as a mask so it takes any colour */
+  --foil:#C9CBCF;                        /* the aluminium lining, flat colour while it loads */
+  --foil-img:url("media/foil.webp");     /* pre-lit foil, used when WebGL is not available */
   --pad:clamp(20px,4vw,56px);
 }
 @media(min-width:760px){:root{--rim:14px}}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--text);font:400 18px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--foil)}
+body{margin:0;background:transparent;color:var(--text);font:400 18px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ---------- the world: you are inside the carton ----------
+   #world is one WebGL canvas behind the whole page: crinkled aluminium lining,
+   and the juice you sink into as you scroll (pink, then red, then plum).
+   Without WebGL the page sits on a still photo of the same foil. */
+#world{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .8s}
+#world.on{opacity:1}
+html:not(.gl){background:var(--foil) var(--foil-img) 0 0/860px repeat}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -93,7 +103,8 @@ p{margin:0 0 1em}
 .top{position:fixed;z-index:80;top:calc(var(--rim) + 10px);left:calc(var(--rim) + 10px);right:calc(var(--rim) + 10px);display:flex;align-items:center;gap:8px;pointer-events:none}
 .top>*{pointer-events:auto}
 .mark{display:block;padding:12px 16px;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f;text-decoration:none}
-.mark i{display:block;width:96px;aspect-ratio:900/362;background:var(--ink);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.mark i{display:block;width:96px;aspect-ratio:900/362;background:var(--ink);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;transition:background-color .4s}
+.top[data-side="about"] .mark i{background:var(--red)}   /* the label takes the colour of the side you're on */
 .top nav{margin-left:auto;border-radius:20px;background:#fffffff0;box-shadow:0 6px 18px #4b1d2d1f}
 .top ul{display:flex;list-style:none;margin:0;padding:4px}
 .top nav a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:16px;font:700 16px/1 var(--font-display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;transition:background .2s}
@@ -104,38 +115,35 @@ p{margin:0 0 1em}
 @media(max-width:520px){.mark{padding:11px 12px}.mark i{width:76px}.top nav a{padding:0 10px;font-size:15px}.top ul{padding:3px}.sip{width:44px}.sip .box{height:40px}}
 @media(max-width:350px){.mark i{width:60px}.top nav a{padding:0 7px;font-size:14px}}
 
-/* ---------- hero: the pink Jouz world with the box in the middle ---------- */
-.hero{min-height:calc(100svh - var(--rim)*2);background:var(--world);display:grid;align-items:center;padding:120px var(--pad) 140px}
+/* ---------- hero: inside the carton, on the foil, with the juice at your feet ---------- */
+.hero{min-height:calc(100svh - var(--rim)*2);display:grid;align-items:center;padding:120px var(--pad) 140px;overflow:visible}
 .hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center;max-width:1360px;margin:0 auto;width:100%;position:relative;z-index:2}
 .hero h1{margin:0 0 clamp(20px,3vw,36px)}
-.hero h1 i{display:block;width:min(100%,640px);aspect-ratio:900/362;background:var(--ink);-webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat;filter:drop-shadow(0 2px 0 #ffffff80)}
+/* the wordmark is printed on the foil: plum ink, with a sheen that follows the same light as the foil */
+.hero h1 i{display:block;width:min(100%,640px);aspect-ratio:900/362;
+  background:linear-gradient(100deg,transparent 46%,#ffffff40 49.3%,#ffffff8c 50%,#ffffff40 50.7%,transparent 54%) var(--lx,50%) 0/400% 100% no-repeat,var(--ink);
+  -webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat;filter:drop-shadow(0 2px 0 #ffffff99) drop-shadow(0 10px 14px #4b1d2d33)}
 .hero .line{max-width:24ch;font:700 clamp(24px,2.6vw,36px)/1.15 var(--font-display);letter-spacing:-.02em;color:var(--ink);margin-bottom:clamp(24px,3vw,36px)}
-/* the stage: a soft ring pressed into the world, the box floating in it */
+/* the stage: the box floating in front of the foil */
 .stage{position:relative;display:grid;place-items:center;aspect-ratio:1;max-height:min(68svh,600px);justify-self:center;width:100%;perspective:900px}
-.ring{position:absolute;inset:4%;border-radius:50%;box-shadow:-22px -22px 50px var(--world-hi),22px 22px 50px var(--world-lo);transform:translate(var(--px,0),var(--py,0))}
-.ring::after{content:"";position:absolute;inset:12%;border-radius:50%;box-shadow:inset -14px -14px 32px var(--world-hi),inset 14px 14px 32px var(--world-lo)}
 .float{animation:bob 5s ease-in-out infinite;position:relative;z-index:2}
 @keyframes bob{50%{translate:0 -12px}}
 .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;cursor:pointer;touch-action:manipulation}
 .stage .box{height:clamp(220px,46svh,430px);filter:drop-shadow(6px 18px 14px #4b1d2d40)}
 .shadow{position:absolute;z-index:1;bottom:13%;width:30%;height:5%;border-radius:50%;background:radial-gradient(#4b1d2d40,transparent 70%);animation:sh 5s ease-in-out infinite}
 @keyframes sh{50%{scale:.85;opacity:.7}}
-.hint{position:absolute;bottom:3%;font:400 14px/1.3 var(--font-mono);color:var(--ink);opacity:.8}
-/* puffy clouds from the Jouz lock screen */
-.cloud{position:absolute;z-index:0;width:150px;height:74px;border-radius:50px;background:var(--world);box-shadow:inset -10px -14px 22px var(--world-lo),inset 10px 12px 20px var(--world-hi),0 16px 26px color-mix(in srgb,var(--world-lo) 60%,transparent);animation:cl 7s ease-in-out infinite alternate}
-.cloud::before{content:"";position:absolute;left:30px;top:-38px;width:84px;height:84px;border-radius:50%;background:var(--world);box-shadow:inset 8px 12px 18px var(--world-hi);clip-path:inset(-20px -20px 44px)}
-.cloud:nth-of-type(1){left:-46px;top:30%}.cloud:nth-of-type(2){right:-54px;top:14%;scale:1.2;animation-delay:-3s}.cloud:nth-of-type(3){right:-40px;bottom:24%;animation-delay:-5s}
-@keyframes cl{to{translate:14px -10px}}
-/* the juice rises in the hero as the box fills */
-.hero .pool{position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(54px + var(--f,0)*1.1vh);transition:height .5s cubic-bezier(.3,1.3,.5,1)}
+.hint{position:absolute;bottom:3%;font:400 14px/1.3 var(--font-mono);color:var(--ink)}
+/* the juice rises in the hero as the box fills. With WebGL the canvas draws this juice
+   (and you sink into it); the CSS waves below are the fallback. */
+.hero .pool{position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(54px + var(--f,0)*1.1vh);transition:height .5s cubic-bezier(.3,1.3,.5,1);border-radius:0 0 var(--r-panel) var(--r-panel);overflow:hidden}
 .hero .pool .wv{--wh:100%}
+.gl .hero .pool{display:none}
 @media(max-width:860px){
   .hero{padding:104px var(--pad) 120px;align-items:start}
   .hero .in{grid-template-columns:1fr}
   .stage{max-height:none;width:min(100%,420px);order:2;margin-top:-8px}
   .stage .box{height:clamp(200px,34svh,320px)}
   .hero h1 i{width:min(100%,520px)}
-  .cloud:nth-of-type(1){top:56%}
 }
 
 /* ---------- work: each project is a flavour, like the Jouz closet ---------- */
@@ -197,13 +205,13 @@ p{margin:0 0 1em}
 .contact .pool .wv{--wh:100%}
 .foot{position:relative;z-index:2;max-width:1360px;margin:clamp(48px,6vw,72px) auto 0;font-size:15px;color:#F3DDE5}
 
-/* ---------- case study: grows out of the flavour you pressed ---------- */
-dialog.case{position:fixed;inset:var(--rim);width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--r-panel);background:var(--paper);color:var(--text);overflow:auto;overscroll-behavior:contain;transform-origin:var(--ox,50%) var(--oy,50%)}
-dialog.case::backdrop{background:#4b1d2d66}
-dialog.case[open]{animation:grow .6s var(--glide)}
-dialog.case.out{animation:shrink .28s cubic-bezier(.7,.01,.6,1) forwards}
-@keyframes grow{from{transform:scale(.12);opacity:.3;border-radius:120px}}
-@keyframes shrink{to{transform:scale(.12);opacity:0}}
+/* ---------- case study: the flavour panel you pressed unfolds into the whole view ----------
+   JS animates clip-path from the panel's exact outline to the full sheet (and back into it
+   on close), so the case is the same physical panel, opened up. "Next" pours the next
+   flavour in from its own bar. */
+dialog.case{position:fixed;inset:var(--rim);width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:var(--r-panel);background:var(--paper);color:var(--text);overflow:auto;overscroll-behavior:contain}
+dialog.case::backdrop{background:#4b1d2d66;animation:bd .5s}
+@keyframes bd{from{opacity:0}}
 .case .st{opacity:0;transform:translateY(28px) scale(.96);animation:st .55s var(--spring) forwards;animation-delay:calc(.18s + var(--i,0)*.07s)}
 @keyframes st{to{opacity:1;transform:none}}
 .cbar{position:sticky;top:0;height:0;z-index:10}
@@ -212,7 +220,12 @@ dialog.case.out{animation:shrink .28s cubic-bezier(.7,.01,.6,1) forwards}
 .close b{position:relative;width:22px;height:22px}
 .close b::before,.close b::after{content:"";position:absolute;left:0;top:10px;width:22px;height:3px;border-radius:3px;background:currentColor;rotate:45deg}
 .close b::after{rotate:-45deg}
-.case .head{background:var(--b);color:var(--k);padding:clamp(80px,9vw,120px) var(--pad) clamp(32px,5vw,64px);position:relative;overflow:hidden;isolation:isolate}
+.case .head{background:var(--b);color:var(--k);padding:clamp(80px,9vw,120px) var(--pad) clamp(56px,7vw,96px);position:relative;overflow:hidden;isolation:isolate}
+/* the flavour ends in a juice surface, the same wave as the Jouz pages */
+.case .lip{position:absolute;z-index:-1;left:0;bottom:-1px;width:calc(100% + 360px);height:30px;background:var(--paper);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 30'%3E%3Cpath d='M0 15Q45-3 90 15T180 15 270 15 360 15V30H0z'/%3E%3C/svg%3E") 0 0/360px 30px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 30'%3E%3Cpath d='M0 15Q45-3 90 15T180 15 270 15 360 15V30H0z'/%3E%3C/svg%3E") 0 0/360px 30px repeat-x;
+  animation:wv 8s linear infinite}
 .case .head .w{max-width:1360px;margin:0 auto}
 .case h2{color:inherit;font-size:clamp(56px,11vw,168px);line-height:.86;margin-bottom:22px}
 .case .sum{font:700 clamp(20px,2.2vw,30px)/1.25 var(--font-display);letter-spacing:-.02em;max-width:34ch;margin-bottom:12px}
@@ -255,11 +268,13 @@ dialog.case.out{animation:shrink .28s cubic-bezier(.7,.01,.6,1) forwards}
   .js .rv,.case .st{opacity:1;transform:none}
   .wv{width:100%}
   .hint{display:none}
+  .case .lip{width:100%}
 }
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{var c=document.createElement('canvas');if(c.getContext('webgl'))d.classList.add('gl')}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
+<canvas id="world" aria-hidden="true"></canvas>
 <a class="skip" href="#work">Skip to the work</a>
 
 <header class="top">
@@ -271,7 +286,6 @@ dialog.case.out{animation:shrink .28s cubic-bezier(.7,.01,.6,1) forwards}
 <main>
 <!-- HERO -->
 <section class="panel hero" id="hero" aria-labelledby="hero-t">
-  <span class="cloud" aria-hidden="true"></span><span class="cloud" aria-hidden="true"></span><span class="cloud" aria-hidden="true"></span>
   <div class="in">
     <div>
       <h1 id="hero-t"><i aria-hidden="true"></i><span class="sr">Jhaz Muhamad</span></h1>
@@ -279,7 +293,6 @@ dialog.case.out{animation:shrink .28s cubic-bezier(.7,.01,.6,1) forwards}
       <a class="go" href="#work">See the work</a>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
-      <span class="ring"></span>
       <span class="shadow"></span>
       <div class="float"><div class="tilt" id="tilt"><span class="box" id="heroBox"></span></div></div>
       <span class="hint">tap the box</span>
@@ -304,7 +317,8 @@ dialog.case.out{animation:shrink .28s cubic-bezier(.7,.01,.6,1) forwards}
       <div>
         <p class="big">I learned design by having to ship it. A drop needs a wordmark, the wordmark needs a campaign, the campaign needs a film, and sometimes the film needs a tool that doesn’t exist yet. So I make that too.</p>
         <p>I study Communication &amp; Multimedia Design in Rotterdam and take on freelance motion and UX/UI work next to it. About two years ago I started Jouz Studio, a streetwear label where I test everything I learn. I grew up Dutch-speaking with an Indonesian background, which is why the drop that defined Jouz was a batik jersey for Indonesian Independence Day.</p>
-        <p>Outside the screen: kickboxing and drawing.</p>
+        <!-- Waiting for Jhaz's approval before it goes back on the page:
+        <p>Outside the screen: kickboxing and drawing.</p> -->
       </div>
     </div>
     <div class="label rv" style="--i:2">
@@ -1053,30 +1067,173 @@ const SHELF = {
     });
   }
 
+  /* ---------- the world: aluminium lining and the juice you sink into ----------
+     One full-screen fragment shader. The foil is a pre-made normal map (media/foil-normal.webp,
+     crinkles and folds, one tile per 860px) lit by a soft studio light that follows the cursor (or drifts with the
+     scroll on touch screens). The juice has a fixed level in the page: its surface is the hero
+     pool, so scrolling down means sinking. Below the surface the foil is seen through the juice,
+     refracted, with caustics and a few bubbles; the juice gets deeper in colour per section:
+     Jouz pink at the work, red at the carton side, plum at the end. */
+  var world = (function(){
+    var root = document.documentElement, cv = document.getElementById('world'), gl = null;
+    if(root.classList.contains('gl')) try{ gl = cv.getContext('webgl', {alpha: false, antialias: false, depth: false, powerPreference: 'low-power'}) }catch(e){}
+    if(!gl){ root.classList.remove('gl'); return null }
+    var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FS = [
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
+      'uniform sampler2D uN;uniform vec2 uRes,uView,uLight;uniform float uDpr,uPar,uBub,uTime,uSurf,uAmp,uDeep;uniform vec3 uJuice;',
+      'const float TILE=860.;',
+      'float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}',
+      // the foil: normal from the map plus a slow sheet bend, reflected into a soft studio
+      'vec3 foil(vec2 p,vec2 c){',
+      ' vec4 t=texture2D(uN,p/TILE);vec3 n=vec3(t.xy*2.-1.,t.z);',
+      ' n.xy+=vec2(sin(p.y*.0023+p.x*.0011),cos(p.x*.0019-p.y*.0013))*.10;n=normalize(n);',
+      ' vec2 r=vec2(2.*n.x*n.z,-2.*n.y*n.z)+(c/uView-.5)*vec2(.40,-.35);',
+      ' vec2 k=vec2(-.25,.45)+uLight*vec2(.5,-.35);',
+      ' float v=.70+.22*clamp(r.y*.9+.45,0.,1.);',
+      ' vec2 d=r-k;v+=exp(-dot(d,d)/.06)*.9;',
+      ' d=r-vec2(-k.x*1.2,-.35);v+=exp(-dot(d,d)/.07)*.30;',
+      ' float s=r.x*.7+r.y*.5-.1+uLight.x*.15;v+=exp(-s*s/.012)*.22;',
+      ' v=pow(.38+.64*clamp(v,0.,1.5)/1.5,1.08);',
+      ' return vec3(v*.94,v*.955,v*.985);}',
+      'void main(){',
+      ' vec2 c=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;',
+      ' vec2 p=c+vec2(0.,uPar);float t=uTime;',
+      ' float w=sin(c.x*.011+t*1.3)*.6+sin(c.x*.023-t*1.9)*.3+sin(c.x*.0047+t*.7)*.8;',
+      ' float S=uSurf+w*uAmp,d=c.y-S;vec3 col;',
+      ' if(d<0.){',
+      '  col=foil(p,c);',
+      '  float g=exp(d/70.);col=mix(col,col*vec3(1.06,.93,.86)+vec3(1.,.62,.11)*.10,g*.9);',          // juice light on the foil
+      '  float w2=sin(c.x*.0135-t*1.1+1.7)*.7+sin(c.x*.006+t*.5)*.6;',
+      '  col=mix(col,vec3(1.,.757,.29),.8*smoothstep(-.8,.8,c.y-(S-13.+w2*uAmp*.8)));',             // back wave, Jouz --juice-2
+      ' }else{',
+      '  vec2 q=c+vec2(0.,uPar);',
+      '  vec2 a1=texture2D(uN,(q*.8+vec2(t*16.,-t*11.))/TILE).xy*2.-1.;',
+      '  vec2 a2=texture2D(uN,(q*1.3+vec2(400.-t*12.,-t*15.))/TILE).xy*2.-1.;',
+      '  vec3 f=foil(p+(a1+a2)*6.,c);',                                                               // refracted foil
+      '  float ab=.22+.30*uDeep+.14*clamp(d/800.,0.,1.);',
+      '  col=mix(uJuice*(.30+.86*f.g)+f*.06,uJuice,ab);',
+      '  col+=pow(clamp(1.-length(a1-a2)*1.3,0.,1.),5.)*.16*(1.-uDeep*.6);',                         // caustics
+      '  col=mix(col,vec3(1.,.624,.11),1.-smoothstep(14.,30.,d));',                                  // front wave, Jouz --juice
+      '  col+=.45*(1.-smoothstep(0.,1.6,d));',                                                        // meniscus
+      '  vec2 b=vec2(c.x,c.y+uBub+t*34.),cl=floor(b/110.);float h=hash(cl);',                         // a few bubbles
+      '  if(h>.9&&d>40.){vec2 o=(cl+vec2(.2+.6*hash(cl+3.1),.5))*110.;o.x+=sin(t*1.7+h*40.)*5.;',
+      '   float rr=2.5+5.*hash(cl+7.7),e=length(b-o);',
+      '   col=mix(col,vec3(1.),smoothstep(rr+.8,rr,e)*smoothstep(rr-2.2,rr-.6,e)*.45+smoothstep(1.4,.2,length(b-o+rr*.35))*.6);}',
+      ' }',
+      ' gl_FragColor=vec4(col,1.);}'
+    ].join('\n');
+    function sh(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null }
+    var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS), pr = gl.createProgram();
+    if(!vs || !fs){ root.classList.remove('gl'); return null }
+    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr, gl.LINK_STATUS)){ root.classList.remove('gl'); return null }
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    var al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['uN','uRes','uView','uLight','uDpr','uPar','uBub','uTime','uSurf','uAmp','uDeep','uJuice'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n) });
+    var ready = false, img = new Image();
+    img.onload = function(){
+      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      gl.uniform1i(U.uN, 0); ready = true; need(); requestAnimationFrame(function(){ cv.classList.add('on') });
+    };
+    img.onerror = function(){ root.classList.remove('gl'); cv.remove() };
+    img.src = m('foil-normal.webp');
+
+    /* page layout, measured once and again when the page changes size */
+    var L = {heroEnd: 0, about: 0, contact: 0, max: 1};
+    function measure(){
+      var y = scrollY, a = document.getElementById('about'), c = document.getElementById('contact'), h = document.getElementById('hero');
+      L.heroEnd = h.getBoundingClientRect().bottom + y;
+      L.about = a.getBoundingClientRect().top + y; L.contact = c.getBoundingClientRect().top + y;
+      L.max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    }
+    var dpr = 1, W = 0, H = 0;
+    function size(){
+      dpr = Math.min(devicePixelRatio || 1, 1.5) * (FINE ? 1 : .8);
+      W = innerWidth; H = innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      gl.viewport(0, 0, cv.width, cv.height); measure(); need();
+    }
+    var PINK = [.949,.710,.788], RED = [.784,.063,.180], PLUM = [.294,.114,.176];
+    function ss(a, b, x){ x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) }
+    function mix(a, b, t){ return [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t] }
+
+    var st = {t: 0, fill: RM ? 12 : 0, goal: RM ? 12 : 0, amp: 7, lx: 0, ly: 0, tlx: 0, tly: 0, paused: false, busy: 0};
+    var dirty = true, last = 0, raf = 0, sheen = document.querySelector('.hero h1');
+    function need(){ dirty = true; if(!raf && !st.paused) raf = requestAnimationFrame(frame) }
+    function frame(now){
+      raf = 0; if(st.paused || document.hidden) return;
+      var dt = Math.min(.1, (now - (last || now)) / 1000);
+      var fps = now < st.busy ? 60 : 30;    // full rate while you scroll or move, half rate when idle
+      if(!RM && now - last < 1000 / fps - 2){ raf = requestAnimationFrame(frame); return }
+      last = now;
+      if(!RM){
+        st.t += dt;
+        st.fill += (st.goal - st.fill) * (1 - Math.exp(-dt * 7));
+        st.amp = 7 + (st.amp - 7) * Math.exp(-dt * 1.6);
+        if(!FINE){ st.tlx = Math.sin(scrollY * .0011) * .6; st.tly = Math.cos(scrollY * .0007) * .3 }
+        st.lx += (st.tlx - st.lx) * (1 - Math.exp(-dt * 4)); st.ly += (st.tly - st.ly) * (1 - Math.exp(-dt * 4));
+        if(sheen) sheen.style.setProperty('--lx', (50 - st.lx * 20).toFixed(1) + '%');
+      }
+      if(ready){
+        var mid = scrollY + H * .5;
+        var col = mix(mix(PINK, RED, ss(L.about - H * .6, L.about + H * .15, mid)), PLUM, ss(L.contact - H * .6, L.contact + H * .15, mid));
+        gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uView, W, H); gl.uniform1f(U.uDpr, cv.width / W);
+        gl.uniform2f(U.uLight, st.lx, st.ly);
+        gl.uniform1f(U.uPar, (scrollY * .55) % 860); gl.uniform1f(U.uBub, scrollY % 110);
+        gl.uniform1f(U.uTime, st.t % 3600);
+        gl.uniform1f(U.uSurf, L.heroEnd - (54 + st.fill * H * .011) - scrollY);
+        gl.uniform1f(U.uAmp, st.amp); gl.uniform1f(U.uDeep, Math.min(1, scrollY / L.max));
+        gl.uniform3f(U.uJuice, col[0], col[1], col[2]);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      dirty = false;
+      if(!RM) raf = requestAnimationFrame(frame);   // the juice keeps moving
+    }
+    addEventListener('resize', size);
+    if('ResizeObserver' in window) new ResizeObserver(function(){ measure(); need() }).observe(document.body);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ last = 0; need() } });
+    size();
+    return {
+      need: function(){ st.busy = performance.now() + 1200; need() },
+      fill: function(f){ st.goal = f; need() },
+      slosh: function(){ st.amp = 26; st.busy = performance.now() + 2500; need() },
+      light: function(x, y){ st.tlx = x; st.tly = y; st.busy = performance.now() + 1200; need() },
+      pause: function(p){ st.paused = p; if(!p){ last = 0; need() } }
+    };
+  })();
+
   /* ---------- the juice box: fills as you scroll, squashes when you tap it ---------- */
   var heroBox = document.getElementById('heroBox'), sipBox = document.getElementById('sipBox'), hero = document.getElementById('hero'),
       tilt = document.getElementById('tilt'), stage = document.getElementById('stage'), tap = 0, shown = -1, intro = RM ? 12 : 0;
   function setFill(){
     var p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .7)));
     var f = RM ? 12 : Math.max(intro, tap, Math.round(p * 12));
-    if(f !== shown){ shown = f; heroBox.style.setProperty('--f', f); hero.style.setProperty('--f', f) }
+    if(f !== shown){ shown = f; heroBox.style.setProperty('--f', f); hero.style.setProperty('--f', f); if(world) world.fill(f) }
     var d = document.documentElement.scrollHeight - innerHeight;
     sipBox.style.setProperty('--f', d > 0 ? Math.round(Math.min(1, scrollY / d) * 12) : 0);
+    if(world) world.need();
   }
   if(!RM){ var iv = setInterval(function(){ intro++; setFill(); if(intro >= 3) clearInterval(iv) }, 140) }
   function squash(el){ el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit') }
+  /* tap: the box gets squeezed, and the juice it pushes out sloshes through the whole carton */
   tilt.addEventListener('click', function(){
     if(RM) return;
     tap = tap >= 12 ? 0 : Math.min(12, Math.max(tap, shown) + 3); intro = 0;
-    squash(heroBox); setFill();
+    squash(heroBox); setFill(); if(world) world.slosh();
   });
-  /* pointer tilt with a little lag, so it feels like an object, not a cursor */
+  /* pointer: the box tilts with a little lag, and the light on the foil follows the same pointer */
   if(FINE && !RM){
     var tx = 0, ty = 0, cx = 0, cy = 0, run = false;
     function loop(){
       cx += (tx - cx) * .08; cy += (ty - cy) * .08;
       tilt.style.setProperty('--ry', (cx * 12).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-cy * 9).toFixed(2) + 'deg');
-      stage.style.setProperty('--px', (-cx * 10).toFixed(1) + 'px'); stage.style.setProperty('--py', (-cy * 10).toFixed(1) + 'px');
       if(Math.abs(tx - cx) + Math.abs(ty - cy) > .002) requestAnimationFrame(loop); else run = false;
     }
     hero.addEventListener('pointermove', function(e){
@@ -1086,6 +1243,7 @@ const SHELF = {
       if(!run){ run = true; requestAnimationFrame(loop) }
     });
     hero.addEventListener('pointerleave', function(){ tx = ty = 0; if(!run){ run = true; requestAnimationFrame(loop) } });
+    if(world) addEventListener('pointermove', function(e){ world.light(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1) }, {passive: true});
   }
   document.getElementById('sip').addEventListener('click', function(){ squash(sipBox); scrollTo({top: 0, behavior: RM ? 'auto' : 'smooth'}) });
 
@@ -1096,7 +1254,9 @@ const SHELF = {
     var y = innerHeight * .4, on = -1;
     secs.forEach(function(s, i){ var r = s.getBoundingClientRect(); if(r.top < y && r.bottom > y) on = i });
     links.forEach(function(a, i){ if(i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') });
+    topBar.dataset.side = on === 1 ? 'about' : '';
   }
+  var topBar = document.querySelector('.top');
   var ticking = false;
   addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ setFill(); current(); ticking = false }) } }, {passive: true});
   addEventListener('resize', setFill); setFill(); current();
@@ -1110,14 +1270,30 @@ const SHELF = {
       : '<img src="' + m(v.img) + '" alt="' + esc(v.cap) + '" loading="lazy" decoding="async">';
     return '<figure class="' + cls + '"><div class="v" style="--r:' + v.ratio + '">' + el + '</div><figcaption>' + esc(v.cap) + '</figcaption></figure>';
   }
+  /* the outline of an element as a clip-path on the dialog, so the dialog can start as that exact shape */
+  function outline(el, rad){
+    var r = el.getBoundingClientRect(), d = dlg.getBoundingClientRect();
+    return 'inset(' + (r.top - d.top).toFixed(1) + 'px ' + (d.right - r.right).toFixed(1) + 'px ' + (d.bottom - r.bottom).toFixed(1) + 'px ' + (r.left - d.left).toFixed(1) + 'px round ' + rad + 'px)';
+  }
+  function inView(el){ var r = el.getBoundingClientRect(); return r.bottom > 40 && r.top < innerHeight - 40 && r.width > 0 }
+  var FULL = 'inset(0px 0px 0px 0px round 30px)', openSlug = null, anim = null;
+  function unfold(from){
+    if(RM || !dlg.animate) return;
+    if(anim) anim.cancel();
+    anim = dlg.animate([{clipPath: from}, {clipPath: FULL}], {duration: 760, easing: 'cubic-bezier(.24,1,.24,1)'});
+  }
   function open(slug, push, from){
     var i = PROJECTS.findIndex(function(p){ return p.slug === slug }); if(i < 0) return;
+    /* where the sheet unfolds from: the panel you pressed, or the "Next" bar inside the case */
+    var start = null, wasOpen = dlg.open;
+    if(wasOpen && from && from.classList.contains('nextp')) start = outline(from, 30);
+    openSlug = slug;
     var p = PROJECTS[i], n = PROJECTS[(i + 1) % PROJECTS.length], hv = p.visuals[0], rest = p.visuals.slice(1), hr = ratio(hv.ratio);
     var hw = hr < .8 ? '420px' : hr < 1.2 ? '760px' : '1100px';
     dlg.setAttribute('style', vars(p.flavour));
     dlg.innerHTML =
       '<div class="cbar"><button class="close" type="button"><b aria-hidden="true"></b>Close</button></div>' +
-      '<header class="head"><div class="w">' +
+      '<header class="head"><span class="lip" aria-hidden="true"></span><div class="w">' +
         '<h2 id="case-t" class="st">' + esc(p.title) + '</h2>' +
         '<p class="sum st" style="--i:1">' + esc(p.summary) + '</p>' +
         '<p class="facts st" style="--i:2">' + (p.placeholder ? 'Placeholder project. ' : '') + esc(p.type) + ', ' + esc(p.year) + '. ' + esc(and(p.tags)) + '.</p>' +
@@ -1132,21 +1308,36 @@ const SHELF = {
       '</div>' + (rest.length ? '<div class="vis">' + rest.map(fig).join('') + '</div>' : '') + '</div>' +
       '<button class="go back" type="button" data-close>All work</button>' +
       '<button class="nextp" type="button" data-open="' + n.slug + '" style="' + vars(n.flavour) + '"><span>Next</span><b>' + esc(n.title) + '</b></button>';
-    if(from){ var r = from.getBoundingClientRect(); dlg.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); dlg.style.setProperty('--oy', (r.top + r.height / 2) + 'px') }
-    if(!dlg.open){ lastFocus = from || document.activeElement; dlg.showModal(); document.body.style.overflow = 'hidden' }
-    else if(!RM){ dlg.style.animation = 'none'; void dlg.offsetWidth; dlg.style.animation = '' }
+    if(!wasOpen){
+      lastFocus = from || document.activeElement; dlg.showModal(); document.body.style.overflow = 'hidden';
+      if(world) world.pause(true);
+      var panel = document.querySelector('.flav[data-open="' + slug + '"]');
+      start = panel && inView(panel) ? outline(panel, 30) : 'inset(45% 45% 45% 45% round 30px)';
+    }
     dlg.scrollTop = 0; dlg.querySelector('.close').focus({preventScroll: true});
+    if(start) unfold(start);
     if(push !== false) history.pushState({c: slug}, '', '#work/' + slug);
     autoplay(dlg);
   }
+  /* closing folds the sheet back into the panel of the case you were reading */
   function close(push){
     if(!dlg.open) return;
-    function done(){ dlg.classList.remove('out'); dlg.close(); document.body.style.overflow = ''; dlg.innerHTML = ''; if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll: true}) }
+    var panel = openSlug && document.querySelector('.flav[data-open="' + openSlug + '"]');
+    function done(){
+      dlg.close(); if(anim) anim.cancel(); anim = null; document.body.style.overflow = ''; dlg.innerHTML = '';
+      if(world) world.pause(false);
+      var back = panel || lastFocus; if(back && back.focus) back.focus({preventScroll: true});
+    }
     if(push !== false && location.hash.indexOf('#work/') === 0) history.pushState({}, '', '#work');
-    if(RM) done(); else { dlg.classList.add('out'); setTimeout(done, 260) }
+    if(RM || !dlg.animate) return done();
+    if(panel && !inView(panel)) panel.scrollIntoView({block: 'center', behavior: 'auto'});
+    if(anim) anim.cancel();
+    var into = panel ? outline(panel, 30) : 'inset(45% 45% 45% 45% round 30px)';
+    anim = dlg.animate([{clipPath: FULL}, {clipPath: into, opacity: 1, offset: .85}, {clipPath: into, opacity: 0}], {duration: 460, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards'});
+    anim.onfinish = done;
   }
   document.addEventListener('click', function(e){
-    var o = e.target.closest('[data-open]'); if(o){ e.preventDefault(); open(o.dataset.open, true, o.closest('.flav')); return }
+    var o = e.target.closest('[data-open]'); if(o){ e.preventDefault(); open(o.dataset.open, true, o.closest('.flav') || o); return }
     if(e.target.closest('.close,[data-close]')) close();
   });
   dlg.addEventListener('cancel', function(e){ e.preventDefault(); close() });
