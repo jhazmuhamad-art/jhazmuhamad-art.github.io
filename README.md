@@ -38,6 +38,7 @@ Search `index.html` for **PROJECTS** (work: texts, `cover`, `links`, `visuals`) 
 `player/items/tool-*.webp` are the official icons of Figma, After Effects, Premiere Pro, Illustrator, Blender and Animate, unchanged, on the front of a low-poly block. They are trademarks of their owners and only show which tools Jhaz works with.
 
 ## Work in the street
+Projects with `featured: true` are shown large; keep them first in the list.
 Every project hangs somewhere outside. The places are in `SPOTS` in `player/world.js`, in the same order as PROJECTS: position, direction, height and kind of board. The picture (or video) is the project's `cover`.
 
 ## Time and weather
@@ -56,7 +57,10 @@ Click the pigeons, the parked cars, the character and the five juice packs (`AT`
 Sound starts at the first tap or key (browsers allow nothing earlier) and stays off once the visitor turns it off. `player/sound.js` makes the street: wind, city, metro, cars, gulls and rain. The song is played by YouTube's own player, which has to stay visible (at least 200 by 200 px) while it plays; the video is `SONG` in `index.html`. On a phone it plays in the menu only, where there is room. Do not replace it with an mp3 of the song without a licence.
 
 ## Colours
-`?look=blue`, `?look=orange` and `?look=green` show three cleaner colour schemes. To make one permanent, put `data-look="green"` on the `<html>` tag.
+Night blue. All colours are variables at the top of the styles in `index.html`; the blue of the 3D picture is `GRADE` in `player/world.js`. The project boards keep their own colours.
+
+## CV
+`cv/jhaz-muhamad-cv.pdf`, linked from About me and Contact. Replace the file under the same name to update it.
 
 ## Contact form
 Messages go to the address in `FORM_TO` through [FormSubmit](https://formsubmit.co). The first message from a new address or domain triggers an activation email: click the link in it once. When sending fails, visitors keep their text and get a link that opens it in their own mail app.
