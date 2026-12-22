@@ -35,6 +35,7 @@ window.PlayerWorld = function(o){
     boards.forEach(b => b.pic.map && b.pic.color.setScalar(b.lit ? .90 : (name === "work" ? .80 : .62) - .10*n)); drops.rain.visible = wet && !still; drops.snow.visible = s === 'snow' && !still; draw(0);
   }
 
+  const GRADE = {blue:'c*=vec3(.80,.95,1.24);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.12);', orange:'c*=vec3(1.18,.96,.74);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.14);', green:'c*=vec3(.96,1.02,1.12);c=c*1.07+.01;c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.22);'}[o.look] || '';
   /* two passes: scene at console resolution, then dither, glow and scale up */
   const rt = new T.WebGLRenderTarget(4, 4, {minFilter:T.LinearFilter, magFilter:T.LinearFilter}); rt.texture.encoding = T.sRGBEncoding;
   const post = new T.ShaderMaterial({depthTest:false, depthWrite:false, uniforms:{t:{value:rt.texture}, r:{value:new T.Vector2}, g0:{value:.07}}, vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
@@ -42,13 +43,13 @@ window.PlayerWorld = function(o){
     float b4(vec2 p){p=mod(floor(p),4.);float a=mod(p.x,2.),b=mod(p.y,2.),c=floor(p.x/2.),d=floor(p.y/2.);return (4.*mod(2.*b+3.*a-4.*a*b,4.)+mod(2.*d+3.*c-4.*c*d,4.)+.5)/16.;}
     void main(){vec3 c=texture2D(t,v).rgb,g=vec3(0.);vec2 px=1./r;
       for(int i=0;i<${phone ? 4 : 8};i++){float a=float(i)*${phone ? '1.5708+.4' : '.785'};vec2 q=vec2(cos(a),sin(a));g+=max(texture2D(t,v+q*px*3.).rgb-.6,0.)+max(texture2D(t,v+q*px*8.).rgb-.66,0.);}
-      c+=g*g0${phone ? '*2.' : ''};c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.12);c=(c-.5)*1.06+.5;
+      c+=g*g0${phone ? '*2.' : ''};c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.12);c=(c-.5)*1.06+.5;${GRADE}
       c=floor(c*31.+b4(v*r))/31.;gl_FragColor=vec4(c,1.);}`});
   const PS = new T.Scene, PC = new T.OrthographicCamera(-1,1,1,-1,0,1); PS.add(new T.Mesh(new T.PlaneGeometry(2,2), post));
 
   /* camera positions: [x,y,z], [look at], lens. wide = desktop, tall = phone */
   const VIEW = {
-    menu:   {wide:[[-.78,1.12,3.75],[-.62,1.08,0],34], tall:[[-.05,1.3,5.1],[0,.62,0],40]},
+    menu:   {wide:[[-.78,1.12,3.75],[-.62,1.08,0],34], tall:[[-.05,1.3,5.1],[0,.74,0],40]},
     work:   {wide:[[-1.7,1.7,1.6],[-1.9,1.62,-8],44],  tall:[[-1.7,1.7,1.6],[-1.9,1.62,-8],50]},
     about:  {wide:[[-.62,1.5,2.05],[-.42,1.42,0],34],  tall:[[-.05,1.6,3.2],[0,1.1,0],38]},
     skills: {wide:[[-.6,1.5,-2.2],[-3.2,1.35,-7],42],  tall:[[-.6,1.5,-2.2],[-3.2,1.35,-7],46]},
@@ -121,6 +122,7 @@ window.PlayerWorld = function(o){
     const free = name === 'photo' ? 0 : 1; C.position.copy(now.p); C.position.x += hx*.09*free; C.position.y += bob - hy*.05*free; C.lookAt(L.copy(now.l)); C.fov = now.f; if(shift > .001) C.setViewOffset(W, H, -shift*W, 0, W, H); else if(C.view) C.clearViewOffset(); C.updateProjectionMatrix();
     for(const n in drops) if(drops[n].material && drops[n].visible){ drops[n].position.copy(C.position); drops[n].material.uniforms.t.value = clock }
     if(mix) mix.update(dt); pose(clock, dt); if(sky3 && !still) sky3.rotation.y = 1.2 + clock*.0022; for(const f of live) f(clock);
+    if(o.tag && bones.head && name === 'menu'){ bones.head.getWorldPosition(L); L.y += .32; L.project(C); o.tag(Math.round((L.x + 1)/2*seenW), Math.round((1 - L.y)/2*seenH)) }
     R.setRenderTarget(rt); R.clear(); R.render(S, C); R.setRenderTarget(null); R.render(PS, PC);
   }
   let slow = 0, count = 0;

@@ -41,7 +41,7 @@ Search `index.html` for **PROJECTS** (work: texts, `cover`, `links`, `visuals`) 
 Every project hangs somewhere outside. The places are in `SPOTS` in `player/world.js`, in the same order as PROJECTS: position, direction, height and kind of board. The picture (or video) is the project's `cover`.
 
 ## Time and weather
-The sun follows the real height of the sun in Rotterdam. The weather comes from [Open-Meteo](https://open-meteo.com) at most every 30 minutes; no key needed, free for non-commercial use, and the link in the menu is the credit their licence asks for. If it does not answer, it is simply dry. Try it with `?hour=22&weather=rain`. Hour: 0 to 23 or `dusk`. Weather: `clear`, `cloud`, `rain`, `snow`, `fog`.
+The sun follows the real height of the sun in Rotterdam. The weather comes from [Open-Meteo](https://open-meteo.com) at most every 30 minutes; no key needed, free for non-commercial use, and the line at the end of About me is the credit their licence asks for. If it does not answer, it is simply dry. Try it with `?hour=22&weather=rain`. Hour: 0 to 23 or `dusk`. Weather: `clear`, `cloud`, `rain`, `snow`, `fog`.
 
 ## Loading screen
 1.5 seconds, once per visit, 3 at most on a slow connection. Any key or tap skips it. It does not show with reduced motion.
@@ -52,8 +52,11 @@ Real Jouz pieces, painted from the product photos. Names and shop links are in `
 ## Hidden things
 Click the pigeons, the parked cars, the character and the five juice packs (`AT` in `world.js`). Found packs are kept in the visitor's browser.
 
-## Sound
-Off until the visitor turns it on. Everything is made in the browser by `player/sound.js`: wind, city, metro and cars that follow what you see, gulls, rain and a beat. For your own track: put it in `player/` and write its name after `BEAT` at the top of that file.
+## Sound and radio
+Sound starts at the first tap or key (browsers allow nothing earlier) and stays off once the visitor turns it off. `player/sound.js` makes the street: wind, city, metro, cars, gulls and rain. The song is played by YouTube's own player, which has to stay visible (at least 200 by 200 px) while it plays; the video is `SONG` in `index.html`. On a phone it plays in the menu only, where there is room. Do not replace it with an mp3 of the song without a licence.
+
+## Colours
+`?look=blue`, `?look=orange` and `?look=green` show three cleaner colour schemes. To make one permanent, put `data-look="green"` on the `<html>` tag.
 
 ## Contact form
 Messages go to the address in `FORM_TO` through [FormSubmit](https://formsubmit.co). The first message from a new address or domain triggers an activation email: click the link in it once. When sending fails, visitors keep their text and get a link that opens it in their own mail app.
