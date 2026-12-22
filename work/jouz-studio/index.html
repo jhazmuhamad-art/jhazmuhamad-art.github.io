@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jouz Studio, Jhaz Muhamad</title>
+<meta name="description" content="My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.">
+<meta name="theme-color" content="#0f1524">
+<link rel="canonical" href="https://jhazmuhamad.com/work/jouz-studio/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jhazmuhamad.com/work/jouz-studio/">
+<meta property="og:title" content="Jouz Studio, Jhaz Muhamad">
+<meta property="og:description" content="My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.">
+<meta property="og:image" content="https://jhazmuhamad.com/work/jouz-studio/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="player/icon.png">
+<link rel="preload" href="player/fonts/squada-one.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jhaz Muhamad","url":"https://jhazmuhamad.com/","image":"https://jhazmuhamad.com/media/jhaz-portrait.webp","jobTitle":"Designer","email":"mailto:jhazmuhamad@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"},"sameAs":["https://www.instagram.com/jhzmhd/","https://www.linkedin.com/in/jhaz-muhamad"]}</script>
+<script>try{if(!sessionStorage.jhazIn&&!/^\/work\//.test(location.pathname)&&location.hash!=='#quick'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='boot'}catch(e){}</script>
+<style>
+/* =====================================================================
+   THEME — night blue, one light accent
+   ===================================================================== */
+@font-face{font-family:"Squada One";src:url("player/fonts/squada-one.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:500;src:url("player/fonts/barlow-500.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:700;src:url("player/fonts/barlow-700.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("player/fonts/barlow-condensed-700.woff2") format("woff2");font-display:swap}
+:root{
+  --ink:#080c16; --asphalt:#0f1524; --tar:#1b2438; --white:#e8eefb; --beige:#a3b5d8; --acc:#cfe0ff; --olive:#2b4a86; --paper:#e9eef7; --soft:#46536e; --rust:#ffb3a0;
+  --game:"Squada One","Impact",sans-serif;              /* titles and menu */
+  --hud:"Barlow Condensed","Arial Narrow",sans-serif;   /* labels */
+  --text:"Barlow",system-ui,sans-serif;                 /* reading */
+  --pad:clamp(20px,5vw,84px); --bar:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--asphalt)}
+body{margin:0;min-height:100svh;color:var(--white);font:500 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button,a,label,summary{touch-action:manipulation}[hidden]{display:none!important}
+h1,h2,h3{margin:0;font-family:var(--game);font-weight:400;line-height:.92;text-transform:uppercase;text-wrap:balance}p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px}main{outline:0}::selection{background:var(--olive);color:#fff}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:20px;top:-90px;z-index:90;background:var(--white);color:var(--asphalt);padding:12px 16px;font-weight:700}.skip:focus{top:16px}
+
+/* ---------- the street behind everything ---------- */
+#scene{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:#5d6b86 url("player/still-wide.webp") 50% 50%/cover no-repeat}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}#scene.on canvas{opacity:1}
+#scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 85%,transparent) 0,color-mix(in srgb,var(--ink) 62%,transparent) 30%,color-mix(in srgb,var(--ink) 0%,transparent) 56%)}
+@media(max-aspect-ratio:4/5){#scene{background-image:url("player/still-tall.webp")}#scene::after{background:linear-gradient(0deg,color-mix(in srgb,var(--ink) 93%,transparent) 0,color-mix(in srgb,var(--ink) 82%,transparent) 38%,color-mix(in srgb,var(--ink) 0%,transparent) 62%)}}
+body[data-view=work] #scene::after,body[data-view=skills] #scene::after{background:color-mix(in srgb,var(--ink) 55%,transparent)}
+/* dissolve between screens: an ordered dither, a few frames, never in the way */
+#wipe{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden;image-rendering:pixelated;background-size:16px 16px}
+#wipe.in{visibility:visible;animation:dis .16s steps(1) both}#wipe.out{visibility:visible;animation:dis .2s steps(1) reverse both}
+
+/* ---------- loading: a second and a half, once per visit ---------- */
+#loader{display:none}html.boot #loader{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) max(56px,9vh);background:var(--ink);cursor:pointer}html.boot body{overflow:hidden}
+#loader img{width:clamp(180px,22vw,320px);height:auto;margin:0 0 auto;padding-top:max(48px,9vh);box-sizing:content-box}#loader p{margin:0;font:400 clamp(30px,3.4vw,50px)/1 var(--game);text-transform:uppercase}#loader p~p{margin-top:16px;font:700 18px/1.3 var(--hud);text-transform:none;color:var(--beige)}
+.bar{height:22px;margin-top:14px;background:var(--tar)}.bar i{display:block;height:100%;background:var(--acc);width:0}
+/* walking to another place: the text steps aside for a moment */
+body.walk main,body.peek main{opacity:0}body.peek .hud{opacity:0}body.peek #scene::after{background:none!important}body.walk main *,body.peek main *{pointer-events:none!important}
+body.hit{cursor:pointer}body.night #scene:not(.on){filter:brightness(.42) saturate(.7)}
+#toast{position:fixed;z-index:60;left:50%;top:calc(var(--bar) + 18px);translate:-50% 0;margin:0;padding:13px 24px 11px;background:var(--acc);color:var(--asphalt);font:400 25px/1.05 var(--game);text-transform:uppercase;text-align:center;width:max-content;max-width:calc(100vw - 40px);visibility:hidden}#toast.on{visibility:visible;animation:roll .16s steps(4) both}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;z-index:40;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;height:var(--bar);padding:0 var(--pad);pointer-events:none}.hud>*,.hud button{pointer-events:auto}.hud>div{display:flex;align-items:center;gap:18px;pointer-events:none}.hud>div:last-child{justify-content:flex-end}
+.hud .home{display:block;width:104px}.hud .home img{width:100%;height:auto}
+.hud p{margin:0;font:700 19px/1 var(--hud);text-shadow:0 1px 4px var(--ink);white-space:nowrap}.hud time{font:400 28px/1 var(--game);letter-spacing:.02em}
+.hud button{min-height:44px;font:700 19px/1 var(--hud);text-shadow:0 1px 4px var(--ink);white-space:nowrap}#back{display:flex;align-items:center;gap:9px;padding-right:12px}.hud button:hover span,#flat:hover,#sound:hover{text-decoration:underline;text-underline-offset:5px}
+body[data-view=menu] .hud .home{visibility:hidden}
+body:is([data-view=work],[data-view=about],[data-view=skills],[data-view=contact]) .hud{background:color-mix(in srgb,var(--asphalt) 97%,transparent)}   /* never fully opaque: Chrome then cuts a strip off the canvas */
+body:is([data-view=menu],[data-view=outfit],[data-view=photo],[data-view=cheats]) .hud{background:linear-gradient(color-mix(in srgb,var(--ink) 72%,transparent),color-mix(in srgb,var(--ink) 0%,transparent))}
+body:is([data-view=project],[data-view=quick]) .hud{background:var(--paper);color:var(--asphalt)}body:is([data-view=project],[data-view=quick]) .hud :is(p,button){text-shadow:none}
+
+/* ---------- main menu ---------- */
+.screen{min-height:100svh}
+#s-menu{display:flex;flex-direction:column;justify-content:center;padding:var(--bar) var(--pad) 76px}
+#s-menu h1{position:absolute;top:22px;left:50%;translate:-50% 0;z-index:41}#s-menu h1 img{width:clamp(200px,18vw,270px);height:auto}
+/* his name on a bar above his head. The 3D moves it along, --x and --y are where it is */
+#tag{position:fixed;z-index:2;left:var(--x,65.5%);top:var(--y,17svh);translate:-50% -100%;margin:0;padding:5px 10px;background:color-mix(in srgb,var(--ink) 58%,transparent);color:var(--white);font:700 16px/1 var(--hud);white-space:nowrap}
+.menu{list-style:none;margin:0 0 0 -22px;padding:0;width:min(440px,100%)}
+.menu a{position:relative;display:block;padding:7px 22px 5px;font:400 clamp(34px,min(4vw,6.6vh),58px)/1 var(--game);text-transform:uppercase;text-decoration:none;text-shadow:0 2px 8px color-mix(in srgb,var(--ink) 70%,transparent);isolation:isolate;outline-offset:-3px}
+.menu a::before,.row::before,.slot::before,.paintb::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--acc);opacity:0}
+.menu a.sel{color:var(--asphalt);text-shadow:none}.menu a.sel::before{opacity:1;animation:roll .16s steps(4) both}
+@keyframes roll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.extra{list-style:none;display:flex;flex-wrap:wrap;gap:0 6px;margin:8px 0 0 -12px;padding:0}.extra a{display:block;padding:11px 12px;font:700 21px/1 var(--hud);text-decoration:none;text-shadow:0 1px 4px var(--ink);outline-offset:-3px}.extra a.sel{background:var(--white);color:var(--asphalt);text-shadow:none}
+.press{margin:clamp(14px,2.6vh,28px) 0 0;font:400 24px/1 var(--game);text-transform:uppercase;text-shadow:0 1px 4px var(--ink);animation:blink 1.6s steps(1) infinite}@keyframes blink{72%{opacity:.25}}
+.keys{position:fixed;z-index:30;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:4px 26px;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));font:700 16px/1.3 var(--hud);text-shadow:0 1px 4px var(--ink)}.keys p{margin:0}.keys .own{margin-left:auto}
+.keys b{font-weight:700;color:var(--beige)}#load{display:inline-block;min-width:9em;text-align:right}
+body:not([data-view=menu]) .keys{display:none}.touch{display:none}
+@media(hover:none),(pointer:coarse){.touch{display:block}.kb{display:none}.press{animation:none}}
+
+/* the radio: YouTube's own player, always in sight while it plays */
+#radio{position:fixed;z-index:35;right:var(--pad);bottom:52px;width:200px;height:200px;background:var(--ink)}#radio iframe,#radio>div{display:block;width:100%;height:100%;border:0}
+@media(max-width:899px){#radio{right:14px;bottom:calc(56px + env(safe-area-inset-bottom))}.extra a{padding-inline:9px;font-size:19px}.extra{margin-left:-9px;gap:0}body.radio .extra{max-width:calc(100vw - 222px)}body.radio .menu{width:calc(100vw - 190px)}}body[data-view=work] #radio,body[data-view=outfit] #radio{bottom:auto;top:calc(var(--bar) + 12px)}
+.credit{margin:40px 0 0!important;font-size:15px;color:var(--beige)}
+/* ---------- shared pieces ---------- */
+.paintb{position:relative;display:inline-block;isolation:isolate;padding:15px 26px 13px;color:var(--asphalt);font:400 25px/1 var(--game);text-transform:uppercase;text-decoration:none;cursor:pointer}.paintb::before{opacity:1}
+.paintb:hover{translate:4px 0}.paintb:active{translate:4px 2px}.paintb[aria-busy=true]{opacity:.6}
+.plain{display:inline-block;padding:12px 0;font-weight:700;text-underline-offset:5px}
+.panel{padding:calc(var(--bar) + 26px) var(--pad) 56px}
+.title{font-size:clamp(46px,7vw,96px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:28px}
+
+/* ---------- work: pick on the left, look on the right ---------- */
+#s-work{background:linear-gradient(color-mix(in srgb,var(--asphalt) 93%,transparent),color-mix(in srgb,var(--asphalt) 93%,transparent))}
+#s-work .title{font-size:clamp(46px,5.6vw,84px)}.pickm{display:grid;grid-template-columns:minmax(330px,5fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:start;margin-top:16px}
+.rows{list-style:none;margin:0 0 0 -18px;padding:0}
+.row{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:7px 18px 8px;text-decoration:none;outline-offset:-3px}
+.row b{font:400 clamp(27px,min(2.7vw,4.6vh),40px)/1 var(--game);text-transform:uppercase}.row span{font:700 18px/1.2 var(--hud);color:var(--beige)}.row .y{text-align:right}.row img{display:none}
+.row.sel,.row.sel span{color:var(--asphalt)}.row.sel::before{opacity:1;animation:roll .14s steps(4) both}
+.row b{grid-column:1}.row .y{grid-column:2}.row span:nth-of-type(2){grid-column:1}.row .done{grid-column:2;text-align:right}
+.row .s{display:none}.top .row{padding-block:11px 10px}.top .row b{font-size:clamp(38px,min(4.1vw,7.2vh),62px)}
+.moreh{margin:16px 18px 2px;font:700 18px/1.3 var(--hud);color:var(--beige)}.small .row{padding-block:6px 4px}.small .row b{font-size:clamp(21px,min(1.9vw,3.4vh),27px)}.small .row .k{grid-column:2;grid-row:1;text-align:right}.small .row :is(.y,.done){display:none}
+.look{position:sticky;top:calc(var(--bar) + 14px)}.look .frame{position:relative;display:block;height:min(58vh,560px);background:var(--ink)}.look :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.look p{max-width:60ch;margin:16px 0 0}.look .acts{margin-top:14px}
+@media(max-width:899px){.pickm{display:block}.look{display:none}.rows{margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 14px}.top{grid-column:span 6}.small{grid-column:span 3}.moreh{grid-column:1/-1;margin:8px 0 -18px;font:400 34px/1 var(--game);text-transform:uppercase;color:inherit}
+  .row,.top .row,.small .row{padding:0;gap:0 12px}.row img{display:block;grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;margin-bottom:12px;background:var(--ink)}.top .row b{font-size:42px}.small .row b{grid-column:1/-1;font-size:25px}.small .row .k{grid-column:1/-1;grid-row:auto;text-align:left}.small .row img{margin-bottom:9px}.row .s{display:block;grid-column:1/-1;margin-top:8px;font:500 16px/1.45 var(--text)!important;color:var(--white)!important}
+  .row.sel,.row.sel span{color:inherit}.row.sel span{color:var(--beige)}.row.sel::before{content:none}}
+@media(min-width:600px) and (max-width:899px){.top:not(:first-child){grid-column:span 3}.top:first-child img{aspect-ratio:2/1}.small{grid-column:span 2}}
+
+/* with the 3D street on, the work hangs outside: the right half stays open */
+@media(min-width:900px){body.g3 #s-work{background:linear-gradient(90deg,color-mix(in srgb,var(--asphalt) 95%,transparent) 0,color-mix(in srgb,var(--asphalt) 92%,transparent) 37%,color-mix(in srgb,var(--asphalt) 0%,transparent) 50%)}body.g3[data-view=work] #scene::after{background:none}body.g3[data-view=work] .hud{background:linear-gradient(color-mix(in srgb,var(--ink) 72%,transparent),color-mix(in srgb,var(--ink) 0%,transparent))}
+  body.g3 .look{position:fixed;top:auto;right:var(--pad);bottom:32px;width:min(52vw,860px);padding:16px 24px 18px;background:color-mix(in srgb,var(--asphalt) 93%,transparent)}body.g3 .look .frame{display:none}body.g3 .look p{margin:0}body.g3 .look .acts{margin-top:8px}
+  body.g3 .pickm{grid-template-columns:minmax(330px,36%) 1fr}}
+
+/* ---------- a project: clean, on paper ---------- */
+#s-project,#s-quick{background:var(--paper);color:var(--asphalt);padding-top:var(--bar)}#s-project :focus-visible,#s-quick :focus-visible,body:is([data-view=project],[data-view=quick]) .hud :focus-visible{outline-color:var(--asphalt)}
+.case{padding:clamp(20px,3vw,44px) var(--pad) 0}.case h1{font-size:clamp(60px,12.5vw,210px);margin-left:-.03em;outline:0}
+.sum{max-width:30ch;margin:20px 0 0;font:700 clamp(21px,2.1vw,31px)/1.24 var(--text)}
+.spec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px clamp(16px,2vw,32px);margin:30px 0 0}.spec div{grid-column:span 2}.spec div.r{grid-column:span 8}.spec dt{font:700 18px/1.3 var(--hud);color:var(--soft)}.spec dd{margin:0}
+/* in short: why, what I did, result */
+.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(26px,4vw,64px);margin:clamp(28px,3.4vw,48px) 0 0}.brief dt{font:400 clamp(26px,2.2vw,34px)/1 var(--game);text-transform:uppercase;margin-bottom:8px}.brief dd{margin:0;max-width:44ch}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;margin:clamp(48px,6vw,96px) 0 0}.ask h2{font-size:clamp(34px,4.4vw,68px);max-width:14em}.case .paintb::before,.quick .paintb::before{background:var(--asphalt)}.case .paintb,.quick .paintb{color:var(--white)}
+/* before and after, with a slider */
+.duel{margin:clamp(48px,6vw,96px) auto 0;width:min(100%,480px)}.duel>div{position:relative;overflow:hidden;touch-action:pan-y}.duel img{width:100%;height:auto}.duel img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at,50%))}
+.duel i{position:absolute;inset:0 auto 0 var(--at,50%);width:4px;margin-left:-2px;background:var(--asphalt);pointer-events:none}.duel i::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;translate:-50% -50%;background:var(--asphalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M19 15v18l-9-9zM29 15v18l9-9z' fill='%23e8eefb'/%3E%3C/svg%3E")}
+.duel input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.duel input:focus-visible~i{outline:3px solid var(--olive);outline-offset:3px}.duel p{display:flex;justify-content:space-between;margin:0 0 8px;font-weight:700}
+/* quick overview */
+.quick{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) var(--pad) 72px}.quick header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}.quick header img{width:clamp(96px,14vw,180px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 20%}.quick h1{font-size:clamp(40px,6.4vw,88px);outline:0}.quick header p{margin:12px 0 0;max-width:56ch}
+.quick h2{margin:clamp(40px,5vw,68px) 0 18px;font-size:clamp(32px,3.4vw,48px)}.trio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(18px,2.4vw,32px)}.trio img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top}.trio a{display:block;text-decoration:none}.trio b{display:block;margin:14px 0 4px;font:400 34px/1 var(--game);text-transform:uppercase}.trio a:hover b{text-decoration:underline;text-decoration-thickness:.06em}.trio p{margin:6px 0 0;font-size:16px}
+.quick .others{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px}@media(max-width:760px){.quick header{align-items:start}.quick header img{margin-top:4px}.trio{grid-template-columns:1fr}.brief{grid-template-columns:1fr}}
+#flat{font:inherit;text-shadow:inherit;padding:4px 0;text-decoration:underline;text-underline-offset:4px}.keys{align-items:center}
+.big{margin:clamp(28px,4vw,56px) 0 0}.big :is(img,video){width:auto;max-width:100%;max-height:88vh;height:auto;margin:0 auto}.big.w :is(img,video){width:100%;max-height:none}
+figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:var(--soft)}
+.tale{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(26px,4vw,64px);margin:clamp(44px,6vw,92px) 0 0}.tale h2{font-size:clamp(34px,3.2vw,50px);margin-bottom:14px}.tale h3{margin:20px 0 3px;font:700 18px/1.35 var(--text);text-transform:none}.tale h2+h3{margin-top:0}.tale p{max-width:62ch}
+.tale .go{display:block;width:fit-content;padding:14px 20px;margin:0 0 10px;background:var(--asphalt);color:var(--white);font-weight:700;text-decoration:none}.tale .go:hover{background:var(--olive)}
+.shots{display:grid;gap:clamp(24px,3vw,44px);margin:clamp(48px,6vw,96px) 0 0}.line{display:flex;gap:clamp(12px,1.8vw,28px);width:100%;margin-inline:auto}.line figure{flex:var(--r) 1 0;min-width:0;margin:0}.big{margin-inline:0}
+.line :is(img,video){width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;object-position:top}figure button{display:block;width:100%;cursor:zoom-in}figure button.film{cursor:pointer}
+.nextm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:end;margin:clamp(56px,7vw,110px) 0 0;padding:clamp(26px,4vw,56px) var(--pad);background:var(--asphalt);color:var(--white);text-decoration:none}.nextm:focus-visible{outline-color:var(--white)!important;outline-offset:-8px}
+.nextm span{display:block;font:700 20px/1.3 var(--hud);color:var(--beige)}.nextm b{font:400 clamp(48px,8vw,130px)/.9 var(--game);text-transform:uppercase}.nextm img{width:100%;aspect-ratio:4/3;object-fit:cover}.nextm:hover b{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+@media(max-width:899px){.tale{grid-template-columns:1fr}.spec div{grid-column:span 6}.spec div.r{grid-column:1/-1}.nextm{grid-template-columns:1fr}.nextm img{order:-1}}
+#zoom{border:0;padding:0;max-width:96vw;max-height:94vh;background:var(--asphalt);color:var(--white);overflow:auto}#zoom::backdrop{background:#080c16d9}#zoom img{max-width:100%;margin:0 auto;cursor:zoom-out}#zoom button{position:sticky;top:0;left:100%;display:block;min-height:48px;padding:0 18px;margin-bottom:-48px;background:var(--asphalt);font-weight:700}
+
+/* ---------- player profile ---------- */
+.half{width:min(100%,clamp(560px,57vw,920px));min-height:100svh;background:color-mix(in srgb,var(--asphalt) 94%,transparent)}   /* not fully opaque on purpose: behind a solid panel Chrome can drop the whole 3D canvas */
+.id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:start;margin-top:26px}.id img{width:clamp(104px,13vw,190px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 20%}
+.id h3{font-size:clamp(30px,3.2vw,46px)}.id p{margin:8px 0 0}
+.half section{margin-top:36px}.half section h3{margin-bottom:10px;font-size:32px}.half section p{max-width:64ch}
+.xp{margin:0;display:grid;gap:12px}.xp div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px}.xp dt{font:700 19px/1.4 var(--hud);color:var(--beige)}.xp dd{margin:0}
+@media(max-width:899px){.half{margin-top:44svh;min-height:56svh;width:100%;padding-top:30px}body[data-view=about]:not(.deep) .hud{background:none}body[data-view=about] #scene::after{background:linear-gradient(color-mix(in srgb,var(--ink) 60%,transparent),color-mix(in srgb,var(--ink) 0%,transparent)) 0 0/100% 110px no-repeat}}
+@media(max-width:480px){.xp div{grid-template-columns:1fr}}
+
+/* ---------- skills ---------- */
+#s-skills{background:linear-gradient(color-mix(in srgb,var(--asphalt) 77%,transparent),color-mix(in srgb,var(--asphalt) 77%,transparent))}
+.inv{display:grid;grid-template-columns:minmax(0,9fr) minmax(280px,4fr);gap:clamp(28px,4vw,72px);align-items:start;margin-top:24px}
+.inv h3{margin:0 0 10px;font-size:30px}.inv h3:not(:first-child){margin-top:26px}@media(min-width:1100px){.inv>div:first-child{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:0 28px;grid-auto-flow:column}.inv h3:not(:first-child){margin-top:0}}
+.slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:620px}
+.slot{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:1;background:var(--tar);padding:7%;outline-offset:3px}.slot img{width:100%;height:100%;object-fit:contain;image-rendering:auto}.slot.sel::before{opacity:1;background-size:auto 100%}.slot.sel{background:none}.slot.sel::before{background-color:var(--acc)}
+.item{position:sticky;top:calc(var(--bar) + 20px)}.item img{width:min(100%,270px);height:auto}.item h3{font-size:clamp(34px,3.4vw,52px);margin:8px 0 10px!important}.item ul{margin:0;padding:0;list-style:none}.item li a{display:inline-block;padding:8px 0;font-weight:700;text-underline-offset:5px}.item h4{margin:16px 0 2px;font:700 19px/1.3 var(--hud);color:var(--beige)}
+@media(max-width:760px){.inv{display:flex;flex-direction:column;gap:22px}.item{order:-1;position:static;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 18px;width:100%;min-height:250px;align-content:start}.item img{grid-row:1/9;width:110px}.item>*:not(img){grid-column:2}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.inv>div:first-child{width:100%}}
+
+/* ---------- outfit, photo mode, cheats ---------- */
+.side{width:min(100%,560px);min-height:100svh;padding:calc(var(--bar) + 26px) var(--pad) 56px}.side>p{margin:14px 0 0;max-width:40ch}.side h3,.side legend{margin:22px 0 4px;padding:0;font:700 20px/1.3 var(--hud);text-transform:none;color:var(--beige)}
+.fit{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;margin-left:-18px;padding:9px 18px 7px;text-align:left;font:400 clamp(25px,2.4vw,34px)/1 var(--game);text-transform:uppercase;outline-offset:-3px}.fit span{font:700 18px/1 var(--hud);text-transform:none;color:var(--beige);white-space:nowrap}
+.fit::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--acc);opacity:0}.fit.sel{color:var(--asphalt)}.fit.sel span{color:var(--asphalt)}.fit.sel::before{opacity:1;animation:roll .14s steps(4) both}
+#shop p{margin:0 0 4px}#shop a{display:block;width:fit-content;padding:9px 0;font-weight:700;text-underline-offset:5px}#shop{margin-top:22px}
+#s-photo{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#s-photo:active{cursor:grabbing}body[data-view=photo] #scene::after{background:none}.camera{position:fixed;left:var(--pad);right:var(--pad);width:fit-content;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}.camera p{margin:0;font:700 19px/1.2 var(--hud);text-shadow:0 1px 4px var(--ink)}
+body[data-view=photo] .hud :is(p,.home){visibility:hidden}#cheat fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}
+@media(max-width:899px){#s-outfit .side,#s-cheats .side{min-height:0;margin-top:50svh;padding-top:20px;background:color-mix(in srgb,var(--asphalt) 94%,transparent);width:100%}#s-outfit .title,#s-cheats .title{font-size:44px}.side>p{margin-top:8px}body:is([data-view=outfit],[data-view=cheats]) #scene::after{background:none}.side h3{margin-top:14px}}
+
+/* ---------- contact ---------- */
+.mailme{display:inline-block;margin:14px 0 0;padding:6px 0;font:700 clamp(20px,2.4vw,32px)/1.2 var(--text);text-underline-offset:6px;overflow-wrap:anywhere}
+.soc{display:flex;flex-wrap:wrap;gap:0 24px;margin:6px 0 0;padding:0;list-style:none}
+.form{display:grid;gap:18px;margin-top:28px}.form fieldset{border:0;margin:0;padding:0;min-width:0}.form legend,.field label{display:block;margin-bottom:6px;padding:0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.chips span{display:block;padding:11px 16px;background:var(--tar)}.chips input:checked+span{background:var(--white);color:var(--asphalt);font-weight:700}.chips input:focus-visible+span{outline:3px solid var(--white);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field :is(input,textarea){display:block;width:100%;min-height:52px;padding:12px 14px;border:0;border-radius:0;background:var(--paper);color:var(--asphalt);font:500 17px/1.5 var(--text);-webkit-appearance:none;appearance:none}.field textarea{min-height:150px;resize:vertical}.field ::placeholder{color:var(--soft);opacity:1}
+.form .paintb{justify-self:start}.form small,.sent p{font-size:15px}#formErr{margin:0;color:var(--rust);font-weight:700}#formErr a{display:inline-block;color:var(--white);padding:4px 0}.pot{position:absolute!important;left:-9999px}
+.sent{margin-top:32px}.sent h3{font-size:44px;outline:0;margin-bottom:10px}
+@media(max-width:899px){#s-contact .half{margin-top:0;padding-top:calc(var(--bar) + 20px)}}@media(max-width:560px){.pair{grid-template-columns:1fr}}
+
+@media(max-width:899px){:root{--bar:58px}body[data-view=menu] .hud{background:none}.hud{gap:14px}.hud p.n{display:none}
+  #s-menu{justify-content:flex-end;padding-bottom:86px}#s-menu h1{top:14px}#s-menu h1 img{width:136px}#tag{left:var(--x,49.6%);top:var(--y,18svh);font-size:15px}.hud p.t{display:none}.hud .home{width:92px}.menu a{font-size:clamp(32px,5.4svh,44px);padding-block:8px 6px}.press{font-size:20px;margin-top:10px}
+@media(max-height:720px) and (min-width:900px){.press{display:none}#s-menu h1 img{width:200px}}@media(max-height:560px) and (min-width:900px){.press{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>.screen{position:relative}</style></noscript>
+</head>
+<body data-view="project">
+<a class="skip" href="#main">Skip to content</a>
+<div id="scene" aria-hidden="true"><canvas id="world"></canvas></div><div id="wipe" aria-hidden="true"></div>
+
+<div id="loader" role="status"><img src="media/jhaz-logo.png" alt="Jhaz" width="437" height="165"><p>Loading Rotterdam</p><div class="bar"><i id="bar"></i></div><p class="kb">Press any key to skip</p><p class="touch">Tap to skip</p></div>
+<p id="toast" role="status"></p>
+
+<header class="hud">
+  <div><button type="button" id="back" hidden><svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true"><path d="M10 0v16L0 8z" fill="currentColor"/></svg><span id="backto">Menu</span></button></div>
+  <a class="home" href="#" aria-label="Main menu"><img src="media/jhaz-logo.png" alt="" width="437" height="165"></a>
+  <div><p class="n">Work <span id="count">0/8</span></p><p class="t"><span class="sr">Time in Rotterdam: </span><time id="clock">00:00</time></p><button type="button" id="sound">Play music</button></div>
+</header>
+<div id="radio" hidden></div>
+
+<main id="main" tabindex="-1">
+<!-- MAIN MENU -->
+<section class="screen" id="s-menu" aria-labelledby="name" hidden>
+  <h1 id="name"><img src="media/jhaz-logo.png" alt="Jhaz" width="437" height="165"></h1>
+  <p id="tag">Jhaz Muhamad</p>
+  <h2 id="mm" class="sr">Main menu</h2>
+  <nav aria-labelledby="mm" id="menu"><ul class="menu">
+    <li><a href="#about" class="sel">About me</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul><ul class="extra" id="extra">
+    <li><a href="#quick">Quick overview</a></li>
+    <li id="x-outfit" hidden><a href="#outfit">Outfit</a></li>
+    <li id="x-photo" hidden><a href="#photo">Photo mode</a></li>
+    <li id="x-cheats" hidden><a href="#cheats">Cheats</a></li>
+  </ul></nav>
+  <p class="press kb" aria-hidden="true">Press Enter to select</p>
+</section>
+
+<!-- WORK -->
+<section class="screen panel" id="s-work" aria-labelledby="mis-t" hidden>
+  <h2 class="title" id="mis-t" tabindex="-1">Work</h2>
+  <div class="pickm"><ul class="rows" id="rows"></ul><div class="look" id="look"></div></div>
+</section>
+
+<!-- QUICK OVERVIEW: everything a recruiter needs on one page, filled by the script -->
+<section class="screen" id="s-quick" aria-labelledby="qui-t" hidden></section>
+
+<!-- ONE PROJECT, filled by the script -->
+<article class="screen" id="s-project"><div class="case"><h1>Jouz Studio</h1><p class="sum">My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.</p><dl class="brief"><div><dt>Why</dt><dd>I wanted to put my own graphic work on fabric, and a place to test everything else I design.</dd></div><div><dt>What I did</dt><dd>Founder. Wordmark, garment graphics, campaign film, product photography and the Shopify store.</dd></div><div><dt>Result</dt><dd>An own label with drops, campaign films, a lookbook and its own Shopify store.</dd></div></dl><figure class="big"><img src="media/jouz-film.webp" alt="Campaign film, shot and cut by me"></figure><div class="tale"><section><h2>Problem</h2><p>Jouz started as a way to put my own graphic work on fabric. Two years in, it is also where I test everything else I design.</p><p>A small label from Rotterdam with one line it keeps coming back to: “From a part, to the whole truth.” It is printed on the back of the first longsleeve.</p></section><section><h2>Process</h2><h3>Drops</h3><p>The batik jersey, made for Indonesian Independence Day, became the drop that defined the label. The latest capsule goes quieter: a green heavyweight hoodie with a tone-on-tone wordmark, a yellow tee with a red diamond label on the sleeve, and a canvas crossbody bag.</p><h3>How it gets made</h3><p>Campaigns are mostly shot and cut by me: short cinematic pieces for TikTok, static graphic posts for Instagram. The store, the product pages and the sign-up flow are mine too. The latest lookbook was shot by photographer Lee.</p></section></div></div></article>
+
+<!-- ABOUT ME -->
+<section class="screen" id="s-about" aria-labelledby="pro-t" hidden><div class="half panel">
+  <h2 class="title" id="pro-t" tabindex="-1">About me</h2>
+  <div class="id"><img src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="900" loading="lazy" decoding="async">
+    <div><h3>Hi, I’m Jhaz. Designer, creative, founder.</h3><p>I design, animate and build for brands. Mostly for my own, Jouz Studio, a streetwear label where I test everything I learn. Based in Rotterdam, working across branding, digital design, motion and video.</p></div></div>
+  <section><h3>Background</h3><p>I study Communication &amp; Multimedia Design in Rotterdam and take on freelance motion and UX/UI work next to it. I grew up Dutch-speaking with an Indonesian background, which is why the drop that defined Jouz was a batik jersey for Indonesian Independence Day.</p></section>
+  <section><h3>How I work</h3><p>I learned design by having to ship it. A drop needs a wordmark, the wordmark needs a campaign, the campaign needs a film, and sometimes the film needs a tool that doesn’t exist yet. So I make that too.</p></section>
+  <section><h3>Experience</h3><dl class="xp">
+    <div><dt>2024 to now</dt><dd>Founder of Jouz Studio. Wordmark, garment graphics, campaign films and the Shopify store.</dd></div>
+    <div><dt>Now</dt><dd>Freelance motion and UX/UI work.</dd></div>
+    <div><dt>Now</dt><dd>HBO Communication &amp; Multimedia Design, Rotterdam.</dd></div></dl></section>
+  <section><h3>Interests</h3><p>Streetwear, culture and identity, and learning Arabic. That last one got out of hand and became an app.</p>
+  <!-- Waiting for Jhaz's approval before it goes on the page:
+  <p>Kickboxing and drawing.</p> --></section>
+  <div class="acts"><a class="paintb" href="#work" data-go>See my work</a><a class="plain" href="cv/jhaz-muhamad-cv.pdf" target="_blank">Download CV<span class="sr"> (PDF)</span></a><a class="plain" href="#contact">Contact</a></div>
+<p class="credit">The weather in the street is the real weather in Rotterdam, from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p>
+</div></section>
+
+<!-- SKILLS -->
+<section class="screen panel" id="s-skills" aria-labelledby="inv-t" hidden>
+  <h2 class="title" id="inv-t" tabindex="-1">Skills</h2>
+  <div class="inv"><div><h3>What I do</h3><ul class="slots" id="g-skills"></ul><h3>Tools</h3><ul class="slots" id="g-tools"></ul></div><div class="item" id="item" aria-live="polite"></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="screen" id="s-contact" aria-labelledby="con-t" hidden><div class="half panel">
+  <h2 class="title" id="con-t" tabindex="-1">Contact</h2>
+  <a class="mailme" href="mailto:jhazmuhamad@gmail.com">jhazmuhamad@gmail.com</a>
+  <ul class="soc">
+    <li><a class="plain" href="https://www.instagram.com/jhzmhd/" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a class="plain" href="https://www.linkedin.com/in/jhaz-muhamad" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a class="plain" href="https://www.instagram.com/jouz.studio/" target="_blank" rel="noopener">Jouz Studio<span class="sr"> on Instagram (opens in a new tab)</span></a></li>
+    <li><a class="plain" href="https://www.tiktok.com/@behind.jouz" target="_blank" rel="noopener">TikTok<span class="sr"> (opens in a new tab)</span></a></li>
+  </ul>
+  <p style="margin:14px 0 0">Available for freelance motion and UX/UI work, jobs and internships.</p>
+  <a class="paintb" style="margin-top:14px" href="cv/jhaz-muhamad-cv.pdf" target="_blank">Download CV<span class="sr"> (PDF)</span></a>
+  <form class="form" id="form">
+    <fieldset><legend>What’s it about?</legend><div class="chips">
+      <label><input type="radio" name="topic" value="Freelance work" checked><span>Freelance work</span></label><label><input type="radio" name="topic" value="Job or internship"><span>Job or internship</span></label><label><input type="radio" name="topic" value="Collab"><span>Collab</span></label><label><input type="radio" name="topic" value="Other"><span>Other</span></label></div></fieldset>
+    <div class="pair"><div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+      <div class="field"><label for="f-mail">Your email</label><input id="f-mail" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="you@email.com" required></div></div>
+    <div class="field"><label for="f-msg">Your message</label><textarea id="f-msg" name="message" rows="5" maxlength="5000" required></textarea></div>
+    <label class="pot" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+    <p id="formErr" role="alert" hidden></p>
+    <button class="paintb" type="submit">Send message</button>
+    <small>Your message goes to my inbox through FormSubmit. I only use your email to reply.</small>
+  </form>
+  <div class="sent" id="sent" hidden><h3 tabindex="-1">Message sent</h3><p>Thanks, it’s on its way to my inbox. I’ll reply to the email address you left.</p><a class="paintb" href="#work">Back to the work</a></div>
+</div></section>
+<!-- OUTFIT -->
+<section class="screen" id="s-outfit" aria-labelledby="out-t" hidden><div class="side">
+  <h2 class="title" id="out-t" tabindex="-1">Outfit</h2>
+  <p>Pieces from my own label, Jouz Studio.</p>
+  <div id="fits"></div><p id="shop"></p>
+</div></section>
+
+<!-- PHOTO MODE -->
+<section class="screen" id="s-photo" aria-labelledby="pho-t" hidden>
+  <h2 class="sr" id="pho-t" tabindex="-1">Photo mode</h2>
+  <div class="camera"><button type="button" class="paintb" id="snap">Save photo</button><p><span class="kb">Drag to turn, scroll to zoom</span><span class="touch">Drag to turn, pinch to zoom</span></p></div>
+</section>
+
+<!-- CHEATS: opens when all five juice packs are found -->
+<section class="screen" id="s-cheats" aria-labelledby="che-t" hidden><div class="side">
+  <h2 class="title" id="che-t" tabindex="-1">Cheats</h2>
+  <p>You found all five juice packs. The street is yours.</p>
+  <form id="cheat">
+    <fieldset><legend>Time</legend><div class="chips"><label><input type="radio" name="hour" value="" checked><span>Rotterdam now</span></label><label><input type="radio" name="hour" value="12"><span>Day</span></label><label><input type="radio" name="hour" value="dusk"><span>Sunset</span></label><label><input type="radio" name="hour" value="0"><span>Night</span></label></div></fieldset>
+    <fieldset><legend>Weather</legend><div class="chips"><label><input type="radio" name="sky" value="" checked><span>Rotterdam now</span></label><label><input type="radio" name="sky" value="clear"><span>Dry</span></label><label><input type="radio" name="sky" value="rain"><span>Rain</span></label><label><input type="radio" name="sky" value="snow"><span>Snow</span></label><label><input type="radio" name="sky" value="fog"><span>Fog</span></label></div></fieldset>
+  </form>
+</div></section>
+<noscript><ul style="padding:24px"><li><a href="work/jouz-studio/">Jouz Studio</a>: My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.</li><li><a href="work/doekoe/">Doekoe</a>: An app where young people find small paid jobs in their own neighbourhood, build work experience and save for a goal of their own.</li><li><a href="work/nour/">Nour</a>: A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.</li><li><a href="work/the-archivist/">The Archivist</a>: A new website, identity and customer journey for an archive-services bureau in Rotterdam.</li><li><a href="work/motion/">Motion work</a>: Explainers, UI animation and hand-drawn type, mostly made in After Effects.</li><li><a href="work/blender/">3D in Blender</a>: Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.</li><li><a href="work/automatte/">AutoMatte</a>: Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.</li><li><a href="work/huh/">huh.</a>: An After Effects panel for glitch transitions and text animation presets, made for my own motion work.</li></ul></noscript>
+</main>
+
+<footer class="keys"><p class="kb"><b>Arrow keys</b> Select</p><p class="kb"><b>Enter</b> Confirm</p><p class="kb"><b>Esc</b> Back</p><button type="button" id="flat">Turn 3D off</button><p class="own"><span id="load" role="status"></span> © 2026 Jhaz Muhamad</p></footer>
+<dialog id="zoom" aria-label="Enlarged image"><button type="button">Close</button><img alt=""></dialog>
+<script>
+/* =====================================================================
+   PROJECTS — the work. Add, remove or edit entries here; order = order in the list.
+   featured: true shows it large at the top of Work; keep those first.
+   brief: why, what I did, result. compare: optional before and after with a slider.
+   After a change here, run: python3 pages.py (it remakes the page of every project).
+   cover: picture (and optional short video) in the work list. visuals: the first one is the big picture.
+   ratio is width/height of the file. Files live in /media.
+   ===================================================================== */
+const PROJECTS = [
+ {
+  "slug": "jouz-studio",
+  "title": "Jouz Studio",
+  "year": "2024–now",
+  "type": "Own label",
+  "tags": [
+   "Motion",
+   "Video",
+   "Shopify"
+  ],
+  "summary": "My Rotterdam streetwear label. Wearable pieces about culture and identity, not the runway.",
+  "cover": {
+   "img": "jouz-film.webp",
+   "video": "jouz-film.mp4",
+   "ratio": "800/600"
+  },
+  "problem": [
+   "Jouz started as a way to put my own graphic work on fabric. Two years in, it is also where I test everything else I design.",
+   "A small label from Rotterdam with one line it keeps coming back to: “From a part, to the whole truth.” It is printed on the back of the first longsleeve."
+  ],
+  "process": [
+   [
+    "Drops",
+    "The batik jersey, made for Indonesian Independence Day, became the drop that defined the label. The latest capsule goes quieter: a green heavyweight hoodie with a tone-on-tone wordmark, a yellow tee with a red diamond label on the sleeve, and a canvas crossbody bag."
+   ],
+   [
+    "How it gets made",
+    "Campaigns are mostly shot and cut by me: short cinematic pieces for TikTok, static graphic posts for Instagram. The store, the product pages and the sign-up flow are mine too. The latest lookbook was shot by photographer Lee."
+   ]
+  ],
+  "outcome": [],
+  "links": [],
+  "visuals": [
+   {
+    "img": "jouz-film.webp",
+    "video": "jouz-film.mp4",
+    "ratio": "800/600",
+    "cap": "Campaign film, shot and cut by me"
+   },
+   {
+    "img": "jouz-gta.webp",
+    "video": "jouz-gta.mp4",
+    "ratio": "480/854",
+    "cap": "Campaign edit for TikTok, styled as a game menu"
+   },
+   {
+    "img": "jouz-shoot-46.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Lookbook, the striped longsleeve. Photo: Lee"
+   },
+   {
+    "img": "jouz-shoot-16.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Lookbook, tee and longsleeve. Photo: Lee"
+   },
+   {
+    "img": "jouz-running.webp",
+    "video": "jouz-running.mp4",
+    "ratio": "800/600",
+    "cap": "Running campaign film. Creative direction and edit: me. Creative producer: Godswill Ibrahim (TEGAH)"
+   },
+   {
+    "img": "jouz-flat-back.webp",
+    "video": null,
+    "ratio": "720/900",
+    "cap": "Longsleeve flat, back: “from a part”"
+   },
+   {
+    "img": "jouz-flat-front.webp",
+    "video": null,
+    "ratio": "720/900",
+    "cap": "Longsleeve flat, front with pocket patch"
+   },
+   {
+    "img": "jouz-shoot-34.webp",
+    "video": null,
+    "ratio": "733/1100",
+    "cap": "Bag with tone-on-tone wordmark. Photo: Lee"
+   },
+   {
+    "img": "jouz-shoot-63.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Neck label: “don’t spill”. Photo: Lee"
+   },
+   {
+    "img": "jouz-shoot-26.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Green heavyweight hoodie. Photo: Lee"
+   },
+   {
+    "img": "jouz-wash.webp",
+    "video": "jouz-wash.mp4",
+    "ratio": "720/540",
+    "cap": "Campaign clip, washing line"
+   },
+   {
+    "img": "jouz-shoot-72.webp",
+    "video": null,
+    "ratio": "880/1100",
+    "cap": "Lookbook, seated. Photo: Lee"
+   }
+  ],
+  "featured": true,
+  "brief": [
+   "I wanted to put my own graphic work on fabric, and a place to test everything else I design.",
+   "Founder. Wordmark, garment graphics, campaign film, product photography and the Shopify store.",
+   "An own label with drops, campaign films, a lookbook and its own Shopify store."
+  ]
+ },
+ {
+  "slug": "doekoe",
+  "title": "Doekoe",
+  "year": "2026",
+  "type": "CMD group project",
+  "tags": [
+   "UX/UI",
+   "Motion"
+  ],
+  "summary": "An app where young people find small paid jobs in their own neighbourhood, build work experience and save for a goal of their own.",
+  "cover": {
+   "img": "doekoe-hero.webp",
+   "video": null,
+   "ratio": "1000/1019"
+  },
+  "problem": [
+   "Doekoe came out of the GeldLab during Money Week: earn something on the side without a fixed job, and save while you do it. Over two design challenges we went from research to a tested prototype, a hi-fi app and a case study."
+  ],
+  "process": [
+   [
+    "Research",
+    "I took the money side: what stops young people from starting to earn or save? I compared GoHenry with Fiverr, worked through a gamification framework, read the literature and ran two focus groups. What came out: motivation is often already there. Trust and knowing what to expect at the first job are the real thresholds, and a concrete savings goal helps to keep going."
+   ],
+   [
+    "From guidelines to K2",
+    "The team set five guidelines, each with a measure: safety and support, transparency about who hires you, growth and matching, money overview and saving, inclusion and starter jobs. My part of the app, K2, is the moment it all comes together: pick a job, see what it pays and who the client is, respond, and know what happens next."
+   ],
+   [
+    "Test and iteration",
+    "In test round 1, the tester responded on their own and understood the job info, but still had questions about payment, cancelling and safety. So the hi-fi job page now says when you get paid, what the ID check means, how to cancel and where to find help, and you can ask a question before you respond. The hi-fi itself has not been tested yet, and the case study says so."
+   ]
+  ],
+  "outcome": [
+   [
+    "Case study",
+    "We published the project as a case study site in seven tabs, from brief to advice for Avres: test the hi-fi with more starters, and decide before a pilot who handles payments and how minors get paid."
+   ]
+  ],
+  "links": [
+   [
+    "Read the case study",
+    "https://doekoe.jhazmuhamad.com"
+   ],
+   [
+    "Open the clickable prototype",
+    "https://doekoe-prototype.netlify.app"
+   ]
+  ],
+  "visuals": [
+   {
+    "img": "doekoe-hifi.webp",
+    "video": "doekoe-hifi.mp4",
+    "ratio": "960/540",
+    "cap": "Hi-fi demo: K1 to K4 in one route"
+   },
+   {
+    "img": "doekoe-hero.webp",
+    "video": null,
+    "ratio": "1000/1019",
+    "cap": "K2 job list and K3 savings, hi-fi"
+   },
+   {
+    "img": "doekoe-k2-1.webp",
+    "video": null,
+    "ratio": "520/1704",
+    "cap": "K2 · Voor jou: jobs near you, with your trust route on top"
+   },
+   {
+    "img": "doekoe-k2-2.webp",
+    "video": null,
+    "ratio": "520/2104",
+    "cap": "K2 · The job page: pay, client, agreements and safety"
+   },
+   {
+    "img": "doekoe-k2-4.webp",
+    "video": null,
+    "ratio": "520/1240",
+    "cap": "K2 · Third job done: the trial period starts"
+   },
+   {
+    "img": "doekoe-k3-1.webp",
+    "video": null,
+    "ratio": "520/1165",
+    "cap": "K3 · First job done, and how much you save from it"
+   },
+   {
+    "img": "doekoe-k3-3.webp",
+    "video": null,
+    "ratio": "520/1117",
+    "cap": "K3 · Savings pots"
+   },
+   {
+    "img": "doekoe-p1.webp",
+    "video": null,
+    "ratio": "520/1603",
+    "cap": "K4 · Profile and work experience, no CV needed"
+   },
+   {
+    "img": "doekoe-w1.webp",
+    "video": null,
+    "ratio": "520/1173",
+    "cap": "Employer side: overview and responses"
+   },
+   {
+    "img": "doekoe-w7.webp",
+    "video": null,
+    "ratio": "520/1309",
+    "cap": "Employer side: who responded, and their route"
+   },
+   {
+    "img": "doekoe-casestudy.webp",
+    "video": null,
+    "ratio": "1400/875",
+    "cap": "The case study site, seven tabs"
+   },
+   {
+    "img": "doekoe-ad.webp",
+    "video": null,
+    "ratio": "460/818",
+    "cap": "Poster ad for Doekoe"
+   },
+   {
+    "img": "doekoe-video-r1.webp",
+    "video": "doekoe-video-r1.mp4",
+    "ratio": "800/450",
+    "cap": "First phase: the prototype video I animated in After Effects"
+   },
+   {
+    "img": "doekoe-inzicht-2.webp",
+    "video": null,
+    "ratio": "1000/439",
+    "cap": "Research insight: trust and knowledge, not motivation"
+   }
+  ],
+  "featured": true,
+  "brief": [
+   "Young people often do want to earn and save. Trust and not knowing what to expect at a first job hold them back.",
+   "Research on the money side, the prototype, the motion video and, in the hi-fi, K2: choosing a job and responding.",
+   "A tested prototype, a hi-fi app and a published case study for Avres. The hi-fi itself has not been tested yet."
+  ],
+  "team": "Team #HEX: Aya Achehboune, Tarun Yelagandula, Valeria Cantsheva and me. Client: Avres, with the municipalities of Gorinchem, Molenlanden and Vijfheerenlanden.",
+  "compare": {
+   "a": "doekoe-before.webp",
+   "b": "doekoe-after.webp",
+   "la": "Before, test round 1",
+   "lb": "After, hi-fi",
+   "cap": "The job page. After the test it says more about safety, the ID check and when you get the address."
+  }
+ },
+ {
+  "slug": "nour",
+  "title": "Nour",
+  "year": "2026",
+  "type": "Personal project",
+  "tags": [
+   "UX/UI"
+  ],
+  "summary": "A language app I built because I wanted to learn Arabic properly. Nour is the partner who talks back and corrects you.",
+  "cover": {
+   "img": "nour-hero.webp",
+   "video": null,
+   "ratio": "1400/788"
+  },
+  "problem": [
+   "Most language apps teach isolated sentences. I wanted grammar and vocabulary in depth, like a real course, and someone to practise with."
+  ],
+  "process": [
+   [
+    "What it does",
+    "Lessons built from real course books, a level system, and a league so friends and family can compete. Nour, the AI conversation partner, answers in Arabic, corrects you and suggests replies when you’re stuck."
+   ]
+  ],
+  "outcome": [
+   [
+    "What’s next",
+    "Indonesian and Turkish, each with its own conversation partner. The app will get a name that isn’t tied to one language."
+   ]
+  ],
+  "links": [
+   [
+    "Open the live app",
+    "https://nour-arabisch.netlify.app"
+   ]
+  ],
+  "visuals": [
+   {
+    "img": "nour-hero.webp",
+    "video": null,
+    "ratio": "1400/788",
+    "cap": "Home, Praten and Woorden, screens from the live app"
+   },
+   {
+    "img": "nour-les1.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Chapter 1: letters first, then words, drills and a chat with Nour"
+   },
+   {
+    "img": "nour-liga.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Liga: learn together with family and friends"
+   },
+   {
+    "img": "nour-home.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Home: today’s lesson, a one-minute option and the daily task"
+   },
+   {
+    "img": "nour-praten.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Praten: pick a dialect, a level and a situation"
+   },
+   {
+    "img": "nour-lezen.webp",
+    "video": null,
+    "ratio": "600/1298",
+    "cap": "Lezen: short texts, a Quran route and a listening mode"
+   }
+  ],
+  "featured": true,
+  "brief": [
+   "Most language apps teach isolated sentences. I wanted a real course, and someone to practise with.",
+   "Concept, design and build.",
+   "A live web app, installable on the phone and shared with friends and family. Indonesian and Turkish are next."
+  ]
+ },
+ {
+  "slug": "the-archivist",
+  "title": "The Archivist",
+  "year": "2026",
+  "type": "Self-initiated concept",
+  "tags": [
+   "UX/UI"
+  ],
+  "summary": "A new website, identity and customer journey for an archive-services bureau in Rotterdam.",
+  "cover": {
+   "img": "archivist-14.webp",
+   "video": null,
+   "ratio": "1400/989"
+  },
+  "problem": [
+   "An unsolicited concept, made to pitch. The site starts from the situation a visitor is in, not from the list of services the bureau offers.",
+   "The existing site does not show the care that goes into the work. I rebuilt the journey from a visitor’s first question to the moment they get in touch."
+  ],
+  "process": [
+   [
+    "From situation to service",
+    "“Herkent u dit?” opens with three situations people actually recognise: unlabelled boxes in a cellar, fragile photos that are requested more and more, a move where not everything needs keeping. Each one leads straight to the right service. The services themselves are grouped as advice, execution and knowledge."
+   ],
+   [
+    "Trust before contact",
+    "Six steps from first conversation to aftercare, an Archiefscan of three questions, team profiles filed as tabs on folders, and a short FAQ about costs and confidentiality. The contact form asks what kind of archive it is, so the first reply can already be specific."
+   ]
+  ],
+  "outcome": [
+   [
+    "Status",
+    "Concept preview, kept out of search engines. Some copy and photos are still placeholders. If it goes online, it becomes a proper paid project."
+   ]
+  ],
+  "links": [
+   [
+    "Open the concept site",
+    "https://the-archivist-concept.netlify.app"
+   ]
+  ],
+  "visuals": [
+   {
+    "img": "archivist-14.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "Header and hero of the concept, from the pitch deck"
+   },
+   {
+    "img": "archivist-15.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "“Herkent u dit?”: situations first, then the cases"
+   },
+   {
+    "img": "archivist-17.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "Archiefscan: three questions before contact"
+   },
+   {
+    "img": "archivist-19.webp",
+    "video": null,
+    "ratio": "1400/989",
+    "cap": "Nine pages, one whole: the full site map"
+   }
+  ],
+  "featured": false,
+  "brief": [
+   "The existing site does not show the care that goes into the work.",
+   "Research, concept, UX, UI, customer experience and visual identity. Nobody asked for it, I made it to pitch.",
+   "A live concept site that starts from the visitor’s situation. Some copy and photos are still placeholders."
+  ]
+ },
+ {
+  "slug": "motion",
+  "title": "Motion work",
+  "year": "2026",
+  "type": "Motion design",
+  "tags": [
+   "Motion",
+   "Video"
+  ],
+  "summary": "Explainers, UI animation and hand-drawn type, mostly made in After Effects.",
+  "cover": {
+   "img": "motion-names.webp",
+   "video": "motion-names.mp4",
+   "ratio": "960/540"
+  },
+  "problem": [
+   "Most of what I design ends up moving. These are the pieces where the motion is the work."
+  ],
+  "process": [
+   [
+    "Explainers",
+    "Two 2D explainers: one about Figma, one that breaks laser hair removal down into something simple. Short sentences on screen, one idea per shot."
+   ],
+   [
+    "UI, reverse-engineered",
+    "Apple’s UI rebuilt in motion. Every bubble, tail and notification is built and animated by hand in After Effects."
+   ],
+   [
+    "Type",
+    "Name animations, drawn frame by frame in Adobe Animate."
+   ]
+  ],
+  "outcome": [],
+  "links": [],
+  "visuals": [
+   {
+    "img": "motion-figma.webp",
+    "video": "motion-figma.mp4",
+    "ratio": "800/600",
+    "cap": "Explainer about Figma, After Effects"
+   },
+   {
+    "img": "motion-ui.webp",
+    "video": "motion-ui.mp4",
+    "ratio": "720/720",
+    "cap": "Apple’s UI, animated by hand"
+   },
+   {
+    "img": "motion-laser.webp",
+    "video": "motion-laser.mp4",
+    "ratio": "800/600",
+    "cap": "Explainer about laser hair removal"
+   },
+   {
+    "img": "motion-names.webp",
+    "video": "motion-names.mp4",
+    "ratio": "960/540",
+    "cap": "Name animations, drawn frame by frame in Adobe Animate"
+   }
+  ],
+  "featured": false,
+  "brief": [
+   "Most of what I design ends up moving. These are the pieces where the motion is the work.",
+   "Concept, design, animation and edit.",
+   "Two explainers, a hand-animated UI piece and four frame-by-frame name animations."
+  ]
+ },
+ {
+  "slug": "blender",
+  "title": "3D in Blender",
+  "year": "2026",
+  "type": "3D and product renders",
+  "tags": [
+   "Photography",
+   "3D"
+  ],
+  "summary": "Product renders and scenes built in Blender, from a shampoo brand to a wall of old TVs.",
+  "cover": {
+   "img": "blender-bare.webp",
+   "video": null,
+   "ratio": "933/1200"
+  },
+  "problem": [
+   "When a photo shoot is too expensive or impossible, I build the scene in 3D instead."
+  ],
+  "process": [
+   [
+    "Lunchbreak",
+    "A wall of retro TVs built in Blender, with live footage composited into the scene."
+   ],
+   [
+    "Bare Cosmetics",
+    "A product photo for a shampoo brand, made entirely in Blender. The bottle base comes from a Sketchfab model; the labels, materials, lighting and set are mine."
+   ]
+  ],
+  "outcome": [],
+  "links": [],
+  "visuals": [
+   {
+    "img": "blender-tvwall.webp",
+    "video": "blender-tvwall.mp4",
+    "ratio": "800/600",
+    "cap": "Lunchbreak: a wall of retro TVs, built in Blender"
+   },
+   {
+    "img": "blender-bare.webp",
+    "video": null,
+    "ratio": "933/1200",
+    "cap": "Bare Cosmetics, shampoo and conditioner"
+   },
+   {
+    "img": "blender-bare-duo.webp",
+    "video": null,
+    "ratio": "710/1000",
+    "cap": "Bare Cosmetics, studio version"
+   }
+  ],
+  "featured": false,
+  "brief": [
+   "When a photo shoot is too expensive or impossible, I build the scene in 3D instead.",
+   "Modelling, materials, lighting and render.",
+   "Product renders for Bare Cosmetics and a wall of TVs for Lunchbreak."
+  ]
+ },
+ {
+  "slug": "automatte",
+  "title": "AutoMatte",
+  "year": "2026",
+  "type": "Tool in progress",
+  "tags": [
+   "Motion",
+   "UX/UI"
+  ],
+  "summary": "Rotoscoping, shortened: a black-and-white matte of a person, clean around the hair, ready to edit in After Effects.",
+  "cover": {
+   "img": "automatte-matte.webp",
+   "video": "automatte-matte.mp4",
+   "ratio": "360/640"
+  },
+  "problem": [
+   "A matte is faster to work with than a transparent export, so the tool gives you exactly that and nothing else."
+  ],
+  "process": [
+   [
+    "Interface",
+    "Built in the same hardware family as huh.: light grey body, black screen, one big knob."
+   ]
+  ],
+  "outcome": [
+   [
+    "Next",
+    "Choosing the subject or the background before the matte is made."
+   ]
+  ],
+  "links": [],
+  "visuals": [
+   {
+    "img": "automatte-matte.webp",
+    "video": "automatte-matte.mp4",
+    "ratio": "360/640",
+    "cap": "Matte output: black and white, ready to use as a track matte"
+   }
+  ],
+  "featured": false,
+  "brief": [
+   "A matte is faster to work with than a transparent export, so the tool gives you exactly that.",
+   "Concept and interface design.",
+   "A working black-and-white matte, clean around the hair. Still in progress."
+  ]
+ },
+ {
+  "slug": "huh",
+  "title": "huh.",
+  "year": "2026",
+  "type": "Tool in progress",
+  "tags": [
+   "Motion",
+   "UX/UI"
+  ],
+  "summary": "An After Effects panel for glitch transitions and text animation presets, made for my own motion work.",
+  "cover": {
+   "img": "huh-ae.webp",
+   "video": "huh-ae.mp4",
+   "ratio": "1000/690"
+  },
+  "problem": [
+   "I kept rebuilding the same glitch transitions by hand. So I started a plugin that does them, and turns text animations I like into presets."
+  ],
+  "process": [
+   [
+    "Interface",
+    "The panel looks like a piece of hardware: a small screen, keycaps and one big knob. Soft, tactile, and quick to read while you’re deep in a timeline."
+   ]
+  ],
+  "outcome": [
+   [
+    "Status",
+    "In development. More transition types beyond glitch are planned."
+   ]
+  ],
+  "links": [],
+  "visuals": [
+   {
+    "img": "huh-ae.webp",
+    "video": "huh-ae.mp4",
+    "ratio": "1000/690",
+    "cap": "The panel docked in After Effects"
+   },
+   {
+    "img": "huh-panel.webp",
+    "video": "huh-panel.mp4",
+    "ratio": "330/590",
+    "cap": "Panel interface: screen, keycaps, one big knob"
+   },
+   {
+    "img": "huh-screen.webp",
+    "video": null,
+    "ratio": "330/590",
+    "cap": "The screen tells you what each key just did"
+   }
+  ],
+  "featured": false,
+  "brief": [
+   "I kept rebuilding the same glitch transitions by hand.",
+   "Concept, interface design, transition and preset design.",
+   "Glitch transitions work. In development, more transition types are planned."
+  ]
+ }
+];
+/* SKILLS AND TOOLS — img is a file in player/items, used links to projects by slug */
+const SKILLS = [
+ {name:'Branding', img:'spray', text:'Wordmarks, garment graphics and visual identity.', used:['jouz-studio','the-archivist']},
+ {name:'Creative direction', img:'clapper', text:'Campaigns, from the idea to the last cut.', used:['jouz-studio']},
+ {name:'UX/UI design', img:'phone', text:'From research and prototypes to a finished interface.', used:['doekoe','the-archivist','nour','automatte','huh']},
+ {name:'Motion graphics', img:'tv', text:'Explainers, UI animation and hand-drawn type.', used:['motion','doekoe','jouz-studio']},
+ {name:'Video editing', img:'camcorder', text:'Campaign films and short cinematic pieces for TikTok.', used:['jouz-studio','motion']},
+ {name:'Product photography', img:'camera', text:'Product photos for my own label.', used:['jouz-studio']},
+ {name:'3D', img:'model', text:'Product renders and scenes, for when a photo shoot is too expensive or impossible.', used:['blender']},
+ {name:'Shopify development', img:'bag', text:'The Jouz Studio store: product pages and the sign-up flow.', used:['jouz-studio']}
+];
+const TOOLS = [
+ {name:'Figma', img:'tool-figma', text:'For interfaces and prototypes.', used:[]},
+ {name:'After Effects', img:'tool-ae', text:'For almost everything that moves, and for the tools I build around it.', used:['motion','doekoe','huh','automatte']},
+ {name:'Premiere Pro', img:'tool-pr', text:'For cutting video.', used:[]},
+ {name:'Illustrator', img:'tool-ai', text:'For vector work.', used:[]},
+ {name:'Blender', img:'tool-blender', text:'For modelling, materials, lighting and render.', used:['blender']},
+ {name:'Adobe Animate', img:'tool-an', text:'For type drawn frame by frame.', used:['motion']}
+];
+</script>
+<script>
+(function(){
+  var d = document, body = d.body, $ = function(i){ return d.getElementById(i) }, all = function(s, r){ return [].slice.call((r || d).querySelectorAll(s)) };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, FINE = matchMedia('(hover: hover) and (pointer: fine)').matches, N = PROJECTS.length, WIDE = matchMedia('(min-width: 900px)');
+  function m(n){ return 'media/' + n }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
+  function ratio(r){ var a = r.split('/'); return a[0] / a[1] }
+  function index(s){ return PROJECTS.findIndex(function(p){ return p.slug === s }) }
+
+  /* ---------- save game: which projects you have opened, kept in this browser ---------- */
+  var seen = []; try{ seen = JSON.parse(localStorage.jhazSave || '[]').filter(function(s){ return index(s) > -1 }) }catch(e){}
+  function save(s){ if(s && seen.indexOf(s) < 0){ seen.push(s); try{ localStorage.jhazSave = JSON.stringify(seen) }catch(e){} } $('count').textContent = seen.length + '/' + N; all('.done').forEach(function(x){ x.textContent = seen.indexOf(x.dataset.s) > -1 ? 'Seen' : '' }) }
+
+  /* ---------- clock: real time in Rotterdam ---------- */
+  function tick(){ var t = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Amsterdam'}).format(new Date()); if($('clock').textContent !== t) $('clock').textContent = t } tick(); setInterval(tick, 5000);
+
+  /* ---------- sound: off until you turn it on. Two square waves, no files ---------- */
+  var ac = null, on = false;
+  function beep(notes){ if(!on) return; var t = ac.currentTime; notes.forEach(function(n){ var o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; o.type = 'square'; o.frequency.value = n[0]; g.gain.setValueAtTime(.05, t + n[1]); g.gain.exponentialRampToValueAtTime(.0005, t + n[1] + n[2]); o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t + n[1]); o.stop(t + n[1] + n[2]) }) }
+  var SFX = {pack:[[523,0,.08],[659,.08,.08],[784,.16,.08],[1047,.24,.22]], car:[[880,0,.09],[660,.12,.09],[880,.24,.09],[660,.36,.12]], bird:[[1200,0,.04],[1500,.05,.04],[1300,.1,.05]]};   // only for things in the street, the menu itself is silent
+  /* music and street sound: off until you ask for it. Choose it once and it comes back at your first tap next time */
+  function sound(v){ if(on === v) return; on = v; if(on && !ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if(on) ac.resume(); $('sound').textContent = on ? 'Stop music' : 'Play music'; street(); radio() }
+  function wanted(){ try{ return localStorage.jhazSound === 'on' }catch(e){ return false } }
+  $('sound').onclick = function(){ var v = !on; try{ localStorage.jhazSound = v ? 'on' : 'off' }catch(e){} sound(v) };
+  function first(e){ if(e.target.closest && e.target.closest('#sound')) return; if(e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) return; ['click','keydown'].forEach(function(n){ removeEventListener(n, first) }); if(wanted()) sound(true) }
+  ['click','keydown'].forEach(function(n){ addEventListener(n, first) });
+
+  /* the radio: the song through YouTube's own player. On a phone it only plays where there is room for the player */
+  var SONG = 'GfWZYD8ueQg', yt = null, ytOk = false;   // N.E.R.D, Run To The Sun, from their own channel
+  function radio(){
+    var room = view !== 'photo' && view !== 'cheats' && view !== 'quick' && (WIDE.matches || view === 'menu'), play = on && room; $('radio').hidden = !play; body.classList.toggle('radio', play);
+    if(yt){ if(ytOk) play ? yt.playVideo() : yt.pauseVideo(); return } if(!play || radio.asked) return; radio.asked = 1;
+    window.onYouTubeIframeAPIReady = function(){ var el = d.createElement('div'); $('radio').append(el); yt = new YT.Player(el, {host:'https://www.youtube-nocookie.com', videoId:SONG, width:200, height:200, playerVars:{playsinline:1, loop:1, playlist:SONG, rel:0}, events:{onReady:function(){ ytOk = true; var f = $('radio').querySelector('iframe'); if(f) f.title = 'Radio: Run To The Sun by N.E.R.D on YouTube'; yt.setVolume(55); radio() }, onError:function(e){ console.warn('Radio:', e.data); $('radio').remove(); yt = null; radio = function(){} }}}) };
+    var s = d.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = function(){ $('radio').hidden = true }; d.head.append(s);
+  }
+  var STREET = null;
+  function street(){ if(STREET) return on ? STREET.on() : STREET.off(); if(!on || street.asked) return; street.asked = 1; var s = d.createElement('script'); s.src = 'player/sound.js'; s.onload = function(){ STREET = StreetSound(ac, function(){ return G && G.sense }, function(){ return now }); street() }; s.onerror = function(){ street.asked = 0 }; d.head.append(s) }
+  d.addEventListener('visibilitychange', function(){ if(ac) d.hidden ? ac.suspend() : on && ac.resume() });
+
+  /* ---------- Rotterdam now: height of the sun and the weather outside. Try it with ?hour=22&weather=rain ---------- */
+  var ask = new URLSearchParams(location.search), force = {hour:ask.get('hour') || '', sky:ask.get('weather') || ''}, wx = null, now = {n:0, warm:0, sky:''};
+  function sunHeight(t){ var r = Math.PI/180, n = t/864e5 - 10957.5, g = (357.528 + .9856003*n)*r, l = (280.46 + .9856474*n + 1.915*Math.sin(g) + .02*Math.sin(2*g))*r, e = 23.439*r, dec = Math.asin(Math.sin(e)*Math.sin(l)), ra = Math.atan2(Math.cos(e)*Math.sin(l), Math.cos(l)), h = (280.46062 + 360.98564737*n + 4.48)*r - ra, la = 51.92*r; return Math.asin(Math.sin(la)*Math.sin(dec) + Math.cos(la)*Math.cos(dec)*Math.cos(h))/r }
+  function kind(c){ return c >= 95 || (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 'rain' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : c === 45 || c === 48 ? 'fog' : c === 3 ? 'cloud' : '' }
+  function outside(){
+    var a = force.hour === 'dusk' ? -1.5 : force.hour !== '' ? ({12:30, 0:-30}[force.hour] || Math.sin((+force.hour - 6.5)/12*Math.PI)*22 - 2) : sunHeight(Date.now()), k = Math.max(0, Math.min(1, (3 - a)/9)), sky = force.sky ? force.sky.replace('clear', '') : wx ? kind(wx.c) : '';
+    now = {n:k*k*(3 - 2*k), warm:Math.max(0, 1 - Math.abs(a - 1)/6)*(sky && sky !== 'cloud' ? .25 : sky ? .5 : 1), sky:sky}; body.classList.toggle('night', now.n > .5); if(G) G.env(now);
+  }
+  function weather(){
+    var old = null; try{ old = JSON.parse(localStorage.jhazWx || 'null') }catch(e){}
+    if(old && Date.now() - old.at < 18e5) return told(old);
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=51.92&longitude=4.48&current=temperature_2m,weather_code').then(function(r){ return r.json() }).then(function(j){ var x = {t:Math.round(j.current.temperature_2m), c:j.current.weather_code, at:Date.now()}; if(isNaN(x.t)) return; try{ localStorage.jhazWx = JSON.stringify(x) }catch(e){} told(x) }).catch(function(){})
+  }
+  function told(x){ wx = x; outside() }
+
+  /* ---------- lists you move through with arrows, mouse or touch ---------- */
+  function pick(list, i, focus){ var a = all('.pickable', list), n = a.length; if(!n) return; i = (i + n) % n; if(!a[i].classList.contains('sel')){ a.forEach(function(x, k){ x.classList.toggle('sel', k === i) }); if(list.onpick) list.onpick(i) } if(focus) a[i].focus({preventScroll:list === menu}) }
+  function at(list){ return Math.max(0, all('.pickable', list).findIndex(function(x){ return x.classList.contains('sel') })) }
+  function listen(list){
+    list.addEventListener('pointerover', function(e){ var x = e.target.closest('.pickable'); if(x && e.pointerType === 'mouse') pick(list, all('.pickable', list).indexOf(x)) });
+    list.addEventListener('focusin', function(e){ var x = e.target.closest('.pickable'); if(x) pick(list, all('.pickable', list).indexOf(x)) });
+  }
+  var menu = $('menu'), rows = $('rows'), inv = d.querySelector('.inv > div'), fits = $('fits'); all('a', menu).forEach(function(a){ a.classList.add('pickable') });
+  menu.onpick = function(i){ if(G) G.look(-.8, (Math.min(i, 4) - 1.6)*.3) };
+
+  /* ---------- work ---------- */
+  rows.innerHTML = PROJECTS.map(function(p, i){ return (!p.featured && i && PROJECTS[i-1].featured ? '<li class="moreh">More work</li>' : '') + '<li class="' + (p.featured ? 'top' : 'small') + '"><a class="row pickable' + (i ? '' : ' sel') + '" href="work/' + p.slug + '/"><img src="' + m(p.cover.img) + '" alt="" loading="lazy" decoding="async"><b>' + esc(p.title) + '</b><span class="y">' + esc(p.year) + '</span><span class="k">' + esc(p.type) + '</span><span class="done" data-s="' + p.slug + '"></span>' + (p.featured ? '<span class="s">' + esc(p.summary) + '</span>' : '') + '</a></li>' }).join('');
+  rows.addEventListener('pointerdown', function(e){ var x = e.target.closest('.pickable'); if(x && G) G.preload(all('.pickable', rows).indexOf(x)) }, {passive:true});
+  var hang = 0;
+  rows.onpick = function(i){
+    var p = PROJECTS[i]; if(G && view === 'work' && WIDE.matches){ clearTimeout(hang); hang = setTimeout(function(){ if(view === 'work') G.board(i) }, 110) } $('look').innerHTML = '<a class="frame" href="work/' + p.slug + '/" tabindex="-1" aria-hidden="true"><img src="' + m(p.cover.img) + '" alt="">' + (p.cover.video && FINE && !RM && !G ? '<video src="' + m(p.cover.video) + '" muted loop playsinline autoplay></video>' : '') + '</a><p>' + esc(p.summary) + '</p><div class="acts"><a class="paintb" href="work/' + p.slug + '/">Open project</a></div>';
+  };
+
+  /* ---------- one project ---------- */
+  function media(v, big){
+    return v.video ? '<button type="button" class="film" aria-label="Pause or play: ' + esc(v.cap) + '"><video src="' + m(v.video) + '" poster="' + m(v.img) + '" muted loop playsinline preload="none"' + (big ? ' width="' + v.ratio.split('/')[0] + '" height="' + v.ratio.split('/')[1] + '"' : '') + '></video></button>'
+      : '<button type="button" data-zoom="' + m(v.img) + '" aria-label="Enlarge: ' + esc(v.cap) + '"><img src="' + m(v.img) + '" alt="' + esc(v.cap) + '" width="' + v.ratio.split('/')[0] + '" height="' + v.ratio.split('/')[1] + '"' + (big ? '' : ' loading="lazy"') + ' decoding="async"></button>';
+  }
+  /* pictures keep their own shape: rows of equal height, very long screens are cut and open in full */
+  function lines(vs, W){
+    var r = vs.map(function(v){ return Math.max(.5, Math.min(2.4, ratio(v.ratio))) }), n = r.length, want = W > 1000 ? 560 : W > 600 ? 420 : 320, best = [0], cut = [0];
+    for(var i = 1; i <= n; i++){ best[i] = 1e12; for(var j = i - 1, sum = 0; j >= 0 && i - j <= 5; j--){ sum += r[j]; var c = best[j] + Math.pow(Math.log((W - 24*(i-j-1)) / sum / want), 2); if(c < best[i]){ best[i] = c; cut[i] = j } } }
+    var out = []; for(i = n; i > 0; i = cut[i]) out.unshift([cut[i], i]);
+    return out.map(function(x){ var s = 0; for(var k = x[0]; k < x[1]; k++) s += r[k]; var max = Math.round(820*s + 24*(x[1]-x[0]-1)); return '<div class="line"' + (max < W ? ' style="max-width:' + max + 'px"' : '') + '>' + vs.slice(x[0], x[1]).map(function(v, k){ return '<figure style="--r:' + r[x[0]+k].toFixed(3) + '">' + media(v) + '<figcaption>' + esc(v.cap) + '</figcaption></figure>' }).join('') + '</div>' }).join('');
+  }
+  function pairs(a){ return a.map(function(x){ return '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p>' }).join('') }
+  var cur = null, plan = '';
+  function project(i){
+    var p = PROJECTS[i], q = PROJECTS[(i+1) % N], v = p.visuals[0]; cur = p; plan = '';
+    $('s-project').innerHTML = '<div class="case"><h1 id="case-t" tabindex="-1">' + esc(p.title) + '</h1><p class="sum">' + esc(p.summary) + '</p>' +
+      '<dl class="brief"><div><dt>Why</dt><dd>' + esc(p.brief[0]) + '</dd></div><div><dt>What I did</dt><dd>' + esc(p.brief[1]) + '</dd></div><div><dt>Result</dt><dd>' + esc(p.brief[2]) + '</dd></div></dl>' +
+      '<dl class="spec"><div><dt>Category</dt><dd>' + esc(p.type) + '</dd></div><div><dt>Year</dt><dd>' + esc(p.year) + '</dd></div>' + (p.team ? '<div class="r"><dt>Team and client</dt><dd>' + esc(p.team) + '</dd></div>' : '') + '</dl>' +
+      '<figure class="big' + (ratio(v.ratio) > 1.2 ? ' w' : '') + '">' + media(v, 1) + '<figcaption>' + esc(v.cap) + '</figcaption></figure>' +
+      '<div class="tale"><section><h2>Problem</h2>' + p.problem.map(function(t){ return '<p>' + esc(t) + '</p>' }).join('') + '</section><section><h2>Process</h2>' + pairs(p.process) + '</section>' + (p.outcome.length || p.links.length ? '<section><h2>Outcome</h2>' + pairs(p.outcome) + p.links.map(function(l){ return '<a class="go" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '<span class="sr"> (opens in a new tab)</span></a>' }).join('') + '</section>' : '') + '</div>' +
+      (p.compare ? '<figure class="duel"><p><span>' + esc(p.compare.la) + '</span><span>' + esc(p.compare.lb) + '</span></p><div><img src="' + m(p.compare.a) + '" alt="' + esc(p.compare.la) + '" width="520" height="1040"><img src="' + m(p.compare.b) + '" alt="' + esc(p.compare.lb) + '" width="520" height="1040"><input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"><i></i></div><figcaption>' + esc(p.compare.cap) + '</figcaption></figure>' : '') +
+      '<div class="shots"></div><div class="ask"><h2>Need something like this?</h2><a class="paintb" href="#contact/' + p.slug + '">Send me a message</a></div></div><a class="nextm" href="work/' + q.slug + '/"><span><span>Next project</span><b>' + esc(q.title) + '</b></span><img src="' + m(q.cover.img) + '" alt="" loading="lazy"></a>';
+  }
+  function lay(){ var el = d.querySelector('.shots'); if(!el || !cur || view !== 'project') return; var h = lines(cur.visuals.slice(1), el.clientWidth), k = h.replace(/ style="max[^"]*"/g, ''); if(k !== plan){ plan = k; el.innerHTML = h } films() }
+  $('s-project').addEventListener('input', function(e){ if(e.target.type === 'range') e.target.parentNode.style.setProperty('--at', e.target.value + '%') });
+  var vio = null;
+  function films(){ if(vio) vio.disconnect(); if(RM || !('IntersectionObserver' in window)) return; vio = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if(x.isIntersecting && !v.dataset.off) v.play().catch(function(){}); else v.pause() }) }, {threshold:.25}); all('#s-project video').forEach(function(v){ vio.observe(v) }) }
+  $('s-project').addEventListener('click', function(e){ var f = e.target.closest('.film'), z = e.target.closest('[data-zoom]');
+    if(f){ var v = f.firstChild; if(v.paused){ delete v.dataset.off; v.play() } else { v.dataset.off = 1; v.pause() } }
+    if(z){ var im = $('zoom').querySelector('img'); im.src = z.dataset.zoom; im.alt = z.firstChild.alt; $('zoom').showModal(); $('zoom').scrollTop = 0 } });
+  $('zoom').onclick = function(){ this.close() };
+
+  /* ---------- quick overview ---------- */
+  $('s-quick').innerHTML = '<div class="quick"><header><img src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="900" loading="lazy"><div><h1 id="qui-t" tabindex="-1">Jhaz Muhamad</h1><p>Designer, creative and founder from Rotterdam. I study Communication &amp; Multimedia Design, run my own label Jouz Studio and take on freelance motion and UX/UI work. Available for internships, jobs and freelance.</p></div></header><div class="acts"><a class="paintb" href="cv/jhaz-muhamad-cv.pdf" target="_blank">Download CV<span class="sr"> (PDF)</span></a><a class="plain" href="#contact">Send me a message</a><a class="plain" href="mailto:jhazmuhamad@gmail.com">jhazmuhamad@gmail.com</a><a class="plain" href="https://www.linkedin.com/in/jhaz-muhamad" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></div><h2>Best work</h2><ul class="trio">' +
+    PROJECTS.filter(function(p){ return p.featured }).map(function(p){ return '<li><a href="work/' + p.slug + '/"><img src="' + m(p.cover.img) + '" alt="" width="800" height="600" loading="lazy" decoding="async"><b>' + esc(p.title) + '</b>' + esc(p.type) + ', ' + esc(p.year) + '<p>' + esc(p.brief[1]) + '</p></a></li>' }).join('') + '</ul><h2>More work</h2><ul class="others">' + PROJECTS.filter(function(p){ return !p.featured }).map(function(p){ return '<li><a class="plain" href="work/' + p.slug + '/">' + esc(p.title) + '</a></li>' }).join('') +
+    '</ul><h2>What I do</h2><p>' + SKILLS.map(function(s){ return esc(s.name) }).join(', ') + '.</p><p>Tools: ' + TOOLS.map(function(s){ return esc(s.name) }).join(', ') + '.</p></div>';
+
+  /* ---------- skills ---------- */
+  var ITEMS = SKILLS.concat(TOOLS);
+  function slot(x, i){ return '<li><button type="button" class="slot pickable' + (i ? '' : ' sel') + '" aria-label="' + esc(x.name) + '"><img src="player/items/' + x.img + '.webp" alt="" width="224" height="224"></button></li>' }
+  $('g-skills').innerHTML = SKILLS.map(slot).join(''); $('g-tools').innerHTML = TOOLS.map(function(x, i){ return slot(x, i + 1) }).join('');
+  inv.onpick = function(i){ var x = ITEMS[i]; $('item').innerHTML = '<img src="player/items/' + x.img + '.webp" alt="" width="224" height="224"><h3>' + esc(x.name) + '</h3><p>' + esc(x.text) + '</p>' + (x.used.length ? '<h4>Used in</h4><ul>' + x.used.map(function(s){ return '<li><a href="work/' + s + '/">' + esc(PROJECTS[index(s)].title) + '</a></li>' }).join('') + '</ul>' : '') };
+  inv.addEventListener('click', function(e){ var x = e.target.closest('.slot'); if(x) pick(inv, all('.slot').indexOf(x)) });
+
+  /* ---------- outfit: the pieces and their page in the shop ---------- */
+  var SHOP = false;   // the webshop is behind a password. Set to true once jouzstudio.com is open, then every piece links to its own page
+  var FITS = [['Tops', 'top', [['late', '“Late” longsleeve', 'late-striped-longsleeve'], ['late-pink', '“Late” longsleeve pink', 'late-striped-longsleeve-pink'], ['batik', 'Batik jersey', 'jouz-football-jersey']]], ['Hats', 'hat', [['olive', 'Military hat v2', 'military-hat-v2'], ['black', 'Military hat v1', 'jouz-military-hat-streetwear']]]];
+  var fit = {top:'late', hat:'olive'}; try{ Object.assign(fit, JSON.parse(localStorage.jhazFit || '{}')) }catch(e){}
+  fits.innerHTML = FITS.map(function(g){ return '<h3>' + g[0] + '</h3>' + g[2].map(function(x){ return '<button type="button" class="fit pickable" data-k="' + g[1] + '" data-v="' + x[0] + '">' + x[1] + '<span></span></button>' }).join('') }).join(''); fits.querySelector('.fit').classList.add('sel');
+  function wear(k, v){ if(k) fit[k] = v; try{ if(k) localStorage.jhazFit = JSON.stringify(fit) }catch(e){} all('.fit').forEach(function(x){ var y = fit[x.dataset.k] === x.dataset.v; x.setAttribute('aria-pressed', y); x.lastChild.textContent = y ? 'Wearing' : '' });
+    if(SHOP) $('shop').innerHTML = FITS.map(function(g){ var x = g[2].find(function(q){ return q[0] === fit[g[1]] }) || g[2][0]; return '<a href="https://jouzstudio.com/products/' + x[2] + '" target="_blank" rel="noopener">' + x[1] + ' in the Jouz shop<span class="sr"> (opens in a new tab)</span></a>' }).join(''); else $('shop').innerHTML = '<a href="https://www.instagram.com/jouz.studio/" target="_blank" rel="noopener">See the pieces on Instagram<span class="sr"> (opens in a new tab)</span></a>'; if(G) G.dress({top:fit.top, hat:fit.hat}) }
+  fits.addEventListener('click', function(e){ var x = e.target.closest('.fit'); if(x){ pick(fits, all('.fit').indexOf(x)); wear(x.dataset.k, x.dataset.v) } });
+  [menu, rows, inv, fits].forEach(listen); inv.onpick(0); save(); wear();
+
+  /* ---------- screens ---------- */
+  var SCREENS = ['menu','about','work','project','skills','contact','outfit','photo','cheats','quick'], CAM = {menu:'menu', about:'about', work:'work', skills:'skills', contact:'contact', outfit:'outfit', photo:'photo', cheats:'outfit'}, UP = {project:'#work'};
+  var view = 'menu', G = null, busy = null, title = 'Jhaz Muhamad: The Player. Designer and founder from Rotterdam', scroll = {}, NAME = {about:'About me', work:'Work', skills:'Skills', contact:'Contact', outfit:'Outfit', photo:'Photo mode', cheats:'Cheats', quick:'Quick overview'};
+  /* the dissolve: four dither patterns, thrown away after a third of a second */
+  (function(){ var B = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5], css = ''; [4,8,12,16].forEach(function(n, k){ var c = d.createElement('canvas'); c.width = c.height = 4; var x = c.getContext('2d'); x.fillStyle = '#0f1524'; B.forEach(function(v, i){ if(v < n) x.fillRect(i % 4, i >> 2, 1, 1) }); css += k*25 + '%{background-image:url(' + c.toDataURL() + ')}' }); var s = d.createElement('style'); s.textContent = '@keyframes dis{' + css + '100%{background-image:none;background-color:#0f1524}}'; d.head.append(s) })();
+  function swap(fn){
+    if(RM){ fn(); return } clearTimeout(busy); var w = $('wipe'); w.className = 'in';
+    busy = setTimeout(function(){ fn(); w.className = 'out'; busy = setTimeout(function(){ w.className = '' }, 200) }, 150);
+  }
+  /* on a phone these screens cover the street completely, so it rests while you read and scroll */
+  function covered(v){ return v === 'project' || v === 'quick' || (!WIDE.matches && (/^(work|skills|contact)$/.test(v) || (v === 'about' && scrollY > innerHeight*.42))) }
+  var rest3d = false; function settle(v){ var r = covered(v); if(G && r !== rest3d){ rest3d = r; G.pause(r) } }
+  addEventListener('scroll', function(){ body.classList.toggle('deep', scrollY > innerHeight*.3); if(view === 'about' && !WIDE.matches) settle('about') }, {passive:true});
+  function show(v, slug, how){
+    var from = view, i = slug ? index(slug) : -1;
+    function go(){
+      scroll[from] = scrollY; view = v; if(v === 'project') project(i); else $('s-project').innerHTML = '';
+      SCREENS.forEach(function(s){ $('s-' + s).hidden = s !== v }); body.dataset.view = v; $('back').hidden = v === 'menu'; var cs = /^#contact\/([\w-]+)/.exec(here()), ci = cs ? index(cs[1]) : -1; $('backto').textContent = v === 'project' ? 'Work' : v === 'contact' && ci > -1 ? PROJECTS[ci].title : 'Menu'; radio();
+      var cn = d.querySelector('link[rel=canonical]'); cn.href = 'https://jhazmuhamad.com/' + (v === 'project' ? 'work/' + slug + '/' : ''); d.title = v === 'project' ? PROJECTS[i].title + ', Jhaz Muhamad' : NAME[v] ? NAME[v] + ', Jhaz Muhamad' : title;
+      if(v === 'project'){ lay(); save(slug); pick(rows, i) } if(v === 'contact'){ $('form').hidden = false; $('sent').hidden = true }
+      if(v === 'work' && !$('look').firstChild) rows.onpick(at(rows));   // the first cover video waits until you are here
+      scrollTo(0, how === 'back' && v === 'work' ? scroll.work || 0 : 0);
+      if(G){ settle(v); if(CAM[v]) G.view(CAM[v], !CAM[from]); if(v === 'photo') [0,1,4,6].forEach(G.preload); if(v === 'work'){ if(WIDE.matches){ PROJECTS.forEach(function(p, k){ G.preload(k) }); G.board(at(rows), from === 'project') } } }
+      if(how !== 'first'){ if(v === 'menu') pick(menu, at(menu), true); else if(v === 'work' && how === 'back') pick(rows, at(rows), true); else { var h = d.querySelector('#s-' + v + ' [tabindex="-1"]'); if(h) h.focus({preventScroll:true}) } }
+    }
+    if(how === 'first') return go(); clearTimeout(busy); body.classList.remove('walk', 'peek');
+    if(G && !RM && CAM[from] && CAM[v] && !covered(v) && !covered(from)){ body.classList.add('walk'); go(); busy = setTimeout(function(){ body.classList.remove('walk') }, 400); return }   // walk there
+    if(G && !RM && v === 'project' && from === 'work' && !WIDE.matches && how !== 'back'){ body.classList.add('peek'); rest3d = false; G.pause(false); G.view('work', true); G.board(i, true); busy = setTimeout(function(){ swap(function(){ body.classList.remove('peek'); go() }) }, 600); return }   // on a phone you first see it hang in the street
+    swap(go);
+  }
+  /* every project has its own page, /work/nour/. The other screens are #about, #work and so on. #contact/nour fills in the message */
+  function here(){ var w = /^\/work\/([\w-]+)\/?(index\.html)?$/.exec(location.pathname); return location.hash ? location.hash : w ? '#work/' + w[1] : '#' }
+  function url(h){ var w = /^#work\/([\w-]+)/.exec(h); return w ? '/work/' + w[1] + '/' + location.search : '/' + location.search + (h === '#' ? '' : h) }
+  function route(how){
+    var h = here().replace(/^#/, '').replace(/^missions/, 'work').replace(/^(start|profile)$/, 'about').replace(/^inventory$/, 'skills'), a = h.split('/');   // old links keep working
+    if(a[0] === 'work' && a[1] && index(a[1]) > -1){ if(location.hash) history.replaceState(null, '', url('#work/' + a[1])); if(view !== 'project' || !cur || cur.slug !== a[1]) show('project', a[1], how) }
+    else { var v = NAME[a[0]] ? a[0] : 'menu'; if((v === 'cheats' && packs.length < 5) || (/^(outfit|photo)$/.test(v) && !G)) v = 'menu'; if(v === 'contact') hint(a[1]); if(v !== view || how === 'first') show(v, null, how) }
+  }
+  function go(h, how){ if(here() !== h) history.pushState(null, '', url(h)); route(how || 'go') }
+  var hinted = ''; function hint(s){ var x = $('f-msg'), i = s ? index(s) : -1, t = i < 0 ? '' : 'Hi Jhaz, I saw ' + PROJECTS[i].title.replace(/\.$/, '') + ' on your site and '; if(x.value === hinted){ x.value = t; hinted = t } }
+  function back(){ var s = /^#contact\/([\w-]+)/.exec(here()); go(s && index(s[1]) > -1 ? '#work/' + s[1] : UP[view] || '#', 'back') }
+  $('back').onclick = back; addEventListener('popstate', function(){ route('back') }); d.querySelector('.skip').onclick = function(e){ e.preventDefault(); $('main').focus() };
+  d.addEventListener('click', function(e){ var a = e.target.closest('a[href^="#"],a[href^="work/"]'); if(!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || a.className === 'skip') return; e.preventDefault(); var i = all('.pickable', menu).indexOf(a); if(i > -1) pick(menu, i); go(a.getAttribute('href').replace(/^(work\/[\w-]+)\/$/, '#$1')) });
+
+  d.addEventListener('keydown', function(e){
+    if($('zoom').open || e.altKey || e.ctrlKey || e.metaKey) return; var t = e.target, typing = /^(INPUT|TEXTAREA)$/.test(t.tagName), k = e.key;
+    if(k === 'Escape'){ if(typing) return t.blur(); if(view !== 'menu') back(); return }
+    if(typing) return; var list = view === 'menu' ? menu : view === 'work' ? rows : view === 'skills' ? inv : view === 'outfit' ? fits : null, free = t === body || t.getAttribute('tabindex') === '-1' || (list && list.contains(t));
+    if(view === 'photo' && /^(Arrow|[+=-]$)/.test(k)){ e.preventDefault(); return G.orbit({ArrowLeft:-.09, ArrowRight:.09}[k] || 0, {ArrowUp:.06, ArrowDown:-.06}[k] || 0, k === '-' ? 1.08 : k === '+' || k === '=' ? .92 : 1) }
+    if(list && free && /^Arrow/.test(k)){
+      var i = at(list), step = {ArrowUp:-1, ArrowDown:1}[k] || 0;
+      if(list === inv){ var s = all('.slot'), r = s[i].getBoundingClientRect(), dir = k === 'ArrowUp' ? -1 : 1;
+        if(step){ var best = -1, bd = 1e9; s.forEach(function(x, n){ var q = x.getBoundingClientRect(), dy = (q.top - r.top) * dir; if(dy > 4){ var c = dy*3 + Math.abs(q.left - r.left); if(c < bd){ bd = c; best = n } } }); if(best < 0) best = i; e.preventDefault(); return pick(inv, best, true) }
+        step = k === 'ArrowLeft' ? -1 : 1 }
+      if(step){ e.preventDefault(); pick(list, i + step, true) } return }
+    if(k === 'Enter' && (t === body || t.getAttribute('tabindex') === '-1')){ var a = view === 'menu' ? all('.pickable', menu)[at(menu)] : view === 'work' ? all('.pickable', rows)[at(rows)] : view === 'about' ? d.querySelector('[data-go]') : null; if(a){ e.preventDefault(); a.click() } }
+  });
+
+  /* ---------- photo mode ---------- */
+  (function(){
+    var el = $('s-photo'), P = {}, gap = 0, moved = 0;
+    el.addEventListener('pointerdown', function(e){ if(e.target.closest('button')) return; P[e.pointerId] = [e.clientX, e.clientY]; moved = 0; gap = 0; try{ el.setPointerCapture(e.pointerId) }catch(x){} });
+    el.addEventListener('pointermove', function(e){ var o = P[e.pointerId]; if(!o || !G) return; var ids = Object.keys(P), dx = e.clientX - o[0], dy = e.clientY - o[1]; moved += Math.abs(dx) + Math.abs(dy); P[e.pointerId] = [e.clientX, e.clientY];
+      if(ids.length > 1){ var a = P[ids[0]], b = P[ids[1]], g = Math.hypot(a[0]-b[0], a[1]-b[1]); if(gap) G.orbit(0, 0, gap/g); gap = g } else G.orbit(dx*.006, dy*.004, 1) });
+    ['pointerup','pointercancel'].forEach(function(n){ el.addEventListener(n, function(e){ delete P[e.pointerId]; gap = 0; if(moved > 9){ drag = 1; setTimeout(function(){ drag = 0 }, 30) } }) });
+    el.addEventListener('wheel', function(e){ e.preventDefault(); if(G) G.orbit(0, 0, Math.exp(Math.max(-60, Math.min(60, e.deltaY))*.002)) }, {passive:false});
+    $('snap').onclick = function(){
+      if(!G) return; var c = G.snap(), x = c.getContext('2d'), l = d.querySelector('.home img'), w = Math.round(Math.max(c.width, c.height)*.13), pad = Math.round(w*.22); x.drawImage(l, pad, c.height - pad - w*165/437, w, w*165/437); 
+      c.toBlob(function(b){ var f = new File([b], 'jhaz-street-photo.png', {type:'image/png'}); if(!FINE && navigator.canShare && navigator.canShare({files:[f]})) return navigator.share({files:[f]}).catch(function(){}); var a = d.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href) }, 4000); toast('Photo saved') });
+    };
+  })();
+
+  /* ---------- hidden things in the street: click them ---------- */
+  var packs = [], drag = 0, tt = 0; try{ packs = JSON.parse(localStorage.jhazPacks || '[]').filter(function(x, i, a){ return x >= 0 && x < 5 && a.indexOf(x) === i }) }catch(e){}
+  function toast(s){ var t = $('toast'); t.classList.remove('on'); t.textContent = s; void t.offsetWidth; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); t.textContent = '' }, 3600) }
+  function extras(){ $('x-photo').hidden = !G; $('x-outfit').hidden = !(G && G.canDress); $('x-cheats').hidden = packs.length < 5; all('#extra a').forEach(function(a){ a.classList.toggle('pickable', !a.closest('[hidden]')) }) }
+  function open3d(t){ return G && view !== 'project' && view !== 'quick' && !$('zoom').open && !(t.closest && t.closest('a,button,input,label,textarea,.half,.side,.rows,.look,.inv,.title,.hud,.keys,dialog,#loader')) }
+  d.addEventListener('click', function(e){
+    if(drag || !open3d(e.target)) return; var h = G.hit(e.clientX, e.clientY, true); if(!h) return;
+    if(h.kind === 'pack' && packs.indexOf(h.id) < 0){ packs.push(h.id); try{ localStorage.jhazPacks = JSON.stringify(packs) }catch(x){} beep(SFX.pack); toast(packs.length < 5 ? 'Juice pack ' + packs.length + ' of 5. Find them all' : 'All 5 juice packs. Cheats unlocked'); extras() } else if(SFX[h.kind]) beep(SFX[h.kind]);
+  });
+  if(FINE){ var ht = 0; addEventListener('pointermove', function(e){ if(e.buttons || Date.now() - ht < 90) return; ht = Date.now(); body.classList.toggle('hit', !!(open3d(e.target) && G.hit(e.clientX, e.clientY, false))) }, {passive:true}) }
+  ['keydown','pointerdown'].forEach(function(n){ addEventListener(n, function(){ if(G) G.poke() }, {passive:true}) });
+  $('cheat').onchange = function(){ force.hour = this.elements.hour.value; force.sky = this.elements.sky.value; outside() };
+
+  /* ---------- contact form: sent by FormSubmit to this address, no server of our own ---------- */
+  var FORM_TO = 'jhazmuhamad@gmail.com', form = $('form');
+  form.onsubmit = function(e){
+    e.preventDefault(); var b = form.querySelector('.paintb'), err = $('formErr'); if(b.getAttribute('aria-busy')) return;
+    var f = {}; new FormData(form).forEach(function(v, k){ f[k] = String(v).trim() });
+    if(!f.name || !f.message){ var q = form.elements[f.name ? 'message' : 'name']; q.value = ''; return q.reportValidity() }
+    b.setAttribute('aria-busy', 'true'); b.textContent = 'Sending'; err.hidden = true; f._subject = 'Portfolio: ' + f.topic + ', from ' + f.name; f._template = 'table';
+    var stop = new AbortController(), t = setTimeout(function(){ stop.abort() }, 20000);
+    fetch('https://formsubmit.co/ajax/' + FORM_TO, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(f), signal:stop.signal})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status) }) })
+      .then(function(){ form.reset(); form.hidden = true; $('sent').hidden = false; $('sent').querySelector('h3').focus(); })
+      .catch(function(x){ console.warn('Contact form:', x.message); err.innerHTML = 'That did not send. Your text is still here. <a href="mailto:' + FORM_TO + '?subject=' + encodeURIComponent(f._subject) + '&body=' + encodeURIComponent(f.message + '\n\n' + f.name) + '">Send it from your own mail app</a>'; err.hidden = false })
+      .then(function(){ clearTimeout(t); b.removeAttribute('aria-busy'); b.textContent = 'Send message' });
+  };
+
+  /* ---------- the 3D street. The menu never waits for it longer than the loading screen ---------- */
+  var part = 0, booted = 0, flat = false; try{ flat = localStorage.jhaz3d === 'off' }catch(e){} if(flat) $('flat').textContent = 'Turn 3D on';
+  $('flat').onclick = function(){ try{ localStorage.jhaz3d = flat ? 'on' : 'off' }catch(e){} location.reload() };
+  function boot(){
+    if(booted++) return; if(flat){ part = 1; return }
+    try{ if((navigator.connection && navigator.connection.saveData) || !d.createElement('canvas').getContext('webgl')){ part = 1; return } }catch(e){ part = 1; return }
+    var src = ['three-r128.min.js','GLTFLoader.js','world.js'], n = 0, total = src.length + 1, L = $('load'); function step(){ part = n/total; L.textContent = 'Loading ' + Math.round(n++ / total * 100) + '%' } step(); function over(){ L.textContent = ''; part = 1 }
+    (function next(){ var f = src.shift(); if(!f) return start(); var s = d.createElement('script'); s.src = 'player/' + f; s.onload = function(){ step(); next() }; s.onerror = over; d.head.append(s) })();
+    function start(){ try{
+      var g = PlayerWorld({canvas:$('world'), still:RM, packs:packs, tag:function(x, y){ if(view === 'menu'){ var s = $('tag').style; s.setProperty('--x', x + 'px'); s.setProperty('--y', y + 'px') } }, projects:PROJECTS.map(function(p){ return {ratio:ratio(p.cover.ratio), img:m(p.cover.img), video:p.cover.video && FINE ? m(p.cover.video) : ''} })}); g.view(CAM[view] || 'menu', true);
+      g.ready.then(function(){ G = g; outside(); wear(); settle(view); if(CAM[view]) G.view(CAM[view], true); body.classList.add('g3'); $('scene').classList.add('on'); extras();
+        if(view === 'work' && WIDE.matches){ rows.onpick(at(rows)); G.board(at(rows), true) } if(/^#(outfit|photo)$/.test(location.hash) && view === 'menu') route('first');
+        setTimeout(function(){ if(FINE) [0,1,4,2,3,5,6,7].forEach(G.preload) }, 1200) }).catch(function(e){ console.warn('Street stays a picture:', e.message) }).then(over) }catch(e){ over(); console.warn('Street stays a picture:', e.message) } }
+  }
+  outside(); weather(); setInterval(outside, 6e4); setInterval(weather, 18e5);
+  if(here() !== '#') route('first');
+  var rz; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(lay, 150) });
+
+  /* loading screen: 1.5 seconds, at most 3 when the street is slow to arrive. Any key, click or tap skips it */
+  if(d.documentElement.classList.contains('boot')){
+    boot(); var t0 = performance.now(), rest = all('header, main, footer'), done = 0; rest.forEach(function(x){ x.inert = true });
+    var leave = function(e){ if(done++) return; if(e && e.type === 'keydown'){ e.preventDefault(); e.stopPropagation() } try{ sessionStorage.jhazIn = 1 }catch(x){} rest.forEach(function(x){ x.inert = false }); d.documentElement.classList.remove('boot'); removeEventListener('keydown', leave, true); var w = $('wipe'); w.className = 'out'; busy = setTimeout(function(){ w.className = '' }, 200) };
+    addEventListener('keydown', leave, true); $('loader').addEventListener('click', leave);
+    var fill = setInterval(function(){ var t = performance.now() - t0, k = Math.min(1, t/1450); $('bar').style.width = Math.round((part < 1 ? Math.min(k, .3 + part*.6) : k)*20)*5 + '%'; if((t > 1500 && part === 1) || t > 3000 || done){ clearInterval(fill); leave() } }, 50);
+  } else if(d.readyState === 'complete') boot(); else addEventListener('load', boot, {once:true});
+})();</script>
+</body>
+</html>

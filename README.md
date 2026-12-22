@@ -53,8 +53,17 @@ Real Jouz pieces, painted from the product photos. Names and shop links are in `
 ## Hidden things
 Click the pigeons, the parked cars, the character and the five juice packs (`AT` in `world.js`). Found packs are kept in the visitor's browser.
 
+## Editing projects and project pages
+Projects live in `PROJECTS` in `index.html` (plain JSON). Every project also has its own page, `/work/<slug>/`, with its own title, text and preview picture for LinkedIn, WhatsApp and Google. After any change in `index.html`, run `python3 pages.py`; it remakes those pages, the pictures and `sitemap.xml`. Do not edit files in `work/` by hand.
+
+`brief` is the three lines at the top: why, what I did, result. `compare` is an optional before and after with a slider. `#contact/<slug>` opens the contact form with that project already mentioned. `#quick` is the one-page overview for recruiters.
+
+## Switches
+- `SHOP` in `index.html`: `false` while the webshop is behind a password, then Outfit links to Instagram. Set it to `true` when the shop opens.
+- "Turn 3D off" in the menu is remembered per visitor.
+
 ## Sound and radio
-Sound starts at the first tap or key (browsers allow nothing earlier) and stays off once the visitor turns it off. `player/sound.js` makes the street: wind, city, metro, cars, gulls and rain. The song is played by YouTube's own player, which has to stay visible (at least 200 by 200 px) while it plays; the video is `SONG` in `index.html`. On a phone it plays in the menu only, where there is room. Do not replace it with an mp3 of the song without a licence.
+Off until the visitor presses Play music. That choice is remembered and comes back at the first tap of a next visit. `player/sound.js` makes the street: wind, city, metro, cars, gulls and rain. The song is played by YouTube's own player, which has to stay visible (at least 200 by 200 px) while it plays; the video is `SONG` in `index.html`. On a phone it plays in the menu only, where there is room. Do not replace it with an mp3 of the song without a licence.
 
 ## Colours
 Night blue. All colours are variables at the top of the styles in `index.html`; the blue of the 3D picture is `GRADE` in `player/world.js`. The project boards keep their own colours.
