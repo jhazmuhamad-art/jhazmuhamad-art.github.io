@@ -41,8 +41,8 @@ window.PlayerWorld = function(o){
     fragmentShader:`uniform sampler2D t;uniform vec2 r;uniform float g0;varying vec2 v;
     float b4(vec2 p){p=mod(floor(p),4.);float a=mod(p.x,2.),b=mod(p.y,2.),c=floor(p.x/2.),d=floor(p.y/2.);return (4.*mod(2.*b+3.*a-4.*a*b,4.)+mod(2.*d+3.*c-4.*c*d,4.)+.5)/16.;}
     void main(){vec3 c=texture2D(t,v).rgb,g=vec3(0.);vec2 px=1./r;
-      for(int i=0;i<8;i++){float a=float(i)*.785;vec2 q=vec2(cos(a),sin(a));g+=max(texture2D(t,v+q*px*3.).rgb-.6,0.)+max(texture2D(t,v+q*px*8.).rgb-.66,0.);}
-      c+=g*g0;c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.12);c=(c-.5)*1.06+.5;
+      for(int i=0;i<${phone ? 4 : 8};i++){float a=float(i)*${phone ? '1.5708+.4' : '.785'};vec2 q=vec2(cos(a),sin(a));g+=max(texture2D(t,v+q*px*3.).rgb-.6,0.)+max(texture2D(t,v+q*px*8.).rgb-.66,0.);}
+      c+=g*g0${phone ? '*2.' : ''};c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.12);c=(c-.5)*1.06+.5;
       c=floor(c*31.+b4(v*r))/31.;gl_FragColor=vec4(c,1.);}`});
   const PS = new T.Scene, PC = new T.OrthographicCamera(-1,1,1,-1,0,1); PS.add(new T.Mesh(new T.PlaneGeometry(2,2), post));
 
@@ -66,8 +66,8 @@ window.PlayerWorld = function(o){
   const cam = v => {
     if(v === 'photo'){ const r = orb.r, y = 1.0 + Math.sin(orb.e)*r; return {p:new T.Vector3(Math.max(-3.7, Math.sin(orb.a)*Math.cos(orb.e)*r), Math.max(.18, y), Math.cos(orb.a)*Math.cos(orb.e)*r), l:new T.Vector3(0, .98 + (4 - r)*.08, 0), f:tall ? 44 : 38, s:0} }
     if(v === 'work' && spot > -1){   /* stand in front of the board, a little to the side, so it fills the free part of the screen */
-      const b = SPOTS[spot], w = b.h*boards[spot].ratio, t = Math.tan(b.lens*Math.PI/360), A = W/H, d = Math.max(b.h / (tall ? .66 : .60), w / (A*(tall ? .84 : .50))) / 2 / t, a = (b.face + (b.turn == null ? 12 : b.turn)*(b.face === 90 ? -1 : 1))*Math.PI/180;
-      const l = new T.Vector3(...b.at); if(!tall) l.y -= b.h*.13; return {p:new T.Vector3(b.at[0] + Math.sin(a)*d, Math.max(.6, b.at[1] - b.h*.10), b.at[2] + Math.cos(a)*d), l, f:b.lens, s:tall ? 0 : .205} }
+      const b = SPOTS[spot], w = b.h*boards[spot].ratio, lens = tall ? 62 : b.lens, t = Math.tan(lens*Math.PI/360), A = W/H, d = Math.max(b.h / (tall ? .66 : .60), w / (A*(tall ? .84 : .50))) / 2 / t, a = (b.face + (b.turn == null ? 12 : b.turn)*(b.face === 90 ? -1 : 1))*Math.PI/180;
+      const l = new T.Vector3(...b.at); if(!tall) l.y -= b.h*.13; return {p:new T.Vector3(b.at[0] + Math.sin(a)*d, Math.max(.6, b.at[1] - b.h*.10), b.at[2] + Math.cos(a)*d), l, f:lens, s:tall ? 0 : .205} }
     const c = VIEW[v][tall ? 'tall' : 'wide']; return {p:new T.Vector3(...c[0]), l:new T.Vector3(...c[1]), f:c[2], s:0} };
   /* walking from place to place: half a second, around the character and never through him */
   function travel(cut){
@@ -76,13 +76,16 @@ window.PlayerWorld = function(o){
     if(near < .85 && k > .02 && k < .98) m.x += (cx <= 0 ? -1 : 1)*(1.0 - near)*2.2;
     go = {t:0, w:0, a, m, l:now.l.clone(), f:now.f, s:shift, len:d.length()};
   }
+  /* picture lines and time between frames. Too slow for the device? Then it steps down by itself */
+  const STEPS = [[1, 16], [.78, 16], [.78, 33], [.64, 33]]; let step = 0, seenW = 0, seenH = 0;
   function size1(){ size(true) }
   function size(only){ only = only === true;
-    const w = o.canvas.clientWidth, h = o.canvas.clientHeight; if(!w || !h) return; tall = w / h < .8;
-    H = Math.min(h, tall ? 620 : name === 'work' && spot > -1 ? 720 : o.lines || 480); W = Math.round(H * w / h); rt.setSize(W, H); post.uniforms.r.value.set(W, H); post.uniforms.g0.value = name === 'work' && spot > -1 ? .012 : .07;
-    if(only) return; const k = Math.min(devicePixelRatio || 1, 1.5); R.setSize(Math.round(w*k), Math.round(h*k), false); C.aspect = w / h; travel(true); draw(0);
+    const w = o.canvas.clientWidth, h = o.canvas.clientHeight; if(!w || !h || (!only && w === seenW && h === seenH)) return; seenW = w; seenH = h; tall = w / h < .8;
+    const h1 = Math.min(h, Math.round((tall ? 620 : name === 'work' && spot > -1 ? 720 : o.lines || 480) * STEPS[step][0])), w1 = Math.round(h1 * w / h); post.uniforms.g0.value = name === 'work' && spot > -1 ? .012 : .07;
+    if(w1 !== W || h1 !== H){ W = w1; H = h1; rt.setSize(W, H); post.uniforms.r.value.set(W, H); R.setSize(W, H, false) }
+    if(only) return; C.aspect = w / h; travel(true); draw(0);
   }
-  function pose(t){
+  function pose(t, dt){
     if(!chr) return; if(mix){ return }
     const s = Math.sin, set = (b, x, y, z) => { if(bones[b]) bones[b].quaternion.copy(rest[b]).multiply(q.setFromEuler(e.set(x, y, z))) }, q = new T.Quaternion, e = new T.Euler;
     const br = s(t*1.55), sw = s(t*.42), g = still ? 0 : 1;
@@ -93,7 +96,7 @@ window.PlayerWorld = function(o){
     set('hips', 0, .05, .035 + g*sw*.018); set('spine', g*br*.010, hx*.06, -.02 - g*sw*.03); set('chest', g*br*.016 + .015, hx*.10 + look*.10 - .05, -.035);
     set('neck', hy*.08, hx*.16 + look*.22, 0); set('head', .03 + hy*.16 - look*.03 + g*s(t*.7)*.012, hx*.26 + look*.36, g*s(t*.5)*.015 + look*.05);
     /* a wave, or his phone when you leave him waiting */
-    const ph = act === 'phone' && !still ? 1 : 0, wv = act === 'wave' ? 1 : 0; kP += (ph - kP)*.09; kW += (wv - kW)*.16; if(act && clock > actEnd) act = '';
+    const ph = act === 'phone' && !still ? 1 : 0, wv = act === 'wave' ? 1 : 0; kP += (ph - kP)*(1 - Math.exp(-dt*2.8)); kW += (wv - kW)*(1 - Math.exp(-dt*5.2)); if(act && clock > actEnd) act = '';
     if(kP > .01){ bones.head && bones.head.quaternion.slerp(rest.head.clone().multiply(q.setFromEuler(e.set(.34, -.16, 0))), kP); set('neck', .12*kP + hy*.08*(1-kP), hx*.16*(1-kP), 0) }
     chr.updateMatrixWorld(true); const hang = g*(br*.012 + sw*.010);   /* arms hang loose, whatever pose the model was made in */
     aim('armL','foreL', [.36 + hang,-.94,-.01], 1); aim('foreL','handL', [.13 + hang*.6,-.97,.20], 1); aim('armR','foreR', [-.36 + hang,-.94,-.01], 1); aim('foreR','handR', [-.13 + hang*.6,-.97,.20], 1);
@@ -117,11 +120,17 @@ window.PlayerWorld = function(o){
     else if(name === 'photo'){ const c = cam('photo'), k = 1 - Math.exp(-dt*12); now.p.lerp(c.p, dt ? k : 1); now.l.lerp(c.l, dt ? k : 1); now.f = c.f; shift = 0 }
     const free = name === 'photo' ? 0 : 1; C.position.copy(now.p); C.position.x += hx*.09*free; C.position.y += bob - hy*.05*free; C.lookAt(L.copy(now.l)); C.fov = now.f; if(shift > .001) C.setViewOffset(W, H, -shift*W, 0, W, H); else if(C.view) C.clearViewOffset(); C.updateProjectionMatrix();
     for(const n in drops) if(drops[n].material && drops[n].visible){ drops[n].position.copy(C.position); drops[n].material.uniforms.t.value = clock }
-    if(mix) mix.update(dt); pose(clock); if(sky3 && !still) sky3.rotation.y = 1.2 + clock*.0022; for(const f of live) f(clock);
+    if(mix) mix.update(dt); pose(clock, dt); if(sky3 && !still) sky3.rotation.y = 1.2 + clock*.0022; for(const f of live) f(clock);
     R.setRenderTarget(rt); R.clear(); R.render(S, C); R.setRenderTarget(null); R.render(PS, PC);
   }
-  function loop(n){ raf = 0; if(paused || document.hidden) return; raf = requestAnimationFrame(loop); if(n - last < 31) return; const d = Math.min(.1, (n - last) / 1000); last = n; draw(d) }   // 30 fps, like then
-  function wake(){ if(still){ draw(0); return } if(!raf && !paused){ last = performance.now(); raf = requestAnimationFrame(loop) } }
+  let slow = 0, count = 0;
+  function loop(n){
+    raf = 0; if(paused || document.hidden) return; raf = requestAnimationFrame(loop); const gap = STEPS[step][1], d = n - last; if(d < gap - 4) return; last = n;
+    /* every 45 frames: are we keeping up? A single hiccup does not count */
+    if(d < 400){ slow += Math.min(d, gap*3); if(++count === 45){ if(slow/count > gap*1.35 && step < STEPS.length - 1){ step++; size1() } slow = count = 0 } }
+    draw(Math.min(.1, d/1000));
+  }
+  function wake(){ if(still){ draw(0); return } if(!raf && !paused){ slow = count = 0; last = performance.now(); raf = requestAnimationFrame(loop) } }
 
   const ld = new T.GLTFLoader, get = u => new Promise((r, j) => ld.load(u, r, null, j)), base = o.base == null ? 'player/' : o.base;
   async function loadStreet(){
@@ -133,7 +142,7 @@ window.PlayerWorld = function(o){
   function paint(root, moving){
     root.traverse(x => { if(!x.isMesh) return; const a = x.material, cut = a.name === 'paint' || a.name === 'logo';
       if(a.name === 'win'){ windows = x; x.material = new T.MeshBasicMaterial({vertexColors:true, transparent:true, side:T.DoubleSide, depthWrite:false}); x.material.color.setScalar(1.15); x.visible = false; return }
-      if(a.map){ a.map.anisotropy = 4; a.map.minFilter = T.LinearMipmapLinearFilter } const two = !!x.geometry.attributes.color_1, lit = moving && a.name === 'glass' && moving === 'metro';
+      if(a.map){ a.map.anisotropy = phone ? 2 : 4; a.map.minFilter = T.LinearMipmapLinearFilter } const two = !!x.geometry.attributes.color_1, lit = moving && a.name === 'glass' && moving === 'metro';
       const m = x.material = new T.MeshBasicMaterial({name:a.name, map:a.map, vertexColors:true, alphaTest:cut ? .5 : 0, side:T.DoubleSide}); m.color.setScalar(a.name === 'lamp' ? 2.4 : 2.2);
       m.onBeforeCompile = h => { Object.assign(h.uniforms, U); h.vertexShader = 'uniform float uN;uniform vec3 uDay,uDim;' + (two ? 'attribute vec4 color_1;' : '') + '\n' + h.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvColor.rgb = vColor.rgb*uDay*(1.-uN) + ' + (two ? 'pow(color_1.rgb,vec3(.86))*2.3' : lit ? 'vec3(9.,6.6,3.6)*.42' : 'vColor.rgb*uDim') + '*uN;') };
       m.customProgramCacheKey = () => 'street' + two + lit;
@@ -149,7 +158,7 @@ window.PlayerWorld = function(o){
       const g = new T.BufferGeometry; g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('e', new T.BufferAttribute(e, 1));
       const m = new T.ShaderMaterial({transparent:true, depthWrite:false, uniforms:{t:{value:0}}, vertexShader:line ? 'uniform float t;attribute float e;void main(){vec3 p=position;p.y=mod(p.y-t*11.,9.)-4.+e*.34;p.x+=e*.05+p.y*.12;gl_Position=projectionMatrix*viewMatrix*vec4(p+modelMatrix[3].xyz,1.);}' : 'uniform float t;attribute float e;void main(){vec3 p=position;p.y=mod(p.y-t*(.8+e*.1),9.)-4.;p.x+=sin(t*.9+e*3.)*.35;p.z+=cos(t*.7+e*2.)*.3;vec4 v=viewMatrix*vec4(p+modelMatrix[3].xyz,1.);gl_PointSize=clamp(14./-v.z,1.,5.);gl_Position=projectionMatrix*v;}', fragmentShader:'void main(){gl_FragColor=vec4(' + (line ? '.80,.84,.86,.34' : '.95,.95,.93,.85') + ');}'});
       const o3 = line ? new T.LineSegments(g, m) : new T.Points(g, m); o3.frustumCulled = false; o3.visible = false; S.add(o3); return o3 };
-    drops.rain = mk(620, true); drops.snow = mk(700, false);
+    drops.rain = mk(phone ? 280 : 620, true); drops.snow = mk(phone ? 320 : 700, false);
   }
   if(!o.capture) weather();
 
@@ -166,7 +175,9 @@ window.PlayerWorld = function(o){
     if(s.kind === 'paper'){ const r = new T.Mesh(new T.PlaneGeometry(w + .07, h + .07), flat('#cfc7b0')); r.position.z = .018; r.rotation.z = .004; g.add(r) }
     S.add(g); boards.push({pic, ratio:p.ratio, lit:s.kind === 'case' || s.kind === 'screen', p, asked:false, vid:null});
   });
-  function boardPic(i){ const b = boards[i]; if(!b || b.asked) return; b.asked = true; TL.load(b.p.img, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 4; b.still = t; if(b.pic.map) return; b.pic.map = t; b.pic.color.set('#fff'); b.pic.needsUpdate = true; env({}) }, null, () => { b.asked = false }) }
+  function boardPic(i){ const b = boards[i]; if(!b || b.asked) return; b.asked = true; const im = new Image; im.src = b.p.img;
+    im.decode().then(() => { const c = document.createElement('canvas'), q = phone ? 512 : 1024; c.width = b.ratio > .75 ? q : q/2; c.height = b.ratio > 1.5 ? q/2 : q; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = phone ? 2 : 4; b.still = t; if(b.pic.map) return; b.pic.map = t; b.pic.needsUpdate = true; env({}) }).catch(() => { b.asked = false }) }
   let film = null;
   function boardFilm(i){   /* a moving cover plays on its board while you look at it */
     if(film){ const f = film; film = null; f.v.pause(); f.v.removeAttribute('src'); f.v.load(); if(f.b.still){ f.b.pic.map = f.b.still; f.b.pic.needsUpdate = true } f.t.dispose() }
@@ -239,13 +250,14 @@ window.PlayerWorld = function(o){
   }
   size(); addEventListener('resize', size); document.addEventListener('visibilitychange', wake);
   if(!still && !phone) addEventListener('pointermove', e => { quiet = Math.min(quiet, 0); mx = e.clientX/innerWidth*2 - 1; my = e.clientY/innerHeight*2 - 1 }, {passive:true});
-  const ready = Promise.all([loadStreet(), loadCharacter().catch(e => console.warn('No character:', e.message))]).then(() => { env({}); wake(); loadLife().then(() => env({})).catch(e => console.warn('Street without traffic:', e && e.message)) });
+  const ready = Promise.all([loadStreet(), loadCharacter().catch(e => console.warn('No character:', e.message))]).then(() => loadLife().catch(e => console.warn('Street without traffic:', e && e.message))).then(() => { R.compile(S, C); env({}); wake() });
   return {ready, loadCharacter, env, sense, dress, gesture, hit, SPOTS,
+    get quality(){ return [step, W, H] },
     get canDress(){ return !!(parts.long && parts.jersey && parts.cap) },
     view(v, cut){ const was = name; name = VIEW[v] ? v : 'menu'; quiet = 0; if(name === 'photo'){ mx = my = 0; orb = {a:-.2, e:.06, r:tall ? 4.8 : 3.9} } if(name !== 'work') boardFilm(-1); if(name === 'contact' && was !== 'contact') setTimeout(() => gesture('wave', 2.6), 450); if((was === 'work') !== (name === 'work')){ size1(); env({}) } travel(cut); wake() },
     board(i, cut){ spot = i; boardPic(i); if(name === 'work'){ boardFilm(i); size1(); travel(cut); wake() } }, preload(i){ boardPic(i) },
     look(x, y){ quiet = 0; mx = x; my = y; if(act === 'phone') act = '' }, poke(){ quiet = 0; if(act === 'phone') act = '' },
     orbit(dx, dy, z){ orb.a = Math.max(-1.25, Math.min(1.25, orb.a - dx)); orb.e = Math.max(-.18, Math.min(.75, orb.e + dy)); orb.r = Math.max(1.5, Math.min(6, orb.r*(z || 1))); if(still) draw(0) },
-    snap(){ draw(0); const c = document.createElement('canvas'); c.width = o.canvas.width; c.height = o.canvas.height; c.getContext('2d').drawImage(o.canvas, 0, 0); return c },
+    snap(){ draw(0); const c = document.createElement('canvas'); const k = Math.max(2, Math.round(1500/Math.max(W, H))), x = c.getContext('2d'); c.width = W*k; c.height = H*k; x.drawImage(o.canvas, 0, 0, c.width, c.height); return c },
     pause(p){ paused = p; if(film) p ? film.v.pause() : film.v.play().catch(() => {}); if(!p) wake() }, tick(t){ clock = t; draw(0) }, step(d){ draw(d) }, scene:S, camera:C, VIEW};
 };

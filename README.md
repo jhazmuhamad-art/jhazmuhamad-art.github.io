@@ -25,7 +25,7 @@ Old links (`#missions/<slug>`, `#profile`, `#inventory`) still work.
 - Then open `/player/stills.html` on the site, download the two pictures and put them in `player/`. People see those before the 3D loads, or instead of it.
 
 ## The street
-`player/street.glb`: low-poly, about 10,700 faces, with the light baked into the vertex colours. `player/world.js` draws it at 480 lines, 30 fps, dithered to 15-bit colour. Camera positions per screen are in `VIEW` in that file.
+`player/street.glb`: low-poly, about 10,700 faces, with the light baked into the vertex colours. `player/world.js` draws it at 480 lines (620 on a phone), up to 60 fps, dithered to 15-bit colour. If a device cannot keep up it steps down by itself: fewer lines first, then 30 fps (`STEPS`). On a phone it stops drawing behind Work, Skills, Contact and project pages. Camera positions per screen are in `VIEW` in that file.
 
 `player/movers.glb` holds everything that moves: the metro (every 26 seconds), cars, gulls and pigeons. The newspaper and the drifting sky are made in `world.js`, in `loadLife`. All timing is there.
 

@@ -42,7 +42,7 @@ h1,h2,h3{margin:0;font-family:var(--game);font-weight:400;line-height:.92;text-t
 .skip{position:fixed;left:20px;top:-90px;z-index:90;background:var(--white);color:var(--asphalt);padding:12px 16px;font-weight:700}.skip:focus{top:16px}
 
 /* ---------- the street behind everything ---------- */
-#scene{position:fixed;inset:0;z-index:-1;background:#8d8874 url("player/still-wide.webp") 50% 50%/cover no-repeat}
+#scene{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:#8d8874 url("player/still-wide.webp") 50% 50%/cover no-repeat}
 #scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}#scene.on canvas{opacity:1}
 #scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14130fd9 0,#14130f9e 30%,#14130f00 56%)}
 @media(max-aspect-ratio:4/5){#scene{background-image:url("player/still-tall.webp")}#scene::after{background:linear-gradient(0deg,#14130fee 0,#14130fd0 38%,#14130f00 62%)}}
@@ -166,7 +166,7 @@ body[data-view=photo] .hud :is(p,.home){visibility:hidden}#cheat fieldset{border
 .sent{margin-top:32px}.sent h3{font-size:44px;outline:0;margin-bottom:10px}
 @media(max-width:899px){#s-contact .half{margin-top:0;padding-top:calc(var(--bar) + 20px)}}@media(max-width:560px){.pair{grid-template-columns:1fr}}
 
-@media(max-width:899px){:root{--bar:58px}.hud{gap:14px}.hud p.n{display:none}
+@media(max-width:899px){:root{--bar:58px}body[data-view=menu] .hud{background:none}.hud{gap:14px}.hud p.n{display:none}
   #s-menu{justify-content:flex-end;padding-bottom:86px}#s-menu h1{position:absolute;top:16px;left:var(--pad)}#s-menu h1 img{width:150px}.who{margin:0;font-size:24px}.who span{font-size:17px}#s-menu h2{margin:12px 0 2px}.menu a{font-size:clamp(32px,5.4svh,44px);padding-block:8px 6px}.press{font-size:20px;margin-top:10px}
 @media(max-height:720px) and (min-width:900px){.press{display:none}#s-menu h1 img{width:230px}}@media(max-height:560px) and (min-width:900px){.who,#s-menu h2{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -1039,6 +1039,10 @@ const TOOLS = [
     if(RM){ fn(); return } clearTimeout(busy); var w = $('wipe'); w.className = 'in';
     busy = setTimeout(function(){ fn(); w.className = 'out'; busy = setTimeout(function(){ w.className = '' }, 200) }, 150);
   }
+  /* on a phone these screens cover the street completely, so it rests while you read and scroll */
+  function covered(v){ return v === 'project' || (!WIDE.matches && (/^(work|skills|contact)$/.test(v) || (v === 'about' && scrollY > innerHeight*.42))) }
+  var rest3d = false; function settle(v){ var r = covered(v); if(G && r !== rest3d){ rest3d = r; G.pause(r) } }
+  addEventListener('scroll', function(){ if(view === 'about' && !WIDE.matches) settle("about") }, {passive:true});
   function show(v, slug, how){
     var from = view, i = slug ? index(slug) : -1;
     function go(){
@@ -1048,12 +1052,12 @@ const TOOLS = [
       if(v === 'project'){ lay(); save(slug); pick(rows, i) } if(v === 'contact'){ $('form').hidden = false; $('sent').hidden = true }
       if(v === 'work' && !$('look').firstChild) rows.onpick(at(rows));   // the first cover video waits until you are here
       scrollTo(0, how === 'back' && v === 'work' ? scroll.work || 0 : 0);
-      if(G){ G.pause(v === 'project'); if(CAM[v]) G.view(CAM[v], from === 'project'); if(v === 'work'){ PROJECTS.forEach(function(p, k){ G.preload(k) }); if(WIDE.matches) G.board(at(rows), from === 'project') } }
+      if(G){ settle(v); if(CAM[v]) G.view(CAM[v], from === 'project'); if(v === 'work'){ if(WIDE.matches){ PROJECTS.forEach(function(p, k){ G.preload(k) }); G.board(at(rows), from === 'project') } } }
       if(how !== 'first'){ if(v === 'menu') pick(menu, at(menu), true); else if(v === 'work' && how === 'back') pick(rows, at(rows), true); else { var h = d.querySelector('#s-' + v + ' [tabindex="-1"]'); if(h) h.focus({preventScroll:true}) } }
     }
     if(how === 'first') return go(); clearTimeout(busy); body.classList.remove('walk', 'peek');
-    if(G && !RM && CAM[from] && CAM[v]){ body.classList.add('walk'); go(); busy = setTimeout(function(){ body.classList.remove('walk') }, 400); return }   // walk there
-    if(G && !RM && v === 'project' && from === 'work' && !WIDE.matches && how !== 'back'){ body.classList.add('peek'); scrollTo(0, scrollY); G.board(i, true); busy = setTimeout(function(){ swap(function(){ body.classList.remove('peek'); go() }) }, 600); return }   // on a phone you first see it hang in the street
+    if(G && !RM && CAM[from] && CAM[v] && !covered(v) && !covered(from)){ body.classList.add('walk'); go(); busy = setTimeout(function(){ body.classList.remove('walk') }, 400); return }   // walk there
+    if(G && !RM && v === 'project' && from === 'work' && !WIDE.matches && how !== 'back'){ body.classList.add('peek'); rest3d = false; G.pause(false); G.view('work', true); G.board(i, true); busy = setTimeout(function(){ swap(function(){ body.classList.remove('peek'); go() }) }, 600); return }   // on a phone you first see it hang in the street
     swap(go);
   }
   function route(how){
@@ -1131,7 +1135,7 @@ const TOOLS = [
     (function next(){ var f = src.shift(); if(!f) return start(); var s = d.createElement('script'); s.src = 'player/' + f; s.onload = function(){ step(); next() }; s.onerror = over; d.head.append(s) })();
     function start(){ try{
       var g = PlayerWorld({canvas:$('world'), still:RM, packs:packs, projects:PROJECTS.map(function(p){ return {ratio:ratio(p.cover.ratio), img:m(p.cover.img), video:p.cover.video && FINE ? m(p.cover.video) : ''} })}); g.view(CAM[view] || 'menu', true);
-      g.ready.then(function(){ G = g; outside(); wear(); G.pause(view === 'project'); if(CAM[view]) G.view(CAM[view], true); body.classList.add('g3'); $('scene').classList.add('on'); extras();
+      g.ready.then(function(){ G = g; outside(); wear(); settle(view); if(CAM[view]) G.view(CAM[view], true); body.classList.add('g3'); $('scene').classList.add('on'); extras();
         if(view === 'work' && WIDE.matches){ rows.onpick(at(rows)); G.board(at(rows), true) } if(/^#(outfit|photo)$/.test(location.hash) && view === 'menu') route('first');
         setTimeout(function(){ (FINE ? [0,1,4,2,3,5,6,7] : [1,4,6]).forEach(G.preload) }, 1200) }).catch(function(e){ console.warn('Street stays a picture:', e.message) }).then(over) }catch(e){ over(); console.warn('Street stays a picture:', e.message) } }
   }
