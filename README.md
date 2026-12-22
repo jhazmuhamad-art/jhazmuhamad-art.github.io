@@ -5,13 +5,12 @@ Jhaz Muhamad's portfolio as a lost console game from 2004. One page, `index.html
 | Screen | Address |
 |---|---|
 | Main menu | `/` |
-| Start game | `#start` |
-| Missions, and one mission | `#missions`, `#missions/<slug>` |
-| Player profile | `#profile` |
-| Inventory | `#inventory` |
+| About me | `#about` |
+| Work, and one project | `#work`, `#work/<slug>` |
+| Skills | `#skills` |
 | Contact | `#contact` |
 
-Old links (`#work`, `#work/<slug>`, `#about`) still work.
+Old links (`#missions/<slug>`, `#profile`, `#inventory`) still work.
 
 ## The character: replace one file
 `player/player.glb` is a **stand-in**: a dressed mannequin without a face. Put your own model there under the same name and it appears everywhere.
@@ -24,10 +23,15 @@ Old links (`#work`, `#work/<slug>`, `#about`) still work.
 ## The street
 `player/street.glb`: low-poly, about 10,700 faces, with the light baked into the vertex colours. `player/world.js` draws it at 480 lines, 30 fps, dithered to 15-bit colour. Camera positions per screen are in `VIEW` in that file.
 
-The page never waits for the 3D: the menu works at once on a still picture and the street loads after the page. Without WebGL, with data saver on, or when a file fails, the picture stays. With reduced motion the scene holds still. On a mission page the 3D is paused.
+`player/movers.glb` holds everything that moves: the metro (every 26 seconds), cars, gulls and pigeons. The newspaper and the drifting sky are made in `world.js`, in `loadLife`. All timing is there.
+
+The page never waits for the 3D: the menu works at once on a still picture and the street loads after the page. Without WebGL, with data saver on, or when a file fails, the picture stays. With reduced motion the scene holds still. On a project page the 3D is paused.
 
 ## Change the content
-Search `index.html` for **PROJECTS** (missions: texts, `cover`, `links`, `visuals`) and **SKILLS** / **TOOLS** (inventory: `img` is a file in `player/items`, `used` links to missions by slug). Colours and fonts are at the top under **THEME**.
+Search `index.html` for **PROJECTS** (work: texts, `cover`, `links`, `visuals`) and **SKILLS** / **TOOLS** (skills: `img` is a file in `player/items`, `used` links to projects by slug). Colours and fonts are at the top under **THEME**.
+
+## Tool icons
+`player/items/tool-*.webp` are the official icons of Figma, After Effects, Premiere Pro, Illustrator, Blender and Animate, unchanged, on the front of a low-poly block. They are trademarks of their owners and only show which tools Jhaz works with.
 
 ## Sound
 Off until the visitor turns it on. The two sounds are made in the browser, there are no audio files.

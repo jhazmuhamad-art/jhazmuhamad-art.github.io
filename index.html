@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://jhazmuhamad.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://jhazmuhamad.com/">
 <meta property="og:title" content="Jhaz Muhamad: The Player">
-<meta property="og:description" content="My portfolio is the game. My projects are the missions.">
+<meta property="og:description" content="My portfolio is the game. I am the player.">
 <meta property="og:image" content="https://jhazmuhamad.com/player/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="player/icon.png">
 <link rel="preload" href="player/fonts/squada-one.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +45,7 @@ h1,h2,h3{margin:0;font-family:var(--game);font-weight:400;line-height:.92;text-t
 #scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}#scene.on canvas{opacity:1}
 #scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14130fd9 0,#14130f9e 30%,#14130f00 56%)}
 @media(max-aspect-ratio:4/5){#scene{background-image:url("player/still-tall.webp")}#scene::after{background:linear-gradient(0deg,#14130fee 0,#14130fd0 38%,#14130f00 62%)}}
-body[data-view=missions] #scene::after,body[data-view=inventory] #scene::after{background:#14130f8c}
+body[data-view=work] #scene::after,body[data-view=skills] #scene::after{background:#14130f8c}
 /* dissolve between screens: an ordered dither, a few frames, never in the way */
 #wipe{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden;image-rendering:pixelated;background-size:16px 16px}
 #wipe.in{visibility:visible;animation:dis .16s steps(1) both}#wipe.out{visibility:visible;animation:dis .2s steps(1) reverse both}
@@ -56,8 +56,8 @@ body[data-view=missions] #scene::after,body[data-view=inventory] #scene::after{b
 .hud p{margin:0;font:700 19px/1 var(--hud);text-shadow:2px 2px 0 #14130f;white-space:nowrap}.hud time{font:400 30px/1 var(--game);letter-spacing:.02em}
 .hud button{min-height:44px;font:700 17px/1 var(--hud);text-shadow:2px 2px 0 #14130f}.hud button:hover{text-decoration:underline;text-underline-offset:5px}
 body[data-view=menu] .hud .home{visibility:hidden}
-body:is([data-view=missions],[data-view=profile],[data-view=inventory],[data-view=contact]) .hud{background:var(--road)}
-body[data-view=mission] .hud{background:var(--paper);color:var(--asphalt)}body[data-view=mission] .hud :is(p,button){text-shadow:none}
+body:is([data-view=work],[data-view=about],[data-view=skills],[data-view=contact]) .hud{background:var(--road)}
+body[data-view=project] .hud{background:var(--paper);color:var(--asphalt)}body[data-view=project] .hud :is(p,button){text-shadow:none}
 
 /* ---------- main menu ---------- */
 .screen{min-height:100svh}
@@ -82,14 +82,11 @@ body:not([data-view=menu]) .keys{display:none}.touch{display:none}
 .plain{display:inline-block;padding:12px 0;font-weight:700;text-underline-offset:5px}
 .panel{padding:calc(var(--bar) + 26px) var(--pad) 56px}
 .title{font-size:clamp(46px,7vw,96px)}
-#s-start{display:flex;flex-direction:column;justify-content:center;padding:var(--bar) var(--pad)}
-#s-start .title{font-size:clamp(56px,7.7vw,124px);text-shadow:4px 4px 0 #14130f}
-#s-start p{max-width:33ch;margin:18px 0 0;font-size:clamp(19px,1.6vw,23px);line-height:1.42;text-shadow:1px 1px 0 #14130f}#s-start .lead{font:400 clamp(26px,2.6vw,38px)/1.05 var(--game);text-transform:uppercase;max-width:none}
 .acts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:28px}
 
-/* ---------- missions: pick on the left, look on the right ---------- */
-#s-missions{background:linear-gradient(#1c1b18ee,#1c1b18ee)}
-#s-missions .title{font-size:clamp(46px,5.6vw,84px)}.pickm{display:grid;grid-template-columns:minmax(330px,5fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:start;margin-top:16px}
+/* ---------- work: pick on the left, look on the right ---------- */
+#s-work{background:linear-gradient(#1c1b18ee,#1c1b18ee)}
+#s-work .title{font-size:clamp(46px,5.6vw,84px)}.pickm{display:grid;grid-template-columns:minmax(330px,5fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:start;margin-top:16px}
 .rows{list-style:none;margin:0 0 0 -18px;padding:0}
 .row{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:7px 18px 8px;text-decoration:none;outline-offset:-3px}
 .row b{font:400 clamp(27px,min(2.7vw,4.6vh),40px)/1 var(--game);text-transform:uppercase}.row span{font:700 18px/1.2 var(--hud);color:var(--beige)}.row .y{text-align:right}.row img{display:none}
@@ -99,8 +96,8 @@ body:not([data-view=menu]) .keys{display:none}.touch{display:none}
 .look p{max-width:60ch;margin:16px 0 0}.look .acts{margin-top:14px}
 @media(max-width:899px){.pickm{display:block}.look{display:none}.rows{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 20px}.row{padding:0;gap:0 12px}.row img{display:block;grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;margin-bottom:12px;background:#11100e}.row b{font-size:34px}.row.sel,.row.sel span{color:inherit}.row.sel span{color:var(--beige)}.row.sel::before{content:none}}
 
-/* ---------- a mission: clean, on paper ---------- */
-#s-mission{background:var(--paper);color:var(--asphalt);padding-top:var(--bar)}#s-mission :focus-visible,body[data-view=mission] .hud :focus-visible{outline-color:var(--asphalt)}
+/* ---------- a project: clean, on paper ---------- */
+#s-project{background:var(--paper);color:var(--asphalt);padding-top:var(--bar)}#s-project :focus-visible,body[data-view=project] .hud :focus-visible{outline-color:var(--asphalt)}
 .case{padding:clamp(20px,3vw,44px) var(--pad) 0}.case h1{font-size:clamp(60px,12.5vw,210px);margin-left:-.03em;outline:0}
 .sum{max-width:30ch;margin:20px 0 0;font:700 clamp(21px,2.1vw,31px)/1.24 var(--text)}
 .spec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px clamp(16px,2vw,32px);margin:30px 0 0}.spec div{grid-column:span 2}.spec div.r{grid-column:span 7}.spec dt{font:700 18px/1.3 var(--hud);color:#5d5440}.spec dd{margin:0}
@@ -116,16 +113,16 @@ figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:#4b4434}
 #zoom{border:0;padding:0;max-width:96vw;max-height:94vh;background:var(--asphalt);color:var(--white);overflow:auto}#zoom::backdrop{background:#0e0d0bd9}#zoom img{max-width:100%;margin:0 auto;cursor:zoom-out}#zoom button{position:sticky;top:0;left:100%;display:block;min-height:48px;padding:0 18px;margin-bottom:-48px;background:var(--asphalt);font-weight:700}
 
 /* ---------- player profile ---------- */
-.half{width:min(100%,clamp(560px,57vw,920px));min-height:100svh;background:var(--asphalt) var(--road)}
+.half{width:min(100%,clamp(560px,57vw,920px));min-height:100svh;background:#1c1b18f0 var(--road)}   /* not fully opaque on purpose: behind a solid panel Chrome can drop the whole 3D canvas */
 .id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:start;margin-top:26px}.id img{width:clamp(104px,13vw,190px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 20%}
 .id h3{font-size:clamp(30px,3.2vw,46px)}.id p{margin:8px 0 0}
 .half section{margin-top:36px}.half section h3{margin-bottom:10px;font-size:32px}.half section p{max-width:64ch}
 .xp{margin:0;display:grid;gap:12px}.xp div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 16px}.xp dt{font:700 19px/1.4 var(--hud);color:var(--beige)}.xp dd{margin:0}
-@media(max-width:899px){.half{margin-top:44svh;min-height:56svh;width:100%;padding-top:30px}body[data-view=profile] .hud{background:none}}
+@media(max-width:899px){.half{margin-top:44svh;min-height:56svh;width:100%;padding-top:30px}body[data-view=about] .hud{background:none}body[data-view=about] #scene::after{background:linear-gradient(#14130f99,#14130f00) 0 0/100% 110px no-repeat}}
 @media(max-width:480px){.xp div{grid-template-columns:1fr}}
 
-/* ---------- inventory ---------- */
-#s-inventory{background:linear-gradient(#1c1b18c4,#1c1b18c4)}
+/* ---------- skills ---------- */
+#s-skills{background:linear-gradient(#1c1b18c4,#1c1b18c4)}
 .inv{display:grid;grid-template-columns:minmax(0,9fr) minmax(280px,4fr);gap:clamp(28px,4vw,72px);align-items:start;margin-top:24px}
 .inv h3{margin:0 0 10px;font-size:30px}.inv h3:not(:first-child){margin-top:26px}@media(min-width:1100px){.inv>div:first-child{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:0 28px;grid-auto-flow:column}.inv h3:not(:first-child){margin-top:0}}
 .slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:620px}
@@ -145,11 +142,10 @@ figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:#4b4434}
 
 @media(max-width:899px){:root{--bar:58px}.hud{gap:14px}.hud p.n{display:none}
   #s-menu{justify-content:flex-end;padding-bottom:86px}#s-menu h1{position:absolute;top:16px;left:var(--pad)}#s-menu h1 img{width:150px}.who{margin:0;font-size:24px}.who span{font-size:17px}#s-menu h2{margin:12px 0 2px}.menu a{font-size:clamp(32px,5.4svh,44px);padding-block:8px 6px}.press{font-size:20px;margin-top:10px}
-  #s-start{justify-content:flex-end;padding-bottom:36px}#s-start .title{font-size:64px}}
 @media(max-height:720px) and (min-width:900px){.press{display:none}#s-menu h1 img{width:230px}}@media(max-height:560px) and (min-width:900px){.who,#s-menu h2{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<noscript><style>.screen{position:relative}#s-missions,#s-mission,#s-inventory{display:none}[hidden].screen:not(#s-missions):not(#s-mission):not(#s-inventory){display:block!important}</style></noscript>
+<noscript><style>.screen{position:relative}#s-work,#s-project,#s-skills{display:none}[hidden].screen:not(#s-work):not(#s-project):not(#s-skills){display:block!important}</style></noscript>
 </head>
 <body data-view="menu">
 <a class="skip" href="#main">Skip to content</a>
@@ -158,7 +154,7 @@ figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:#4b4434}
 <header class="hud">
   <a class="home" href="#" aria-label="Main menu"><img src="media/jhaz-logo.png" alt="" width="437" height="165"></a>
   <button type="button" id="back" hidden>Back</button>
-  <p class="n">Missions <span id="count">0/8</span></p>
+  <p class="n">Work <span id="count">0/8</span></p>
   <p><span class="sr">Time in Rotterdam: </span><time id="clock">00:00</time></p>
   <button type="button" id="sound" aria-pressed="false">Sound off</button>
 </header>
@@ -170,37 +166,28 @@ figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:#4b4434}
   <p class="who">Jhaz Muhamad<span>Player 001, Rotterdam</span></p>
   <h2 id="mm">Main menu</h2>
   <nav aria-labelledby="mm"><ul class="menu" id="menu">
-    <li><a href="#start" class="sel">Start game</a></li>
-    <li><a href="#missions">Missions</a></li>
-    <li><a href="#profile">Player profile</a></li>
-    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#about" class="sel">About me</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul></nav>
-  <p class="press kb" aria-hidden="true">Press Enter to start</p>
+  <p class="press kb" aria-hidden="true">Press Enter to select</p>
 </section>
 
-<!-- START GAME -->
-<section class="screen" id="s-start" aria-labelledby="start-t" hidden>
-  <h2 class="title" id="start-t" tabindex="-1">Jhaz Muhamad</h2>
-  <p class="lead">Designer. Creative. Founder.</p>
-  <p>I design, animate and build for brands. Mostly for my own, Jouz Studio. Based in Rotterdam, working across branding, digital design, motion and video.</p>
-  <div class="acts"><a class="paintb" href="#missions" data-go>See the missions</a><a class="plain" href="#profile">Player profile</a></div>
-</section>
-
-<!-- MISSIONS -->
-<section class="screen panel" id="s-missions" aria-labelledby="mis-t" hidden>
-  <h2 class="title" id="mis-t" tabindex="-1">Missions</h2>
+<!-- WORK -->
+<section class="screen panel" id="s-work" aria-labelledby="mis-t" hidden>
+  <h2 class="title" id="mis-t" tabindex="-1">Work</h2>
   <div class="pickm"><ul class="rows" id="rows"></ul><div class="look" id="look"></div></div>
 </section>
 
-<!-- ONE MISSION, filled by the script -->
-<article class="screen" id="s-mission" hidden></article>
+<!-- ONE PROJECT, filled by the script -->
+<article class="screen" id="s-project" hidden></article>
 
-<!-- PLAYER PROFILE -->
-<section class="screen" id="s-profile" aria-labelledby="pro-t" hidden><div class="half panel">
-  <h2 class="title" id="pro-t" tabindex="-1">Player profile</h2>
+<!-- ABOUT ME -->
+<section class="screen" id="s-about" aria-labelledby="pro-t" hidden><div class="half panel">
+  <h2 class="title" id="pro-t" tabindex="-1">About me</h2>
   <div class="id"><img src="media/jhaz-portrait.webp" alt="Portrait of Jhaz" width="900" height="900" loading="lazy" decoding="async">
-    <div><h3>Hi, I’m Jhaz</h3><p>Designer from Rotterdam and founder of Jouz Studio, a streetwear label where I test everything I learn.</p></div></div>
+    <div><h3>Hi, I’m Jhaz. Designer, creative, founder.</h3><p>I design, animate and build for brands. Mostly for my own, Jouz Studio, a streetwear label where I test everything I learn. Based in Rotterdam, working across branding, digital design, motion and video.</p></div></div>
   <section><h3>Background</h3><p>I study Communication &amp; Multimedia Design in Rotterdam and take on freelance motion and UX/UI work next to it. I grew up Dutch-speaking with an Indonesian background, which is why the drop that defined Jouz was a batik jersey for Indonesian Independence Day.</p></section>
   <section><h3>How I work</h3><p>I learned design by having to ship it. A drop needs a wordmark, the wordmark needs a campaign, the campaign needs a film, and sometimes the film needs a tool that doesn’t exist yet. So I make that too.</p></section>
   <section><h3>Experience</h3><dl class="xp">
@@ -210,13 +197,13 @@ figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:#4b4434}
   <section><h3>Interests</h3><p>Streetwear, culture and identity, and learning Arabic. That last one got out of hand and became an app.</p>
   <!-- Waiting for Jhaz's approval before it goes on the page:
   <p>Kickboxing and drawing.</p> --></section>
-  <div class="acts"><a class="paintb" href="#missions">See the missions</a><a class="plain" href="#contact">Contact</a></div>
+  <div class="acts"><a class="paintb" href="#work" data-go>See my work</a><a class="plain" href="#contact">Contact</a></div>
 </div></section>
 
-<!-- INVENTORY -->
-<section class="screen panel" id="s-inventory" aria-labelledby="inv-t" hidden>
-  <h2 class="title" id="inv-t" tabindex="-1">Inventory</h2>
-  <div class="inv"><div><h3>Skills</h3><ul class="slots" id="skills"></ul><h3>Tools</h3><ul class="slots" id="tools"></ul></div><div class="item" id="item" aria-live="polite"></div></div>
+<!-- SKILLS -->
+<section class="screen panel" id="s-skills" aria-labelledby="inv-t" hidden>
+  <h2 class="title" id="inv-t" tabindex="-1">Skills</h2>
+  <div class="inv"><div><h3>What I do</h3><ul class="slots" id="g-skills"></ul><h3>Tools</h3><ul class="slots" id="g-tools"></ul></div><div class="item" id="item" aria-live="polite"></div></div>
 </section>
 
 <!-- CONTACT -->
@@ -241,17 +228,17 @@ figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:#4b4434}
     <button class="paintb" type="submit">Send message</button>
     <small>Your message goes to my inbox through FormSubmit. I only use your email to reply.</small>
   </form>
-  <div class="sent" id="sent" hidden><h3 tabindex="-1">Message sent</h3><p>Thanks, it’s on its way to my inbox. I’ll reply to the email address you left.</p><a class="paintb" href="#missions">Back to the missions</a></div>
+  <div class="sent" id="sent" hidden><h3 tabindex="-1">Message sent</h3><p>Thanks, it’s on its way to my inbox. I’ll reply to the email address you left.</p><a class="paintb" href="#work">Back to the work</a></div>
 </div></section>
-<noscript><p style="padding:24px">Turn on JavaScript to open the missions: Jouz Studio, Doekoe, The Archivist, Nour, Motion work, 3D in Blender, AutoMatte and huh.</p></noscript>
+<noscript><p style="padding:24px">Turn on JavaScript to open the projects: Jouz Studio, Doekoe, The Archivist, Nour, Motion work, 3D in Blender, AutoMatte and huh.</p></noscript>
 </main>
 
 <footer class="keys"><p class="kb"><b>Arrow keys</b> Select</p><p class="kb"><b>Enter</b> Confirm</p><p class="kb"><b>Esc</b> Back</p><p class="touch">Tap to select</p><p><span id="load" role="status"></span> © 2026 Jhaz Muhamad</p></footer>
 <dialog id="zoom" aria-label="Enlarged image"><button type="button">Close</button><img alt=""></dialog>
 <script>
 /* =====================================================================
-   PROJECTS — the missions. Add, remove or edit entries here; order = order in the list.
-   cover: picture (and optional short video) in the mission list. visuals: the first one is the big picture.
+   PROJECTS — the work. Add, remove or edit entries here; order = order in the list.
+   cover: picture (and optional short video) in the work list. visuals: the first one is the big picture.
    ratio is width/height of the file. Files live in /media.
    ===================================================================== */
 const PROJECTS = [
@@ -865,7 +852,7 @@ const PROJECTS = [
   ]
  }
 ];
-/* INVENTORY — img is a file in player/items, used links to missions by slug */
+/* SKILLS AND TOOLS — img is a file in player/items, used links to projects by slug */
 const SKILLS = [
  {name:'Branding', img:'spray', text:'Wordmarks, garment graphics and visual identity.', used:['jouz-studio','the-archivist']},
  {name:'Creative direction', img:'clapper', text:'Campaigns, from the idea to the last cut.', used:['jouz-studio']},
@@ -877,12 +864,12 @@ const SKILLS = [
  {name:'Shopify development', img:'bag', text:'The Jouz Studio store: product pages and the sign-up flow.', used:['jouz-studio']}
 ];
 const TOOLS = [
- {name:'Figma', img:'disc-figma', text:'For interfaces and prototypes.', used:[]},
- {name:'After Effects', img:'disc-ae', text:'For almost everything that moves, and for the tools I build around it.', used:['motion','doekoe','huh','automatte']},
- {name:'Premiere Pro', img:'disc-pr', text:'For cutting video.', used:[]},
- {name:'Illustrator', img:'disc-ai', text:'For vector work.', used:[]},
- {name:'Blender', img:'disc-blender', text:'For modelling, materials, lighting and render.', used:['blender']},
- {name:'Adobe Animate', img:'disc-an', text:'For type drawn frame by frame.', used:['motion']}
+ {name:'Figma', img:'tool-figma', text:'For interfaces and prototypes.', used:[]},
+ {name:'After Effects', img:'tool-ae', text:'For almost everything that moves, and for the tools I build around it.', used:['motion','doekoe','huh','automatte']},
+ {name:'Premiere Pro', img:'tool-pr', text:'For cutting video.', used:[]},
+ {name:'Illustrator', img:'tool-ai', text:'For vector work.', used:[]},
+ {name:'Blender', img:'tool-blender', text:'For modelling, materials, lighting and render.', used:['blender']},
+ {name:'Adobe Animate', img:'tool-an', text:'For type drawn frame by frame.', used:['motion']}
 ];
 </script>
 <script>
@@ -894,9 +881,9 @@ const TOOLS = [
   function ratio(r){ var a = r.split('/'); return a[0] / a[1] }
   function index(s){ return PROJECTS.findIndex(function(p){ return p.slug === s }) }
 
-  /* ---------- save game: which missions you have opened, kept in this browser ---------- */
+  /* ---------- save game: which projects you have opened, kept in this browser ---------- */
   var seen = []; try{ seen = JSON.parse(localStorage.jhazSave || '[]').filter(function(s){ return index(s) > -1 }) }catch(e){}
-  function save(s){ if(s && seen.indexOf(s) < 0){ seen.push(s); try{ localStorage.jhazSave = JSON.stringify(seen) }catch(e){} } $('count').textContent = seen.length + '/' + N; all('.done').forEach(function(x){ x.textContent = seen.indexOf(x.dataset.s) > -1 ? 'Played' : '' }) }
+  function save(s){ if(s && seen.indexOf(s) < 0){ seen.push(s); try{ localStorage.jhazSave = JSON.stringify(seen) }catch(e){} } $('count').textContent = seen.length + '/' + N; all('.done').forEach(function(x){ x.textContent = seen.indexOf(x.dataset.s) > -1 ? 'Seen' : '' }) }
 
   /* ---------- clock: real time in Rotterdam ---------- */
   function tick(){ var t = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Amsterdam'}).format(new Date()); if($('clock').textContent !== t) $('clock').textContent = t } tick(); setInterval(tick, 5000);
@@ -916,13 +903,13 @@ const TOOLS = [
   }
   var menu = $('menu'), rows = $('rows'), inv = d.querySelector('.inv > div'); all('a', menu).forEach(function(a){ a.classList.add('pickable') });
 
-  /* ---------- missions ---------- */
-  rows.innerHTML = PROJECTS.map(function(p, i){ return '<li><a class="row pickable' + (i ? '' : ' sel') + '" href="#missions/' + p.slug + '"><img src="' + m(p.cover.img) + '" alt="" loading="lazy" decoding="async"><b>' + esc(p.title) + '</b><span class="y">' + esc(p.year) + '</span><span>' + esc(p.type) + '</span><span class="done" data-s="' + p.slug + '"></span></a></li>' }).join('');
+  /* ---------- work ---------- */
+  rows.innerHTML = PROJECTS.map(function(p, i){ return '<li><a class="row pickable' + (i ? '' : ' sel') + '" href="#work/' + p.slug + '"><img src="' + m(p.cover.img) + '" alt="" loading="lazy" decoding="async"><b>' + esc(p.title) + '</b><span class="y">' + esc(p.year) + '</span><span>' + esc(p.type) + '</span><span class="done" data-s="' + p.slug + '"></span></a></li>' }).join('');
   rows.onpick = function(i){
-    var p = PROJECTS[i]; $('look').innerHTML = '<a class="frame" href="#missions/' + p.slug + '" tabindex="-1" aria-hidden="true"><img src="' + m(p.cover.img) + '" alt="">' + (p.cover.video && FINE && !RM ? '<video src="' + m(p.cover.video) + '" muted loop playsinline autoplay></video>' : '') + '</a><p>' + esc(p.summary) + '</p><div class="acts"><a class="paintb" href="#missions/' + p.slug + '">Open mission</a></div>';
+    var p = PROJECTS[i]; $('look').innerHTML = '<a class="frame" href="#work/' + p.slug + '" tabindex="-1" aria-hidden="true"><img src="' + m(p.cover.img) + '" alt="">' + (p.cover.video && FINE && !RM ? '<video src="' + m(p.cover.video) + '" muted loop playsinline autoplay></video>' : '') + '</a><p>' + esc(p.summary) + '</p><div class="acts"><a class="paintb" href="#work/' + p.slug + '">Open project</a></div>';
   };
 
-  /* ---------- one mission ---------- */
+  /* ---------- one project ---------- */
   function media(v, big){
     return v.video ? '<button type="button" class="film" aria-label="Pause or play: ' + esc(v.cap) + '"><video src="' + m(v.video) + '" poster="' + m(v.img) + '" muted loop playsinline preload="none"' + (big ? ' width="' + v.ratio.split('/')[0] + '" height="' + v.ratio.split('/')[1] + '"' : '') + '></video></button>'
       : '<button type="button" data-zoom="' + m(v.img) + '" aria-label="Enlarge: ' + esc(v.cap) + '"><img src="' + m(v.img) + '" alt="' + esc(v.cap) + '" width="' + v.ratio.split('/')[0] + '" height="' + v.ratio.split('/')[1] + '"' + (big ? '' : ' loading="lazy"') + ' decoding="async"></button>';
@@ -936,33 +923,33 @@ const TOOLS = [
   }
   function pairs(a){ return a.map(function(x){ return '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p>' }).join('') }
   var cur = null, plan = '';
-  function mission(i){
+  function project(i){
     var p = PROJECTS[i], q = PROJECTS[(i+1) % N], v = p.visuals[0]; cur = p; plan = '';
-    $('s-mission').innerHTML = '<div class="case"><h1 id="case-t" tabindex="-1">' + esc(p.title) + '</h1><p class="sum">' + esc(p.summary) + '</p>' +
+    $('s-project').innerHTML = '<div class="case"><h1 id="case-t" tabindex="-1">' + esc(p.title) + '</h1><p class="sum">' + esc(p.summary) + '</p>' +
       '<dl class="spec"><div><dt>Category</dt><dd>' + esc(p.type) + '</dd></div><div><dt>Year</dt><dd>' + esc(p.year) + '</dd></div><div class="r"><dt>My role</dt><dd>' + esc(p.role) + '</dd></div></dl>' +
       '<figure class="big' + (ratio(v.ratio) > 1.2 ? ' w' : '') + '">' + media(v, 1) + '<figcaption>' + esc(v.cap) + '</figcaption></figure>' +
       '<div class="tale"><section><h2>Problem</h2>' + p.problem.map(function(t){ return '<p>' + esc(t) + '</p>' }).join('') + '</section><section><h2>Process</h2>' + pairs(p.process) + '</section><section><h2>Outcome</h2><p>' + esc(p.result) + '</p>' + pairs(p.outcome) + p.links.map(function(l){ return '<a class="go" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '<span class="sr"> (opens in a new tab)</span></a>' }).join('') + '</section></div>' +
-      '<div class="shots"></div></div><a class="nextm" href="#missions/' + q.slug + '"><span><span>Next mission</span><b>' + esc(q.title) + '</b></span><img src="' + m(q.cover.img) + '" alt="" loading="lazy"></a>';
+      '<div class="shots"></div></div><a class="nextm" href="#work/' + q.slug + '"><span><span>Next project</span><b>' + esc(q.title) + '</b></span><img src="' + m(q.cover.img) + '" alt="" loading="lazy"></a>';
   }
-  function lay(){ var el = d.querySelector('.shots'); if(!el || !cur || view !== 'mission') return; var h = lines(cur.visuals.slice(1), el.clientWidth), k = h.replace(/ style="max[^"]*"/g, ''); if(k !== plan){ plan = k; el.innerHTML = h } films() }
+  function lay(){ var el = d.querySelector('.shots'); if(!el || !cur || view !== 'project') return; var h = lines(cur.visuals.slice(1), el.clientWidth), k = h.replace(/ style="max[^"]*"/g, ''); if(k !== plan){ plan = k; el.innerHTML = h } films() }
   var vio = null;
-  function films(){ if(vio) vio.disconnect(); if(RM || !('IntersectionObserver' in window)) return; vio = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if(x.isIntersecting && !v.dataset.off) v.play().catch(function(){}); else v.pause() }) }, {threshold:.25}); all('#s-mission video').forEach(function(v){ vio.observe(v) }) }
-  $('s-mission').addEventListener('click', function(e){ var f = e.target.closest('.film'), z = e.target.closest('[data-zoom]');
+  function films(){ if(vio) vio.disconnect(); if(RM || !('IntersectionObserver' in window)) return; vio = new IntersectionObserver(function(es){ es.forEach(function(x){ var v = x.target; if(x.isIntersecting && !v.dataset.off) v.play().catch(function(){}); else v.pause() }) }, {threshold:.25}); all('#s-project video').forEach(function(v){ vio.observe(v) }) }
+  $('s-project').addEventListener('click', function(e){ var f = e.target.closest('.film'), z = e.target.closest('[data-zoom]');
     if(f){ var v = f.firstChild; if(v.paused){ delete v.dataset.off; v.play() } else { v.dataset.off = 1; v.pause() } }
     if(z){ var im = $('zoom').querySelector('img'); im.src = z.dataset.zoom; im.alt = z.firstChild.alt; $('zoom').showModal(); $('zoom').scrollTop = 0 } });
   $('zoom').onclick = function(){ this.close() };
 
-  /* ---------- inventory ---------- */
+  /* ---------- skills ---------- */
   var ITEMS = SKILLS.concat(TOOLS);
   function slot(x, i){ return '<li><button type="button" class="slot pickable' + (i ? '' : ' sel') + '" aria-label="' + esc(x.name) + '"><img src="player/items/' + x.img + '.webp" alt="" width="224" height="224"></button></li>' }
-  $('skills').innerHTML = SKILLS.map(slot).join(''); $('tools').innerHTML = TOOLS.map(function(x, i){ return slot(x, i + 1) }).join('');
-  inv.onpick = function(i){ var x = ITEMS[i]; $('item').innerHTML = '<img src="player/items/' + x.img + '.webp" alt="" width="224" height="224"><h3>' + esc(x.name) + '</h3><p>' + esc(x.text) + '</p>' + (x.used.length ? '<h4>Used in</h4><ul>' + x.used.map(function(s){ return '<li><a href="#missions/' + s + '">' + esc(PROJECTS[index(s)].title) + '</a></li>' }).join('') + '</ul>' : '') };
+  $('g-skills').innerHTML = SKILLS.map(slot).join(''); $('g-tools').innerHTML = TOOLS.map(function(x, i){ return slot(x, i + 1) }).join('');
+  inv.onpick = function(i){ var x = ITEMS[i]; $('item').innerHTML = '<img src="player/items/' + x.img + '.webp" alt="" width="224" height="224"><h3>' + esc(x.name) + '</h3><p>' + esc(x.text) + '</p>' + (x.used.length ? '<h4>Used in</h4><ul>' + x.used.map(function(s){ return '<li><a href="#work/' + s + '">' + esc(PROJECTS[index(s)].title) + '</a></li>' }).join('') + '</ul>' : '') };
   inv.addEventListener('click', function(e){ var x = e.target.closest('.slot'); if(x) pick(inv, all('.slot').indexOf(x)) });
   [menu, rows, inv].forEach(listen); inv.onpick(0); save();
 
   /* ---------- screens ---------- */
-  var SCREENS = ['menu','start','missions','mission','profile','inventory','contact'], CAM = {menu:'menu', start:'start', missions:'work', profile:'profile', inventory:'items', contact:'contact'}, UP = {mission:'#missions'};
-  var view = 'menu', G = null, busy = null, title = d.title, scroll = {}, NAME = {start:'Start game', missions:'Missions', profile:'Player profile', inventory:'Inventory', contact:'Contact'};
+  var SCREENS = ['menu','about','work','project','skills','contact'], CAM = {menu:'menu', about:'about', work:'work', skills:'skills', contact:'contact'}, UP = {project:'#work'};
+  var view = 'menu', G = null, busy = null, title = d.title, scroll = {}, NAME = {about:'About me', work:'Work', skills:'Skills', contact:'Contact'};
   /* the dissolve: four dither patterns, thrown away after a third of a second */
   (function(){ var B = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5], css = ''; [4,8,12,16].forEach(function(n, k){ var c = d.createElement('canvas'); c.width = c.height = 4; var x = c.getContext('2d'); x.fillStyle = '#1c1b18'; B.forEach(function(v, i){ if(v < n) x.fillRect(i % 4, i >> 2, 1, 1) }); css += k*25 + '%{background-image:url(' + c.toDataURL() + ')}' }); var s = d.createElement('style'); s.textContent = '@keyframes dis{' + css + '100%{background-image:none;background-color:#1c1b18}}'; d.head.append(s) })();
   function swap(fn){
@@ -972,20 +959,20 @@ const TOOLS = [
   function show(v, slug, how){
     var from = view, i = slug ? index(slug) : -1;
     function go(){
-      scroll[from] = scrollY; view = v; if(v === 'mission') mission(i); else $('s-mission').innerHTML = '';
-      SCREENS.forEach(function(s){ $('s-' + s).hidden = s !== v }); body.dataset.view = v; $('back').hidden = v === 'menu'; $('back').textContent = v === 'mission' ? 'All missions' : 'Main menu';
-      d.title = v === 'mission' ? PROJECTS[i].title + ', Jhaz Muhamad' : NAME[v] ? NAME[v] + ', Jhaz Muhamad' : title;
-      if(v === 'mission'){ lay(); save(slug); pick(rows, i) } if(v === 'contact'){ $('form').hidden = false; $('sent').hidden = true }
-      if(v === 'missions' && !$('look').firstChild) rows.onpick(at(rows));   // the first cover video waits until you are here
-      scrollTo(0, how === 'back' && v === 'missions' ? scroll.missions || 0 : 0);
-      if(G){ G.pause(v === 'mission'); if(CAM[v]) G.view(CAM[v], from === 'mission') }
-      if(how !== 'first'){ if(v === 'menu') pick(menu, at(menu), true); else if(v === 'missions' && how === 'back') pick(rows, at(rows), true); else { var h = d.querySelector('#s-' + v + ' [tabindex="-1"]'); if(h) h.focus({preventScroll:true}) } }
+      scroll[from] = scrollY; view = v; if(v === 'project') project(i); else $('s-project').innerHTML = '';
+      SCREENS.forEach(function(s){ $('s-' + s).hidden = s !== v }); body.dataset.view = v; $('back').hidden = v === 'menu'; $('back').textContent = v === 'project' ? 'All work' : 'Main menu';
+      d.title = v === 'project' ? PROJECTS[i].title + ', Jhaz Muhamad' : NAME[v] ? NAME[v] + ', Jhaz Muhamad' : title;
+      if(v === 'project'){ lay(); save(slug); pick(rows, i) } if(v === 'contact'){ $('form').hidden = false; $('sent').hidden = true }
+      if(v === 'work' && !$('look').firstChild) rows.onpick(at(rows));   // the first cover video waits until you are here
+      scrollTo(0, how === 'back' && v === 'work' ? scroll.work || 0 : 0);
+      if(G){ G.pause(v === 'project'); if(CAM[v]) G.view(CAM[v], from === 'project') }
+      if(how !== 'first'){ if(v === 'menu') pick(menu, at(menu), true); else if(v === 'work' && how === 'back') pick(rows, at(rows), true); else { var h = d.querySelector('#s-' + v + ' [tabindex="-1"]'); if(h) h.focus({preventScroll:true}) } }
     }
     if(how === 'first') go(); else swap(go);
   }
   function route(how){
-    var h = location.hash.replace(/^#/, '').replace(/^work/, 'missions').replace(/^about$/, 'profile'), a = h.split('/');   // old links keep working
-    if(a[0] === 'missions' && a[1] && index(a[1]) > -1){ if(view !== 'mission' || !cur || cur.slug !== a[1]) show('mission', a[1], how) }
+    var h = location.hash.replace(/^#/, '').replace(/^missions/, 'work').replace(/^(start|profile)$/, 'about').replace(/^inventory$/, 'skills'), a = h.split('/');   // old links keep working
+    if(a[0] === 'work' && a[1] && index(a[1]) > -1){ if(view !== 'project' || !cur || cur.slug !== a[1]) show('project', a[1], how) }
     else { var v = NAME[a[0]] ? a[0] : 'menu'; if(v !== view || how === 'first') show(v, null, how) }
   }
   function go(h, how){ if((location.hash || '#') !== h) history.pushState(null, '', h === '#' ? location.pathname + location.search : h); route(how || 'go') }
@@ -996,14 +983,14 @@ const TOOLS = [
   d.addEventListener('keydown', function(e){
     if($('zoom').open || e.altKey || e.ctrlKey || e.metaKey) return; var t = e.target, typing = /^(INPUT|TEXTAREA)$/.test(t.tagName), k = e.key;
     if(k === 'Escape'){ if(typing) return t.blur(); if(view !== 'menu') back(); return }
-    if(typing) return; var list = view === 'menu' ? menu : view === 'missions' ? rows : view === 'inventory' ? inv : null, free = t === body || t.getAttribute('tabindex') === '-1' || (list && list.contains(t));
+    if(typing) return; var list = view === 'menu' ? menu : view === 'work' ? rows : view === 'skills' ? inv : null, free = t === body || t.getAttribute('tabindex') === '-1' || (list && list.contains(t));
     if(list && free && /^Arrow/.test(k)){
       var i = at(list), step = {ArrowUp:-1, ArrowDown:1}[k] || 0;
       if(list === inv){ var s = all('.slot'), r = s[i].getBoundingClientRect(), dir = k === 'ArrowUp' ? -1 : 1;
         if(step){ var best = -1, bd = 1e9; s.forEach(function(x, n){ var q = x.getBoundingClientRect(), dy = (q.top - r.top) * dir; if(dy > 4){ var c = dy*3 + Math.abs(q.left - r.left); if(c < bd){ bd = c; best = n } } }); if(best < 0) best = i; e.preventDefault(); return pick(inv, best, true) }
         step = k === 'ArrowLeft' ? -1 : 1 }
       if(step){ e.preventDefault(); pick(list, i + step, true) } return }
-    if(k === 'Enter' && (t === body || t.getAttribute('tabindex') === '-1')){ var a = view === 'menu' ? all('.pickable', menu)[at(menu)] : view === 'missions' ? all('.pickable', rows)[at(rows)] : view === 'start' ? d.querySelector('[data-go]') : null; if(a){ e.preventDefault(); a.click() } }
+    if(k === 'Enter' && (t === body || t.getAttribute('tabindex') === '-1')){ var a = view === 'menu' ? all('.pickable', menu)[at(menu)] : view === 'work' ? all('.pickable', rows)[at(rows)] : view === 'about' ? d.querySelector('[data-go]') : null; if(a){ e.preventDefault(); a.click() } }
   });
 
   /* ---------- contact form: sent by FormSubmit to this address, no server of our own ---------- */
@@ -1026,7 +1013,7 @@ const TOOLS = [
     try{ if((navigator.connection && navigator.connection.saveData) || !d.createElement('canvas').getContext('webgl')) return }catch(e){ return }
     var src = ['three-r128.min.js','GLTFLoader.js','world.js'], n = 0, total = src.length + 1, L = $('load'); function step(){ L.textContent = 'Loading ' + Math.round(n++ / total * 100) + '%' } step();
     (function next(){ var f = src.shift(); if(!f) return start(); var s = d.createElement('script'); s.src = 'player/' + f; s.onload = function(){ step(); next() }; s.onerror = function(){ L.textContent = '' }; d.head.append(s) })();
-    function start(){ try{ var g = PlayerWorld({canvas:$('world'), still:RM, view:CAM[view]}); g.view(CAM[view] || 'menu', true); g.ready.then(function(){ G = g; G.pause(view === 'mission'); G.view(CAM[view] || 'menu', true); $('scene').classList.add('on') }).catch(function(e){ console.warn('Street stays a picture:', e.message) }).then(function(){ L.textContent = '' }) }catch(e){ L.textContent = ''; console.warn('Street stays a picture:', e.message) } }
+    function start(){ try{ var g = PlayerWorld({canvas:$('world'), still:RM, view:CAM[view]}); g.view(CAM[view] || 'menu', true); g.ready.then(function(){ G = g; G.pause(view === 'project'); G.view(CAM[view] || 'menu', true); $('scene').classList.add('on') }).catch(function(e){ console.warn('Street stays a picture:', e.message) }).then(function(){ L.textContent = '' }) }catch(e){ L.textContent = ''; console.warn('Street stays a picture:', e.message) } }
   }
   if(location.hash) route('first');
   var rz; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(lay, 150) });

@@ -11,7 +11,7 @@ window.PlayerWorld = function(o){
   const R = new T.WebGLRenderer({canvas:o.canvas, antialias:false, alpha:false, powerPreference:'low-power', preserveDrawingBuffer:!!o.capture});
   R.setPixelRatio(1); R.autoClear = false;
   const S = new T.Scene, FOG = new T.Color('#c6bfaa'); S.fog = new T.Fog(FOG, 9, 118); S.background = FOG;
-  const C = new T.PerspectiveCamera(34, 1, .1, 400);
+  const C = new T.PerspectiveCamera(34, 1, .35, 400);
   /* light for the character only: the street brings its own */
   const sun = new T.DirectionalLight('#ffe2b0', 1.25); sun.position.set(1.9, 2.8, -3.4);
   const front = new T.DirectionalLight('#d9d6c6', .55); front.position.set(1.8, 2.2, 5);
@@ -31,12 +31,11 @@ window.PlayerWorld = function(o){
   /* camera positions: [x,y,z], [look at], lens. wide = desktop, tall = phone */
   const VIEW = {
     menu:   {wide:[[-.78,1.12,3.75],[-.62,1.08,0],34], tall:[[-.05,1.3,5.1],[0,.62,0],40]},
-    start:  {wide:[[-1.0,1.32,3.0],[-.56,1.22,0],34],  tall:[[-.1,1.4,4.2],[0,.72,0],40]},
     work:   {wide:[[-1.7,1.7,1.6],[-1.9,1.62,-8],44],  tall:[[-1.7,1.7,1.6],[-1.9,1.62,-8],50]},
-    profile:{wide:[[-.62,1.5,2.05],[-.42,1.42,0],34],  tall:[[-.05,1.6,3.2],[0,1.1,0],38]},
-    items:  {wide:[[-.6,1.5,-2.2],[-3.2,1.35,-7],42],  tall:[[-.6,1.5,-2.2],[-3.2,1.35,-7],46]},
+    about:  {wide:[[-.62,1.5,2.05],[-.42,1.42,0],34],  tall:[[-.05,1.6,3.2],[0,1.1,0],38]},
+    skills: {wide:[[-.6,1.5,-2.2],[-3.2,1.35,-7],42],  tall:[[-.6,1.5,-2.2],[-3.2,1.35,-7],46]},
     contact:{wide:[[-1.5,1.0,3.3],[-.8,1.15,0],36],    tall:[[-.3,1.2,4.6],[0,.7,0],40]}};
-  let W = 1, H = 1, tall = false, now = null, want = null, chr = null, bones = {}, rest = {}, mix = null, street = null, mx = 0, my = 0, hx = 0, hy = 0, paused = false, last = 0, clock = 0, raf = 0, name = 'menu';
+  let W = 1, H = 1, tall = false, now = null, want = null, chr = null, bones = {}, rest = {}, mix = null, mx = 0, my = 0, hx = 0, hy = 0, paused = false, last = 0, clock = 0, raf = 0, name = 'menu';
   const cam = v => { const c = VIEW[v][tall ? 'tall' : 'wide']; return {p:new T.Vector3(...c[0]), l:new T.Vector3(...c[1]), f:c[2]} };
   function size(){
     const w = o.canvas.clientWidth, h = o.canvas.clientHeight; if(!w || !h) return; tall = w / h < .8;
@@ -61,7 +60,7 @@ window.PlayerWorld = function(o){
     if(!now) return; clock += dt; const k = still || o.capture ? 1 : 1 - Math.exp(-dt*5.5), m = still ? 0 : 1 - Math.exp(-dt*3);
     now.p.lerp(want.p, k); now.l.lerp(want.l, k); now.f += (want.f - now.f)*k; hx += (mx - hx)*m; hy += (my - hy)*m;
     C.position.copy(now.p); C.position.x += hx*.09; C.position.y -= hy*.05; C.lookAt(L.copy(now.l)); C.fov = now.f; C.updateProjectionMatrix();
-    if(mix) mix.update(dt); pose(clock);
+    if(mix) mix.update(dt); pose(clock); if(sky3 && !still) sky3.rotation.y = 1.2 + clock*.0022; for(const f of live) f(clock);
     R.setRenderTarget(rt); R.clear(); R.render(S, C); R.setRenderTarget(null); R.render(PS, PC);
   }
   function loop(n){ raf = 0; if(paused || document.hidden) return; raf = requestAnimationFrame(loop); if(n - last < 31) return; const d = Math.min(.1, (n - last) / 1000); last = n; draw(d) }   // 30 fps, like then
@@ -70,12 +69,40 @@ window.PlayerWorld = function(o){
   const ld = new T.GLTFLoader, get = u => new Promise((r, j) => ld.load(u, r, null, j)), base = o.base == null ? 'player/' : o.base;
   async function loadStreet(){
     const g = await get(base + 'street.glb'), sky = await new Promise((r, j) => new T.TextureLoader().load(base + 'sky.webp', r, null, j)); sky.encoding = T.sRGBEncoding;
-    const dome = new T.Mesh(new T.SphereGeometry(340, 18, 8, 0, Math.PI*2, 0, Math.PI*.55), new T.MeshBasicMaterial({map:sky, side:T.BackSide, fog:false})); dome.position.y = -26; dome.rotation.y = 1.2; S.add(dome);
-    g.scene.traverse(x => { if(!x.isMesh) return; const a = x.material, cut = a.name === 'paint' || a.name === 'logo';
+    const dome = new T.Mesh(new T.SphereGeometry(340, 18, 8, 0, Math.PI*2, 0, Math.PI*.55), new T.MeshBasicMaterial({map:sky, side:T.BackSide, fog:false})); dome.position.y = -26; dome.rotation.y = 1.2; S.add(dome); sky3 = dome;
+    paint(g.scene); S.add(g.scene);
+  }
+  /* street parts carry their own light in the vertex colours */
+  function paint(root){
+    root.traverse(x => { if(!x.isMesh) return; const a = x.material, cut = a.name === 'paint' || a.name === 'logo';
       if(a.map){ a.map.anisotropy = 4; a.map.minFilter = T.LinearMipmapLinearFilter }
       x.material = new T.MeshBasicMaterial({name:a.name, map:a.map, vertexColors:true, alphaTest:cut ? .5 : 0, side:T.DoubleSide}); x.material.color.setScalar(a.name === 'lamp' ? 2.4 : 2.2);
       if(cut){ x.material.polygonOffset = true; x.material.polygonOffsetFactor = -2 } });
-    street = g.scene; S.add(street);
+  }
+
+  /* ---------- life in the street: metro, cars, gulls, pigeons, a loose newspaper, drifting sky ----------
+     Everything follows the clock, so it costs almost nothing and never jumps. Off with reduced motion. */
+  let sky3 = null; const live = [];
+  async function loadLife(){
+    if(still || o.capture) return; const g = await get(base + 'movers.glb'); paint(g.scene); const part = n => g.scene.getObjectByName(n);
+    const put = (x, sc) => { x.scale.setScalar(sc || 1); S.add(x); return x }, copy = n => { const c = part(n).clone(true); c.position.set(0,0,0); return c }, tint = (x, c) => { x.traverse(m => { if(m.isMesh && m.material.name === 'carpaint'){ m.material = m.material.clone(); m.material.color.multiply(new T.Color(c)) } }); return x };
+    /* the metro passes every 26 seconds, one way and then the other */
+    const metro = put(tint(copy('metro'), '#c9c1a4'));
+    live.push(t => { const n = Math.floor((t + 20) / 26), k = (t + 20) % 26 / 9, d = n % 2 ? 1 : -1; metro.visible = k < 1; metro.position.set(d*(-92 + 184*k), 7.25, d > 0 ? -39.6 : -36) });
+    /* cars: towards you on the left lane, away on the right. [lane x, direction, seconds between, start, speed, colour] */
+    [[5.05, 1, 17, 12, 8.5, '#d8cfb4'], [5.05, 1, 29, 1, 9.5, '#8d7a62'], [7.05, -1, 21, 6, 9, '#a9ad83']].forEach(c => { const m = put(tint(copy('car'), c[5])); if(c[1] < 0) m.rotation.y = Math.PI; const far = 80 / c[4];
+      live.push(t => { const k = (t + c[3]) % c[2]; m.visible = k < far; const z = -66 + k*c[4]; m.position.set(c[0], -.13 + Math.sin(t*9 + c[3])*.006, c[1] > 0 ? z : -z - 52) }) });
+    /* gulls circle between the flats */
+    for(let i = 0; i < 5; i++){ const b = new T.Group, l = copy('wing'), r = copy('wing'); r.scale.x = -1; b.add(copy('gull'), l, r); put(b, .95);
+      live.push(t => { const a = t*(.13 + i*.012) + i*1.9, R1 = 4 + i*1.3; b.position.set(-1 + Math.cos(a)*R1, 7.6 + i*.45 + Math.sin(t*.5 + i)*.4, -23 + Math.sin(a)*R1*.7); b.rotation.set(0, -a, .22); const f = Math.sin(t*5.2 + i*2) * (Math.sin(t*.45 + i*1.7) > -.1 ? .5 : .06); l.rotation.z = f; r.rotation.z = -f }) }
+    /* pigeons pecking on the pavement */
+    [[-1.75,-4.6,.6],[-2.25,-5.5,2.2],[-1.15,-6.3,4.4],[.55,-7.6,1.4]].forEach((p, i) => { const b = new T.Group, h = copy('phead'); b.add(copy('pigeon'), h); put(b, 1.25);
+      live.push(t => { const s = t*.32 + i*2.1, w = Math.floor(s), k = Math.min(1, (s - w)*3.2), q = n => [Math.sin(n*2.4 + i)*.42, Math.cos(n*1.7 + i*3)*.36], A = q(w), B = q(w + 1), e = k*k*(3 - 2*k); b.position.set(p[0] + A[0] + (B[0]-A[0])*e, 0, p[1] + A[1] + (B[1]-A[1])*e);
+        b.rotation.y = Math.atan2(B[0]-A[0], B[1]-A[1]) ; const pk = k >= 1 ? Math.max(0, Math.sin(t*7 + i*2)) * (Math.sin(t*1.3 + i) > 0 ? 1 : 0) : 0; h.rotation.x = pk*.9; h.position.set(0, -pk*.05, k < 1 ? Math.sin(t*16)*.02 : pk*.04) }) });
+    /* one page of a newspaper on the wind */
+    const cv = document.createElement('canvas'); cv.width = 32; cv.height = 44; const x = cv.getContext('2d'); x.fillStyle = '#cfc8b2'; x.fillRect(0,0,32,44); x.fillStyle = '#6d6858'; x.fillRect(3,3,26,5); for(let i = 0; i < 9; i++){ x.fillRect(3, 12 + i*3, 12, 1); x.fillRect(17, 12 + i*3, 12, 1) }
+    const news = put(new T.Mesh(new T.PlaneGeometry(.30,.42,2,1), new T.MeshBasicMaterial({map:new T.CanvasTexture(cv), side:T.DoubleSide}))); news.material.map.encoding = T.sRGBEncoding; news.geometry.attributes.position.setZ(0, .07); news.geometry.attributes.position.setZ(2, .05); news.geometry.attributes.position.setZ(3, .06);
+    live.push(t => { const k = (t + 9) % 19 / 12, h = Math.abs(Math.sin(k*13)) * Math.max(0, Math.sin(k*Math.PI)) * .55; news.visible = k < 1; news.position.set(1.7 - k*5.2, .05 + h, -9 + k*5.5 + Math.sin(k*9)*.5); news.rotation.set(-1.5 + h*3.4 + Math.sin(k*26)*.25, k*7, h*2.2) });
   }
   async function loadCharacter(url){
     const g = await get(url || base + 'player.glb'), m = g.scene, b = new T.Box3().setFromObject(m), h = b.max.y - b.min.y, k = 1.8 / h; if(chr) S.remove(chr);
@@ -91,6 +118,6 @@ window.PlayerWorld = function(o){
   }
   size(); addEventListener('resize', size); document.addEventListener('visibilitychange', wake);
   if(!still && !phone) addEventListener('pointermove', e => { mx = e.clientX/innerWidth*2 - 1; my = e.clientY/innerHeight*2 - 1 }, {passive:true});
-  const ready = Promise.all([loadStreet(), loadCharacter().catch(e => console.warn('No character:', e.message))]).then(() => { draw(0); wake() });
+  const ready = Promise.all([loadStreet(), loadCharacter().catch(e => console.warn('No character:', e.message))]).then(() => { draw(0); wake(); loadLife().catch(e => console.warn('Street without traffic:', e && e.message)) });
   return {ready, loadCharacter, view(v, cut){ name = VIEW[v] ? v : 'menu'; want = cam(name); if(cut || still) now = cam(name); wake() }, pause(p){ paused = p; if(!p) wake() }, tick(t){ clock = t; draw(0) }, scene:S, camera:C, VIEW};
 };
