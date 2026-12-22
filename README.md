@@ -9,6 +9,9 @@ Jhaz Muhamad's portfolio as a lost console game from 2004. One page, `index.html
 | Work, and one project | `#work`, `#work/<slug>` |
 | Skills | `#skills` |
 | Contact | `#contact` |
+| Outfit | `#outfit` |
+| Photo mode | `#photo` |
+| Cheats, after finding all five juice packs | `#cheats` |
 
 Old links (`#missions/<slug>`, `#profile`, `#inventory`) still work.
 
@@ -17,6 +20,7 @@ Old links (`#missions/<slug>`, `#profile`, `#inventory`) still work.
 
 - GLB, facing +Z (the glTF default), any size: it is scaled to 1.8 m and put on the ground.
 - Idle: an animation called `idle` in the file plays by itself. Without one, the page moves the bones: breathing, weight shift, looking around, following the mouse. That needs the bone names Hips, Spine, Spine1 (or Chest), Neck, Head, LeftArm, RightArm, LeftUpLeg, RightUpLeg. Mixamo names work.
+- Waving and holding a phone also need LeftArm, LeftForeArm, LeftHand and the same on the right. Changing clothes needs separate parts named `long`, `jersey` and `cap`; without them the Outfit menu stays away.
 - To match the street: 3,000 to 7,000 triangles, one 512 or 1024 px texture, no normal maps. Do not use Draco or Meshopt compression: the loader here does not read them.
 - Then open `/player/stills.html` on the site, download the two pictures and put them in `player/`. People see those before the 3D loads, or instead of it.
 
@@ -33,8 +37,23 @@ Search `index.html` for **PROJECTS** (work: texts, `cover`, `links`, `visuals`) 
 ## Tool icons
 `player/items/tool-*.webp` are the official icons of Figma, After Effects, Premiere Pro, Illustrator, Blender and Animate, unchanged, on the front of a low-poly block. They are trademarks of their owners and only show which tools Jhaz works with.
 
+## Work in the street
+Every project hangs somewhere outside. The places are in `SPOTS` in `player/world.js`, in the same order as PROJECTS: position, direction, height and kind of board. The picture (or video) is the project's `cover`.
+
+## Time and weather
+The sun follows the real height of the sun in Rotterdam. The weather comes from [Open-Meteo](https://open-meteo.com) at most every 30 minutes; no key needed, free for non-commercial use, and the link in the menu is the credit their licence asks for. If it does not answer, it is simply dry. Try it with `?hour=22&weather=rain`. Hour: 0 to 23 or `dusk`. Weather: `clear`, `cloud`, `rain`, `snow`, `fog`.
+
+## Loading screen
+1.5 seconds, once per visit, 3 at most on a slow connection. Any key or tap skips it. It does not show with reduced motion.
+
+## Outfit
+Real Jouz pieces, painted from the product photos. Names and shop links are in `FITS` in `index.html`, the extra textures in `player/outfits`.
+
+## Hidden things
+Click the pigeons, the parked cars, the character and the five juice packs (`AT` in `world.js`). Found packs are kept in the visitor's browser.
+
 ## Sound
-Off until the visitor turns it on. The two sounds are made in the browser, there are no audio files.
+Off until the visitor turns it on. Everything is made in the browser by `player/sound.js`: wind, city, metro and cars that follow what you see, gulls, rain and a beat. For your own track: put it in `player/` and write its name after `BEAT` at the top of that file.
 
 ## Contact form
 Messages go to the address in `FORM_TO` through [FormSubmit](https://formsubmit.co). The first message from a new address or domain triggers an activation email: click the link in it once. When sending fails, visitors keep their text and get a link that opens it in their own mail app.
