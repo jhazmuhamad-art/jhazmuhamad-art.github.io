@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Stills</title>
+<style>body{font:16px/1.5 sans-serif;margin:24px;background:#1c1b18;color:#ded6c0}a{color:inherit}img{display:block;height:300px;margin:8px 0 20px}canvas{position:absolute;left:-4000px}</style>
+<p>The pictures people see before the 3D loads. After replacing player.glb: open this page on the site, download both and put them in /player.</p><div id="o"></div><canvas id="c"></canvas>
+<script src="three-r128.min.js"></script><script src="GLTFLoader.js"></script><script src="world.js"></script>
+<script>(async () => { const c = document.getElementById('c'); let w; for(const [n, W, H] of [['wide',1920,900],['tall',900,1400]]){ c.style.width = W + 'px'; c.style.height = H + 'px';
+  if(!w){ w = PlayerWorld({canvas:c, base:'', capture:1, still:1}); await w.ready } dispatchEvent(new Event('resize')); w.view('menu', 1);
+  const k = document.createElement('canvas'); k.width = W*5/6; k.height = H*5/6; k.getContext('2d').drawImage(c, 0, 0, k.width, k.height); const a = document.createElement('a'), i = new Image; a.download = 'still-' + n + '.webp'; a.href = i.src = k.toDataURL('image/webp', .62); i.alt = ''; a.append(a.download, i); document.getElementById('o').append(a) } })()</script></html>
